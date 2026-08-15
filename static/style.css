@@ -1,0 +1,13 @@
+.toc ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 1em;
+}
+
+.toc > ul {
+    padding-left: 2em;
+}
+
+.toc li {
+    margin: 0;
+}
