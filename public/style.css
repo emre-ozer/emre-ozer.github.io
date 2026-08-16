@@ -15,3 +15,7 @@
 #refs .csl-entry {
     margin-bottom: 1em;
 }
+
+li p {
+    margin: 0;
+}
