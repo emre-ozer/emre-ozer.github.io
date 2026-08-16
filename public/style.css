@@ -11,3 +11,7 @@
 .toc li {
     margin: 0;
 }
+
+#refs .csl-entry {
+    margin-bottom: 1em;
+}

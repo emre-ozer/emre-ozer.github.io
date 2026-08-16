@@ -84,6 +84,8 @@ def build_page_post(source: Path) -> None:
         "--lua-filter=filters/external-links.lua",
         f"--variable=site_base:{SITE_BASE}",
         f"--output={destination}",
+        f"--bibliography={ROOT/'references.bib'}",
+        "--citeproc",
     ], check=True)
     print(f"{source} -> {destination}")
 

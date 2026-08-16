@@ -8,17 +8,13 @@ title: emre-ozer
 
 ## Physics
 
-Here's the Maxwell action
-
-$$
-\mathscr{L} = -\frac{1}{4} \int F \wedge \star F
-$$
-
 ### Quantum Gravity
 
-[Black hole information paradox](/posts/black-hole-information-paradox)
+Some expository pieces on what seemed relevant in the string / holography community back in 2020. I still think that the semiclassical to quantum transition remains one of the more interesting questions to answer - not just for quantum gravity but for quantum physics in general.
 
-[AdS/CFT correspondence](/posts/ads-cft)
+[Black holes and information](/posts/black-holes-and-information)
+
+[AdS/CFT correspondence](/posts/ads-cft-correspondence)
 
 [Holographic entanglement entropy](/posts/holographic-entanglement-entropy)
 

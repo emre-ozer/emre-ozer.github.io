@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Holographic Entanglement Entropy</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <h1 id="holographic-entanglement-entropy">Holographic entanglement
+    entropy</h1>
+    <p>Entanglement entropy plays a central role in holography <span
+    class="citation" data-cites="Rangamani:2016dms">(<a
+    href="#ref-Rangamani:2016dms" role="doc-biblioref">Rangamani and
+    Takayanagi 2017</a>)</span>, and is particularly relevant for the
+    information problem. For static spacetimes in the classical limit,
+    the entanglement entropy is captured holographically through the
+    Ryu-Takayanagi (RT) prescription <span class="citation"
+    data-cites="Ryu:2006bv">(<a href="#ref-Ryu:2006bv"
+    role="doc-biblioref">Ryu and Takayanagi 2006</a>)</span>. It states
+    that the entanglement entropy associated with a CFT subregion
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+    is given by the area of the minimal bulk surface
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde{A}</annotation></semantics></math>
+    homologous to
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+    measured in Planck units:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mfrac><mn>1</mn><mrow><mn>4</mn><msub><mi>G</mi><mi>N</mi></msub></mrow></mfrac><mtext mathvariant="normal">Area</mtext><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    S(A) = \min \frac{1}{4G_{N}} \text{Area}(\tilde{A}).
+    </annotation></semantics></math></p>
+    <p>Generalisation to non-static spacetimes is given by the
+    Hubeny-Ryu-Takayanahi (HRT) prescription <span class="citation"
+    data-cites="Hubeny:2007xt">(<a href="#ref-Hubeny:2007xt"
+    role="doc-biblioref">Hubeny et al. 2007</a>)</span>. Both
+    prescriptions can be derived via path integral and replica trick
+    methods <span class="citation"
+    data-cites="Lewkowycz:2013nqa Dong:2016hjy">(<a
+    href="#ref-Lewkowycz:2013nqa" role="doc-biblioref">Lewkowycz and
+    Maldacena 2013</a>; <a href="#ref-Dong:2016hjy"
+    role="doc-biblioref">Dong et al. 2016</a>)</span>.</p>
+    <p>Entanglement within the AdS/CFT context is also closely relevant
+    for the “ER=EPR” proposal <span class="citation"
+    data-cites="Maldacena:2013xja">(<a href="#ref-Maldacena:2013xja"
+    role="doc-biblioref">Maldacena and Susskind 2013</a>)</span>, which
+    roughly states that quantum entanglement on the boundary theory
+    builds up, or connects, the bulk geometry. The motivating example
+    for this is the thermofield double state:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">TFD</mtext><mo stretchy="false" form="postfix">⟩</mo><mo>∼</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>⊗</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    |\text{TFD}\rangle \sim \sum_{i} e^{-\beta E_{i} / 2} |E_{i}\rangle \otimes |E_{i}\rangle,
+    </annotation></semantics></math></p>
+    <p>which is a particular purification of a Gibbs state and is dual
+    to the maximally extended AdS-Schwarzschild spacetime. Even though
+    any individual state in the sum corresponds to a disconnected
+    geometry, an entangled superposition yields a connected
+    spacetime.</p>
+    <p>A related construction considers a one-parameter family of CFT
+    states
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi mathvariant="normal">Ψ</mi><mi>λ</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">|\Psi_{\lambda}\rangle</annotation></semantics></math>,
+    with each member corresponding to a semiclassical dual geometry. The
+    family is such that the entanglement entropy between a region and
+    its compliment monotonically decreases with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+    Geometrically, through the RT formula we deduce the dual spacetimes
+    are such that the area of the dividing surface decreases
+    monotonically, and so the spacetime eventually “pinches off” and
+    becomes disconnected once there is no more entanglement.</p>
+    <h2 id="quantum-extremal-surfaces">Quantum extremal surfaces</h2>
+    <p>Leading order quantum corrections to the HRT formula gives the
+    quantum extremal surface (QES) prescription <span class="citation"
+    data-cites="Engelhardt:2014gca">(<a href="#ref-Engelhardt:2014gca"
+    role="doc-biblioref">Engelhardt and Wall 2015</a>)</span>:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mspace width="0.278em"></mspace><mtext mathvariant="normal">ext</mtext><mo minsize="240%" maxsize="240%" stretchy="true" form="prefix">[</mo><mfrac><mrow><mtext mathvariant="normal">Area</mtext><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>4</mn><msub><mi>G</mi><mi>N</mi></msub></mrow></mfrac><mo>+</mo><msub><mi>S</mi><mtext mathvariant="normal">bulk</mtext></msub><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo minsize="240%" maxsize="240%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+    S(A) = \min \; \text{ext}\bigg[ \frac{\text{Area}(\tilde{A})}{4G_{N}} + S_{\text{bulk}}(\tilde{A}) \bigg]
+    </annotation></semantics></math></p>
+    <p>where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">bulk</mtext></msub><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{\text{bulk}}(\tilde{A})</annotation></semantics></math>
+    is the von Neumann entropy of the bulk quantum fields to one side of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde{A}</annotation></semantics></math>.
+    The prescription instructs to extremise the geometric area term
+    together with the entropy of bulk fields.</p>
+    <p>The QES prescription has been used to successfully recover the
+    Page curve from an evaporating AdS black hole <span class="citation"
+    data-cites="Almheiri:2019psf Penington:2019npb">(<a
+    href="#ref-Almheiri:2019psf" role="doc-biblioref">Almheiri et al.
+    2019</a>; <a href="#ref-Penington:2019npb"
+    role="doc-biblioref">Penington 2020</a>)</span>. The setups either
+    directly or indirectly use JT gravity coupled to a reservoir as
+    either the gravity theory on
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">AdS</mtext><mn>2</mn></msub><annotation encoding="application/x-tex">\text{AdS} _{2}</annotation></semantics></math>
+    <span class="citation" data-cites="Almheiri:2019psf">(<a
+    href="#ref-Almheiri:2019psf" role="doc-biblioref">Almheiri et al.
+    2019</a>)</span> or through dimensional reduction of the near
+    horizon region of a higher dimensional asymptotically flat black
+    hole <span class="citation" data-cites="Penington:2019npb">(<a
+    href="#ref-Penington:2019npb" role="doc-biblioref">Penington
+    2020</a>)</span>. In both setups, the entropy of the radiation is
+    computed through the so called “island formula”:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">rad</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mspace width="0.278em"></mspace><mtext mathvariant="normal">ext</mtext><mo minsize="240%" maxsize="240%" stretchy="true" form="prefix">[</mo><mfrac><mrow><mtext mathvariant="normal">Area</mtext><mo stretchy="false" form="prefix">(</mo><mi>∂</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>4</mn><msub><mi>G</mi><mi>N</mi></msub></mrow></mfrac><mo>+</mo><msub><mi>S</mi><mtext mathvariant="normal">bulk</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">rad</mtext></msub><mo>∪</mo><msub><mi mathvariant="normal">Σ</mi><mi>I</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="240%" maxsize="240%" stretchy="true" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    S_{\text{rad}} = \min \; \text{ext} \bigg[ \frac{\text{Area}(\partial I)}{4 G_{N}} + S_{\text{bulk}}(\Sigma_{\text{rad}} \cup \Sigma_{I}) \bigg],
+    </annotation></semantics></math></p>
+    <p>where, the island
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+    is a spacelike bulk surface disconnected from the boundary.
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mi>I</mi></msub><annotation encoding="application/x-tex">\Sigma_{I}</annotation></semantics></math>
+    is any Cauchy slice in the causal wedge of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">rad</mtext></msub><annotation encoding="application/x-tex">\Sigma_{\text{rad}}</annotation></semantics></math>
+    is a Cauchy slice of the reservoir.</p>
+    <p>At early times, it is found that
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">I = \emptyset</annotation></semantics></math>
+    is the minimal QES and so the entropy of the radiation is simply
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">bulk</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">rad</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{\text{bulk}}(\Sigma_{\text{rad}})</annotation></semantics></math>,
+    agreeing with the usual semiclassical calculation. At late times,
+    however, a phase transition between the minimal QESs takes place and
+    a surface residing just inside the black hole horizon becomes
+    minimal, saturating the entropy at roughly
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><msub><mi>S</mi><mtext mathvariant="normal">Bek-Haw</mtext></msub></mrow><annotation encoding="application/x-tex">\sim S_{\text{Bek-Haw}}</annotation></semantics></math>
+    which decreases monotonically as the black hole evaporates. Hence,
+    the Page curve is recovered.</p>
+    <p>The phase transition in the minimal QES is caused by the growing
+    entanglement between the radiation and the black hole interior, as
+    more Hawking pairs are created. At sufficiently late times, the
+    gradient of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mtext mathvariant="normal">bulk</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">rad</mtext></msub><mo>∪</mo><msub><mi mathvariant="normal">Σ</mi><mi>I</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{\text{bulk}}(\Sigma_{\text{rad}} \cup \Sigma_{I})</annotation></semantics></math>
+    is able to compete with the gradient of the area term, shifting the
+    location of the QES. The island in the late time phase includes
+    almost all of the black hole interior, but never extends beyond the
+    horizon.</p>
+    <p>The key difference of the island formula from the usual QES
+    prescription is the inclusion of disconnected slices. This can be
+    justified through a sum over topologies in the Euclidean
+    gravitational path integral <span class="citation"
+    data-cites="Almheiri:2019qdq Penington:2019kki Marolf:2020rpm">(<a
+    href="#ref-Almheiri:2019qdq" role="doc-biblioref">Almheiri et al.
+    2020</a>; <a href="#ref-Penington:2019kki"
+    role="doc-biblioref">Penington et al. 2022</a>; <a
+    href="#ref-Marolf:2020rpm" role="doc-biblioref">Marolf and Maxfield
+    2021</a>)</span>. Topologies that geometrically connect replica
+    copies are referred to as “replica wormholes”. The phase transition
+    in the minimal QES can be understood as a phase transition in the
+    dominant saddle point geometry.</p>
+    <p>As a final comment, the expectation that the entropy follows a
+    Page curve relies on the assumption that the black hole and its
+    radiation, as subsystems, factorise in the Hilbert space of the
+    quantum gravitational theory. There are claims that this
+    factorisation fails, and that in gravity all information is stored
+    holographically at the boundary and hence the fine-grained entropy
+    is expected not to follow a Page curve <span class="citation"
+    data-cites="Raju:2021lwh">(<a href="#ref-Raju:2021lwh"
+    role="doc-biblioref">Raju 2022</a>)</span>. Further investigations
+    of the Hilbert space factorisation issue would likely need to make
+    use of the algebraic QFT framework, applied to theories with
+    diffeomorphism invariance <span class="citation"
+    data-cites="Faulkner:2022mlp">(<a href="#ref-Faulkner:2022mlp"
+    role="doc-biblioref">Faulkner et al. 2022</a>)</span>.</p>
+    <h2 class="unnumbered" id="references">References</h2>
+    <div id="refs" class="references csl-bib-body hanging-indent"
+    role="list">
+    <div id="ref-Almheiri:2019psf" class="csl-entry" role="listitem">
+    Almheiri, Ahmed, Netta Engelhardt, Donald Marolf, and Henry
+    Maxfield. 2019. <span>“<span class="nocase">The entropy of bulk
+    quantum fields and the entanglement wedge of an evaporating black
+    hole</span>.”</span> <em>JHEP</em> 12: 063. <a
+    href="https://doi.org/10.1007/JHEP12(2019)063">https://doi.org/10.1007/JHEP12(2019)063</a>.
+    </div>
+    <div id="ref-Almheiri:2019qdq" class="csl-entry" role="listitem">
+    Almheiri, Ahmed, Thomas Hartman, Juan Maldacena, Edgar Shaghoulian,
+    and Amirhossein Tajdini. 2020. <span>“<span class="nocase">Replica
+    Wormholes and the Entropy of Hawking Radiation</span>.”</span>
+    <em>JHEP</em> 05: 013. <a
+    href="https://doi.org/10.1007/JHEP05(2020)013">https://doi.org/10.1007/JHEP05(2020)013</a>.
+    </div>
+    <div id="ref-Dong:2016hjy" class="csl-entry" role="listitem">
+    Dong, Xi, Aitor Lewkowycz, and Mukund Rangamani. 2016. <span>“<span
+    class="nocase">Deriving covariant holographic
+    entanglement</span>.”</span> <em>JHEP</em> 11: 028. <a
+    href="https://doi.org/10.1007/JHEP11(2016)028">https://doi.org/10.1007/JHEP11(2016)028</a>.
+    </div>
+    <div id="ref-Engelhardt:2014gca" class="csl-entry" role="listitem">
+    Engelhardt, Netta, and Aron C. Wall. 2015. <span>“<span
+    class="nocase">Quantum Extremal Surfaces: Holographic Entanglement
+    Entropy beyond the Classical Regime</span>.”</span> <em>JHEP</em>
+    01: 073. <a
+    href="https://doi.org/10.1007/JHEP01(2015)073">https://doi.org/10.1007/JHEP01(2015)073</a>.
+    </div>
+    <div id="ref-Faulkner:2022mlp" class="csl-entry" role="listitem">
+    Faulkner, Thomas, Thomas Hartman, Matthew Headrick, Mukund
+    Rangamani, and Brian Swingle. 2022. <span>“<span
+    class="nocase">Snowmass white paper: Quantum information in quantum
+    field theory and quantum gravity</span>.”</span> <em><span>Snowmass
+    2021</span></em>, March. <a
+    href="https://arxiv.org/abs/2203.07117">https://arxiv.org/abs/2203.07117</a>.
+    </div>
+    <div id="ref-Hubeny:2007xt" class="csl-entry" role="listitem">
+    Hubeny, Veronika E., Mukund Rangamani, and Tadashi Takayanagi. 2007.
+    <span>“<span class="nocase">A Covariant holographic entanglement
+    entropy proposal</span>.”</span> <em>JHEP</em> 07: 062. <a
+    href="https://doi.org/10.1088/1126-6708/2007/07/062">https://doi.org/10.1088/1126-6708/2007/07/062</a>.
+    </div>
+    <div id="ref-Lewkowycz:2013nqa" class="csl-entry" role="listitem">
+    Lewkowycz, Aitor, and Juan Maldacena. 2013. <span>“<span
+    class="nocase">Generalized gravitational entropy</span>.”</span>
+    <em>JHEP</em> 08: 090. <a
+    href="https://doi.org/10.1007/JHEP08(2013)090">https://doi.org/10.1007/JHEP08(2013)090</a>.
+    </div>
+    <div id="ref-Maldacena:2013xja" class="csl-entry" role="listitem">
+    Maldacena, Juan, and Leonard Susskind. 2013. <span>“<span
+    class="nocase">Cool horizons for entangled black
+    holes</span>.”</span> <em>Fortsch. Phys.</em> 61: 781–811. <a
+    href="https://doi.org/10.1002/prop.201300020">https://doi.org/10.1002/prop.201300020</a>.
+    </div>
+    <div id="ref-Marolf:2020rpm" class="csl-entry" role="listitem">
+    Marolf, Donald, and Henry Maxfield. 2021. <span>“<span
+    class="nocase">Observations of Hawking radiation: the Page curve and
+    baby universes</span>.”</span> <em>JHEP</em> 04: 272. <a
+    href="https://doi.org/10.1007/JHEP04(2021)272">https://doi.org/10.1007/JHEP04(2021)272</a>.
+    </div>
+    <div id="ref-Penington:2019npb" class="csl-entry" role="listitem">
+    Penington, Geoffrey. 2020. <span>“<span class="nocase">Entanglement
+    Wedge Reconstruction and the Information Paradox</span>.”</span>
+    <em>JHEP</em> 09: 002. <a
+    href="https://doi.org/10.1007/JHEP09(2020)002">https://doi.org/10.1007/JHEP09(2020)002</a>.
+    </div>
+    <div id="ref-Penington:2019kki" class="csl-entry" role="listitem">
+    Penington, Geoff, Stephen H. Shenker, Douglas Stanford, and Zhenbin
+    Yang. 2022. <span>“<span class="nocase">Replica wormholes and the
+    black hole interior</span>.”</span> <em>JHEP</em> 03: 205. <a
+    href="https://doi.org/10.1007/JHEP03(2022)205">https://doi.org/10.1007/JHEP03(2022)205</a>.
+    </div>
+    <div id="ref-Raju:2021lwh" class="csl-entry" role="listitem">
+    Raju, Suvrat. 2022. <span>“<span class="nocase">Failure of the split
+    property in gravity and the information paradox</span>.”</span>
+    <em>Class. Quant. Grav.</em> 39 (6): 064002. <a
+    href="https://doi.org/10.1088/1361-6382/ac482b">https://doi.org/10.1088/1361-6382/ac482b</a>.
+    </div>
+    <div id="ref-Rangamani:2016dms" class="csl-entry" role="listitem">
+    Rangamani, Mukund, and Tadashi Takayanagi. 2017.
+    <em><span>Holographic Entanglement Entropy</span></em>. Vol. 931.
+    Springer. <a
+    href="https://doi.org/10.1007/978-3-319-52573-0">https://doi.org/10.1007/978-3-319-52573-0</a>.
+    </div>
+    <div id="ref-Ryu:2006bv" class="csl-entry" role="listitem">
+    Ryu, Shinsei, and Tadashi Takayanagi. 2006. <span>“<span
+    class="nocase">Holographic derivation of entanglement entropy from
+    AdS/CFT</span>.”</span> <em>Phys. Rev. Lett.</em> 96: 181602. <a
+    href="https://doi.org/10.1103/PhysRevLett.96.181602">https://doi.org/10.1103/PhysRevLett.96.181602</a>.
+    </div>
+    </div>
+  </main>
+</body>
+</html>
