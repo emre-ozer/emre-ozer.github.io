@@ -16,7 +16,7 @@ def resolve_md_type(source: Path) -> str:
     relative = source.relative_to(CONTENT)
     if relative == Path("index.md"):
         return MD_TYPE_HOME
-    elif relative.parent == Path("posts"):
+    elif relative.parts[0] == "posts":
         return MD_TYPE_POST
     raise ValueError(f"{source} type could not be resolved.")
 
@@ -37,7 +37,7 @@ def output_path(source: Path) -> Path:
         return PUBLIC / "index.html"
     # posts/foo.md  -> public/posts/foo/index.html
     elif md_type == MD_TYPE_POST:
-        return PUBLIC / f"posts/{source.stem}/index.html"
+        return PUBLIC / source.relative_to(CONTENT).with_suffix("") / "index.html"
     raise ValueError
 
 

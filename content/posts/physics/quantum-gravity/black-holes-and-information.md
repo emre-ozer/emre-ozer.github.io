@@ -1,5 +1,5 @@
 ---
-title: Black Holes and Information
+title: Black holes and information
 link-citations: true
 ---
 

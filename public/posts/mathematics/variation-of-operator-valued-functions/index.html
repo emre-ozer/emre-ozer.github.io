@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Variation of operator valued functions</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <h1 id="variation-of-operator-valued-functions">Variation of
+    operator valued functions</h1>
+    <p>Consider some operator valued function
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(\hat{A})</annotation></semantics></math>,
+    and its variation with respect to
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{A}</annotation></semantics></math>:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \delta F(\hat{A}) = F(\hat{A}+\delta \hat{A}) - F(\hat{A}).
+    </annotation></semantics></math></p>
+    <p>It is implicit that we work to linear order in
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\delta \hat{A}</annotation></semantics></math>.
+    This quantity is nontrivial because arbitrary variations
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\delta \hat{A}</annotation></semantics></math>
+    in general won’t commute with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{A}</annotation></semantics></math>.
+    Supposing
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+    is analytic, we can express it as a power series:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>n</mi></msup><mo>+</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>⋯</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    F(\hat{A} + \delta \hat{A}) = \sum_{n=0}^{\infty} a_n (\hat{A} + \delta\hat{A})^n = \sum_{n=0}^{\infty} \big(\hat{A}^n + \hat{A}^{n-1}(\delta\hat{A}) + \hat{A}^{n-2}(\delta\hat{A})\hat{A} + \cdots + (\delta\hat{A})\hat{A}^{n-1}\big).
+    </annotation></semantics></math></p>
+    <p>We can read off the variation:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mo stretchy="false" form="prefix">(</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>⋯</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \delta F(\hat{A}) = \sum_{n=0}^{\infty} (\hat{A}^{n-1}(\delta\hat{A}) + \hat{A}^{n-2}(\delta\hat{A})\hat{A} + \cdots + (\delta\hat{A})\hat{A}^{n-1}).
+    </annotation></semantics></math></p>
+    <p>This is a complicated expression, however life becomes much
+    simpler if one considers instead the variation of the trace of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(\hat{A})</annotation></semantics></math>
+    :</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo minsize="240%" maxsize="240%" stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msub><mi>a</mi><mi>n</mi></msub><mi>n</mi><msup><mover><mi>A</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo minsize="240%" maxsize="240%" stretchy="true" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>F</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>δ</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \mathrm{Tr}\big(\delta F(\hat{A})\big) = \mathrm{Tr}\bigg( \sum_{n=0}^{\infty} a_n n \hat{A}^{n-1} \delta \hat{A} \bigg) = \mathrm{Tr}\big(F&#39;(\hat{A})\delta\hat{A}\big),
+    </annotation></semantics></math></p>
+    <p>where we used the cyclic property of the trace.</p>
+  </main>
+</body>
+</html>

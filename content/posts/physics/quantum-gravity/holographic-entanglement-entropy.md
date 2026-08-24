@@ -1,5 +1,5 @@
 ---
-title: Holographic Entanglement Entropy
+title: Holographic entanglement entropy
 link-citations: true
 ---
 

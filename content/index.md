@@ -32,9 +32,20 @@ Set of lecture notes, expository articles and theses.
 
 Some expository pieces on what seemed relevant in the string / holography community back in 2020. I still think that the semiclassical to quantum transition remains one of the more interesting questions to answer - not just for quantum gravity but for quantum physics in general.
 
-- [Black holes and information](/posts/black-holes-and-information)
+- [Black holes and information](/posts/physics/quantum-gravity/black-holes-and-information)
 
-- [AdS/CFT correspondence](/posts/ads-cft-correspondence)
+- [AdS/CFT correspondence](/posts/physics/quantum-gravity/ads-cft-correspondence)
 
-- [Holographic entanglement entropy](/posts/holographic-entanglement-entropy)
+- [Holographic entanglement entropy](/posts/physics/quantum-gravity/holographic-entanglement-entropy)
 
+## Mathematics
+
+Series of short pieces on various maths topics. They are too short to be included as part of any lecture notes, but are nevertheless interesting to me.
+
+- [Determinant about identity](/posts/mathematics/determinant-about-identity)
+
+- [Motivating Shannon entropy](/posts/mathematics/motivating-shannon-entropy)
+
+- [Variation of operator valued functions](/posts/mathematics/variation-of-operator-valued-functions)
+
+- [Principal value of $1/x$](/posts/mathematics/principal-value-of-1-over-x)
