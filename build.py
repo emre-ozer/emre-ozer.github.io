@@ -82,6 +82,7 @@ def build_page_post(source: Path) -> None:
         "--mathml",
         f"--template={template}",
         "--lua-filter=filters/external-links.lua",
+        "--lua-filter=filters/equations.lua",
         f"--variable=site_base:{SITE_BASE}",
         f"--output={destination}",
         f"--bibliography={ROOT/'references.bib'}",

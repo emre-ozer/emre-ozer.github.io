@@ -49,3 +49,17 @@ Series of short pieces on various maths topics. They are too short to be include
 - [Variation of operator valued functions](/posts/mathematics/variation-of-operator-valued-functions)
 
 - [Principal value of $1/x$](/posts/mathematics/principal-value-of-1-over-x)
+
+## Numerical Methods
+
+These are a series of pages I've written, mostly out of personal interest and as future reference for myself. The structure will always be as follows: pages on theory (including explicit mathematical derivations), followed by my (mostly Python) implementations where I attempt to explain each code block.
+
+Subjects I'm currently working on: fast Fourier transform (Cooley-Tukey algorithm), Runge-Kutte methods for solving systems of coupled ODEs, symplectic integrators, numerical analysis of chaos and Lyapuonv exponents.
+
+### Integration
+
+- [Newton-Cotes - theory](/posts/numerical-methods/integration/newton-cotes-theory)
+
+- [Lagrange polynomial interpolation](/posts/numerical-methods/integration/lagrange-polynomial-interpolation)
+
+- [Newton-Cotes - implementation](/posts/numerical-methods/integration/newton-cotes-implementation)
