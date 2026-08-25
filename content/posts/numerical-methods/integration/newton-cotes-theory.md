@@ -14,6 +14,11 @@ title: Newton-Cotes theory
 
 - [Simpson's rule](#simpsons-rule)
 
+- [General method](#general-method)
+
+- [Appendix: Lagrange remainder](#appendix-lagrange-remainder)
+
+
 
 ## Introduction
 

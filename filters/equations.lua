@@ -29,26 +29,21 @@ local function number_equations(doc)
 
                     local equation = el.content[1]
 
-                    -- Ask Pandoc to render the equation as MathML.
-                    local math_doc = pandoc.Pandoc({
-                        pandoc.Para({ equation })
-                    })
-
-                    local math_html = pandoc.write(
-                        math_doc,
-                        "html5",
-                        { mathml = true }
+                    -- Build a div wrapping the equation with a number.
+                    -- The Math element stays in the AST so Pandoc's
+                    -- --mathml flag converts it during final rendering.
+                    local num_span = pandoc.Span(
+                        pandoc.Str("(" .. next_number .. ")"),
+                        pandoc.Attr("", {"equation-number"})
                     )
 
-                    local html = string.format(
-                        '<div id="%s" class="equation">%s' ..
-                        '<span class="equation-number">(%d)</span></div>',
-                        id,
-                        math_html,
-                        next_number
+                    return pandoc.Div(
+                        {
+                            pandoc.Para({equation}),
+                            pandoc.Plain({num_span})
+                        },
+                        pandoc.Attr(id, {"equation"})
                     )
-
-                    return pandoc.RawBlock("html", html)
                 end
             end
 
