@@ -18,8 +18,6 @@ title: Newton-Cotes theory
 
 - [Appendix: Lagrange remainder](#appendix-lagrange-remainder)
 
-
-
 ## Introduction
 
 I will deal with the simplest case - a real integral over a compact domain:
@@ -34,7 +32,7 @@ Our goal is to obtain the best accuracy while minimising the number of calculati
 
 The idea is to approximate $f(x)$ by picking a set of points (*nodes*), and joining consecutive nodes by line segments, like below:
 
-<img src="trapezium.svg" alt="Example of trapezium rule with 4 nodes" style="max-width:600px;width:100%">
+![*Trapezium rule with four nodes.*](/images/newton-cotes-theory-trapezium.svg){width=600}
 
 The integral is approximated by the area bounded by the trapeziums. The general expression for a set of $n$ nodes $\{x_k\}$ is
 
@@ -79,7 +77,8 @@ $$
 We can put an upper bound on the error on the interval $(x_k, x_{k+1})$ as follows:
 
 $$
-\begin{aligned} \bigg| \frac{h}{2}(f_k + f_{k+1}) -\int_{x_k}^{x_{k+1}} f(x)dx\bigg| &= \bigg| \frac{h}{2}\Big(f_k + hf'_k + \frac{h^2}{2}f''(\xi)+ f_k\Big) - \int_{x_k}^{x_{k+1}} \Big(f_k + (x-x_k)f'_k + \frac{1}{2}(x-x_k)^2 f''(\zeta(x)) \Big)dx \bigg| \\
+\begin{aligned}
+\bigg| \frac{h}{2}(f_k + f_{k+1}) -\int_{x_k}^{x_{k+1}} f(x)dx\bigg| &= \bigg| \frac{h}{2}\Big(f_k + hf'_k + \frac{h^2}{2}f''(\xi)+ f_k\Big) - \int_{x_k}^{x_{k+1}} \Big(f_k + (x-x_k)f'_k + \frac{1}{2}(x-x_k)^2 f''(\zeta(x)) \Big)dx \bigg| \\
     &= \bigg| \frac{h^3}{4}f''(\xi) - \int_{x_k}^{x_{k+1}}\frac{(x -x_k)^2}{2}f''(\zeta(x))dx \bigg| \\
     &\leq \bigg| \frac{h^3}{4}f''(\xi) \bigg| + \bigg| M\int_{x_k}^{x_{k+1}}\frac{(x -x_k)^2}{2}dx \bigg| \\
     &\leq \frac{5}{12} Mh^3.
@@ -181,11 +180,11 @@ I chose to restrict to the interval $[0,1]$, which we are free to do without los
 **Example (Trapezium).** Let's check this condition for the trapezium rule:
 
 $$
-\begin{align}
+\begin{aligned}
 p &= 0: \int_0^1 dx = 1 = \frac{1}{2}(1) + \frac{1}{2}(1), \\
 p &= 1: \int_0^1 x dx = \frac{1}{2} = \frac{1}{2}(0) + \frac{1}{2}(1), \\
 p &= 2: \int_0^1 x^2 dx = \frac{1}{3} \neq \frac{1}{2}(0) + \frac{1}{2}(1)
-\end{align}
+\end{aligned}
 $$
 
 We see that we can satisfy the condition up to $\ell=1$, and so the error is on the order $\mathcal{O}(h^2)$.
@@ -193,13 +192,13 @@ We see that we can satisfy the condition up to $\ell=1$, and so the error is on 
 **Example (Simpson).** Similarly for Simpson's rule:
 
 $$
-\begin{align*}
+\begin{aligned}
 p &= 0: \int_0^1 dx = 1 = \frac{1}{6}(1) + \frac{4}{6}(1) + \frac{1}{6}(1) , \\
 p &= 1: \int_0^1 x dx = \frac{1}{2} = \frac{1}{6}(0) + \frac{4}{6}\left( \frac{1}{2}\right) + \frac{1}{6}(1) , \\
 p &= 2: \int_0^1 x^2 dx = \frac{1}{3} = \frac{1}{6}(0) + \frac{4}{6}\left( \frac{1}{4}\right) + \frac{1}{6}(1) , \\
 p &= 3: \int_0^1 x^3 dx = \frac{1}{4}= \frac{1}{6}(0) + \frac{4}{6}\left( \frac{1}{8}\right) + \frac{1}{6}(1) , \\
 p &= 4: \int_0^1 x^4 dx = \frac{1}{5} \neq \frac{1}{6}(0) + \frac{4}{6}\left( \frac{1}{16}\right) + \frac{1}{6}(1).
-\end{align*}
+\end{aligned}
 $$
 
 Here, we can solve until $\ell=3$, so the error is on order $\mathcal{O}(h^4)$.
@@ -209,12 +208,12 @@ In general, since we have $m+1$ weights to determine, at a minimum we should be 
 In general, the set of equations to be solved is:
 
 $$
-\begin{align*}
+\begin{aligned}
 1 &= \alpha_0 + \dots + \alpha_m \\
 \frac{1}{2} &= \alpha_0 (0/m) + \alpha_1 (1/m) + \dots + \alpha_m (m/m) \\
 \vdots& \\
 \frac{1}{m+1} &=	\alpha_0 (0/m)^{m} + \alpha_1 (1/m)^{m} + \dots + \alpha_m (m/m)^{m},
-\end{align*}
+\end{aligned}
 $$
 
 and the error order is determined by the maximum number $\ell$ of such equations that can be satisfied.

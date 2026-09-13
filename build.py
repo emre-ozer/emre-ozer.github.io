@@ -89,6 +89,13 @@ def build_page_post(source: Path) -> None:
         "--citeproc",
     ], check=True)
     print(f"{source} -> {destination}")
+    post_process_page(destination)
+
+
+def post_process_page(source: Path) -> None:
+    html = source.read_text(encoding="utf-8")
+    html = html.replace("<mtable>", "<mtable displaystyle=\"true\">")
+    source.write_text(html)
 
 
 def main():
