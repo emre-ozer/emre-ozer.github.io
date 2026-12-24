@@ -7,7 +7,9 @@ title: emre-ozer
 Set of lecture notes, expository articles and theses.
 
 - [Two Dimensional Quantum Gravity and Matrix Integrals](/documents/two-dimensional-gravity-and-matrix-integrals.pdf)
+
 - [A Comparison of Discrete and Continuum Simulations of the Das Sarma-Tamborenea Growth Model](/documents/bsc-thesis.pdf)
+
 - [The Physics of Bose-Einstein Condensation](/documents/bose-einstein-condensate.pdf)
 
 - [Classical Mechanics](/documents/classical-mechanics.pdf)
