@@ -71,3 +71,17 @@ Subjects I'm currently working on: fast Fourier transform (Cooley-Tukey algorith
 - [Lagrange polynomial interpolation](/posts/numerical-methods/integration/lagrange-polynomial-interpolation)
 
 - [Newton-Cotes - implementation](/posts/numerical-methods/integration/newton-cotes-implementation)
+
+## Mathematical Finance
+
+### Theory
+
+- [Black-Scholes equation](/posts/mathematical-finance/theory/black-scholes-equation)
+
+- [Pricing of vanilla options](/posts/mathematical-finance/theory/pricing-of-vanilla-options)
+
+- [Vanilla Greeks](/posts/mathematical-finance/theory/vanilla-greeks)
+
+- [American options with trees](/posts/mathematical-finance/theory/american-options-with-trees)
+
+- [Jump-diffusion models](/posts/mathematical-finance/theory/jump-diffusion-models)
