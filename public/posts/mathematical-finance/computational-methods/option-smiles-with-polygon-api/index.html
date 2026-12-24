@@ -17,7 +17,7 @@ API</h1>
     were in 2023.</em></p>
     <p>GitHub repository for this project: <a
     href="https://github.com/emre-ozer/mathematical-finance/blob/main/polygon-options/option.py">option.py</a></p>
-    <h2 id="roadmap">Roadmap</h2>
+    <h2 class="unnumbered" id="roadmap">Roadmap</h2>
     <p>This is an example use case of the option class implemented <a
     href="/posts/mathematical-finance/computational-methods/options-with-polygon-api">here</a>.
     The aim is to observe market smiles in implied volatilities, that is
@@ -36,7 +36,7 @@ API</h1>
     API calls per minute.</p></li>
     <li><p>Finally, write a plotting script.</p></li>
     </ul>
-    <h2 id="implementation">Implementation</h2>
+    <h2 class="unnumbered" id="implementation">Implementation</h2>
     <p>It turns out that initialising an option object in our previous
     implementation makes 1 call per API client (stock, option,
     reference), provided we don’t query the exercise style at
@@ -72,7 +72,7 @@ API</h1>
     The important point here is to make sure the range of strikes we
     specify have sufficient volume, otherwise the prices would be
     unknown and our analysis would be irrelevant.</p>
-    <h2 id="results">Results</h2>
+    <h2 class="unnumbered" id="results">Results</h2>
     <p>Below is a plot of implied volatilities (at the time of writing)
     for various call options on the following underlyings: AAPL, AMZN,
     GOOG, JNJ, META, XOM; all with expiry on 18th of August 2023.
@@ -81,8 +81,8 @@ API</h1>
     <figure>
     <img src="/images/polygon-option-smiles.svg" width="1000"
     alt="Call options on AAPL, AMZN, GOOG, JNJ, META and XOM expiring on 18 August 2023." />
-    <figcaption aria-hidden="true"><em>Call options on AAPL, AMZN, GOOG,
-    JNJ, META and XOM expiring on 18 August 2023.</em></figcaption>
+    <figcaption><strong>Figure 1.</strong> Call options on AAPL, AMZN,
+    GOOG, JNJ, META and XOM expiring on 18 August 2023.</figcaption>
     </figure>
     <p>It is straightforward to extend this analysis to other option
     types, expiries and underlyings. It is illustrative to observe the
@@ -94,8 +94,8 @@ API</h1>
     <figure>
     <img src="/images/polygon-spy-smiles.svg" width="600"
     alt="SPY call option smiles for the August, September and October 2023 expiries." />
-    <figcaption aria-hidden="true"><em>SPY call option smiles for the
-    August, September and October 2023 expiries.</em></figcaption>
+    <figcaption><strong>Figure 2.</strong> SPY call option smiles for
+    the August, September and October 2023 expiries.</figcaption>
     </figure>
     <p>A clear trend can be seen here: the smiles tighten as the expiry
     approaches. Equivalently, one observes that the second derivative of

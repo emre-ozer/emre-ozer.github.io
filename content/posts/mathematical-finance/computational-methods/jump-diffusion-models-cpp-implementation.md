@@ -300,13 +300,13 @@ $$
 
 and take $\nu = 0.1, \, \lambda=0.2, \, m\in\{0.9,1.0\}$ for the jump distribution. We consider European call and put options.
 
-![*Figure 1: Call option smiles on jump-diffusion prices for $m=0.9$.*](/images/jump-diffusion-call-smiles-m-09.svg){width=600}
+![Call option smiles on jump-diffusion prices for $m=0.9$.](/images/jump-diffusion-call-smiles-m-09.svg){width=600}
 
-![*Figure 2: Call option smiles on jump-diffusion prices for $m=1.0$.*](/images/jump-diffusion-call-smiles-m-10.svg){width=600}
+![Call option smiles on jump-diffusion prices for $m=1.0$.](/images/jump-diffusion-call-smiles-m-10.svg){width=600}
 
-![*Figure 3: Put option smiles on jump-diffusion prices for $m=0.9$.*](/images/jump-diffusion-put-smiles-m-09.svg){width=600}
+![Put option smiles on jump-diffusion prices for $m=0.9$.](/images/jump-diffusion-put-smiles-m-09.svg){width=600}
 
-![*Figure 4: Put option smiles on jump-diffusion prices for $m=1.0$.*](/images/jump-diffusion-put-smiles-m-10.svg){width=600}
+![Put option smiles on jump-diffusion prices for $m=1.0$.](/images/jump-diffusion-put-smiles-m-10.svg){width=600}
 
 Firstly, it is clear that the jump-diffusion model is able to produce smiles, at least for log-normally distributed jumps. It should be noted that the jump distribution will affect the shape of smiles, so this analysis is restricted to the log-normal case.
 
@@ -322,9 +322,9 @@ $$
 
 The results are shown below.
 
-![*Figure 5: Jump-diffusion price of a call option as a function of jump intensity for various expiry times.*](/images/jump-diffusion-call-intensity.svg){width=600}
+![Jump-diffusion price of a call option as a function of jump intensity for various expiry times.](/images/jump-diffusion-call-intensity.svg){width=600}
 
-![*Figure 6: Jump-diffusion price of a put option as a function of jump intensity for various expiry times.*](/images/jump-diffusion-put-intensity.svg){width=600}
+![Jump-diffusion price of a put option as a function of jump intensity for various expiry times.](/images/jump-diffusion-put-intensity.svg){width=600}
 
 In both cases, we observe that the price is a monotonically increasing function of $\lambda$ - that is:
 

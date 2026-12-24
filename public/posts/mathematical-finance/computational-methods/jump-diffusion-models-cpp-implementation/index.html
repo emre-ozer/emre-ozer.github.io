@@ -45,7 +45,7 @@ models: C++ implementation</h1>
     models.</a></em></p>
     <p>GitHub repository: <a
     href="https://github.com/emre-ozer/mathematical-finance/tree/main/jump_diffusion">jump_diffusion</a></p>
-    <h2 id="outline">Outline</h2>
+    <h2 class="unnumbered" id="outline">Outline</h2>
     <p>For this project, we focus on a jump-diffusion model with
     log-normally distributed jumps of the form
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>∼</mo><mi>m</mi><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>ν</mi><mn>2</mn></msup><mo>+</mo><mi>ν</mi><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J \sim m \exp(-\frac{1}{2}\nu^2 + \nu Z)</annotation></semantics></math>
@@ -64,8 +64,9 @@ models: C++ implementation</h1>
     intensity
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.</p></li>
     </ul>
-    <h2 id="part-1-analytic-and-monte-carlo-pricers">Part 1: analytic
-    and Monte-Carlo pricers</h2>
+    <h2 class="unnumbered"
+    id="part-1-analytic-and-monte-carlo-pricers">Part 1: analytic and
+    Monte-Carlo pricers</h2>
     <p>Let us recall the analytic price:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mfrac><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>T</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>T</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mrow><mi>n</mi><mi>!</mi></mrow></mfrac><mi>B</mi><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>n</mi></msub><mo>,</mo><mi>r</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
     \sum_{n=0}^{\infty} \frac{e^{-\lambda T} (\lambda T)^n}{n!} BS(S_n, \sigma_n, r, T, K),
@@ -142,7 +143,8 @@ models: C++ implementation</h1>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi mathvariant="script">𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>;</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(T) \sim \mathcal{P}(\lambda; T)</annotation></semantics></math>
     is Poisson distributed. To draw normal random variables, I use the
     inverse cumulative distribution.</p>
-    <h3 id="monte-carlo-generating-random-normal-variables">Monte-Carlo:
+    <h3 class="unnumbered"
+    id="monte-carlo-generating-random-normal-variables">Monte-Carlo:
     generating random normal variables</h3>
     <p>The idea is simple: first, draw a uniform random variable
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">X \in [0,1]</annotation></semantics></math>
@@ -229,7 +231,7 @@ models: C++ implementation</h1>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sample<span class="op">;</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-    <h3
+    <h3 class="unnumbered"
     id="monte-carlo-generating-poisson-random-variables">Monte-Carlo:
     generating Poisson random variables</h3>
     <p>For this, I refer to a method due to Knuth:</p>
@@ -298,8 +300,9 @@ models: C++ implementation</h1>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price <span class="op">/</span> N<span class="op">;</span></span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-    <h2 id="part-2-implied-volatility-and-smiles">Part 2: implied
-    volatility and smiles</h2>
+    <h2 class="unnumbered"
+    id="part-2-implied-volatility-and-smiles">Part 2: implied volatility
+    and smiles</h2>
     <p>Let us first recall how Newton’s method works: suppose we would
     like to find an
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
@@ -367,7 +370,8 @@ models: C++ implementation</h1>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    vol <span class="op">=</span> vol_i<span class="op">;</span> <span class="co">// restore initial volatility</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> guess<span class="op">;</span></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-    <h3 id="investigating-smiles">Investigating smiles</h3>
+    <h3 class="unnumbered" id="investigating-smiles">Investigating
+    smiles</h3>
     <p>We restrict ourselves to the following subspace of the stock
     parameter space:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>σ</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>50</mn><mo>,</mo><mn>51</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.25</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
@@ -379,31 +383,31 @@ models: C++ implementation</h1>
     options.</p>
     <figure>
     <img src="/images/jump-diffusion-call-smiles-m-09.svg" width="600"
-    alt="Figure 1: Call option smiles on jump-diffusion prices for m=0.9." />
-    <figcaption aria-hidden="true"><em>Figure 1: Call option smiles on
+    alt="Call option smiles on jump-diffusion prices for m=0.9." />
+    <figcaption><strong>Figure 1.</strong> Call option smiles on
     jump-diffusion prices for
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</figcaption>
     </figure>
     <figure>
     <img src="/images/jump-diffusion-call-smiles-m-10.svg" width="600"
-    alt="Figure 2: Call option smiles on jump-diffusion prices for m=1.0." />
-    <figcaption aria-hidden="true"><em>Figure 2: Call option smiles on
+    alt="Call option smiles on jump-diffusion prices for m=1.0." />
+    <figcaption><strong>Figure 2.</strong> Call option smiles on
     jump-diffusion prices for
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</figcaption>
     </figure>
     <figure>
     <img src="/images/jump-diffusion-put-smiles-m-09.svg" width="600"
-    alt="Figure 3: Put option smiles on jump-diffusion prices for m=0.9." />
-    <figcaption aria-hidden="true"><em>Figure 3: Put option smiles on
+    alt="Put option smiles on jump-diffusion prices for m=0.9." />
+    <figcaption><strong>Figure 3.</strong> Put option smiles on
     jump-diffusion prices for
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</figcaption>
     </figure>
     <figure>
     <img src="/images/jump-diffusion-put-smiles-m-10.svg" width="600"
-    alt="Figure 4: Put option smiles on jump-diffusion prices for m=1.0." />
-    <figcaption aria-hidden="true"><em>Figure 4: Put option smiles on
+    alt="Put option smiles on jump-diffusion prices for m=1.0." />
+    <figcaption><strong>Figure 4.</strong> Put option smiles on
     jump-diffusion prices for
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</figcaption>
     </figure>
     <p>Firstly, it is clear that the jump-diffusion model is able to
     produce smiles, at least for log-normally distributed jumps. It
@@ -416,8 +420,8 @@ models: C++ implementation</h1>
     is increased, smiles tighted and their minimum approaches the spot
     at
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S=100</annotation></semantics></math>.</p>
-    <h2 id="part-3-varying-jump-intensity">Part 3: varying jump
-    intensity</h2>
+    <h2 class="unnumbered" id="part-3-varying-jump-intensity">Part 3:
+    varying jump intensity</h2>
     <p>In this final section we investigate the jump-diffusion price of
     vanilla call and put options as a function of the jump intensity
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
@@ -428,17 +432,17 @@ models: C++ implementation</h1>
     <p>The results are shown below.</p>
     <figure>
     <img src="/images/jump-diffusion-call-intensity.svg" width="600"
-    alt="Figure 5: Jump-diffusion price of a call option as a function of jump intensity for various expiry times." />
-    <figcaption aria-hidden="true"><em>Figure 5: Jump-diffusion price of
-    a call option as a function of jump intensity for various expiry
-    times.</em></figcaption>
+    alt="Jump-diffusion price of a call option as a function of jump intensity for various expiry times." />
+    <figcaption><strong>Figure 5.</strong> Jump-diffusion price of a
+    call option as a function of jump intensity for various expiry
+    times.</figcaption>
     </figure>
     <figure>
     <img src="/images/jump-diffusion-put-intensity.svg" width="600"
-    alt="Figure 6: Jump-diffusion price of a put option as a function of jump intensity for various expiry times." />
-    <figcaption aria-hidden="true"><em>Figure 6: Jump-diffusion price of
-    a put option as a function of jump intensity for various expiry
-    times.</em></figcaption>
+    alt="Jump-diffusion price of a put option as a function of jump intensity for various expiry times." />
+    <figcaption><strong>Figure 6.</strong> Jump-diffusion price of a put
+    option as a function of jump intensity for various expiry
+    times.</figcaption>
     </figure>
     <p>In both cases, we observe that the price is a monotonically
     increasing function of

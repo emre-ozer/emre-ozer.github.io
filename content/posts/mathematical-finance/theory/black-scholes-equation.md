@@ -5,7 +5,8 @@ toc: true
 
 Here, I will present three independent derivations of the Black-Scholes equation, assuming the risk-neutral pricing principle without proof. First, I will show how the equation emerges in the continuum limit of a binomial tree. The next method makes use of stochastic calculus and a simple no-arbitrage argument. Finally, I present the martingale pricing method, which is the simplest but requires a lot of formal mathematical background.
 
-**Claim.** Let $D(S,t)$ be a derivative whose value depends on an underlying $S$ and time $t$. Assume the underlying follows geometric Brownian motion with drift $\mu$ and volatility $\sigma$, which defines the stochastic process
+::: {.claim}
+Let $D(S,t)$ be a derivative whose value depends on an underlying $S$ and time $t$. Assume the underlying follows geometric Brownian motion with drift $\mu$ and volatility $\sigma$, which defines the stochastic process
 
 $$
 \frac{dS}{S} = \mu dt + \sigma dW,
@@ -16,6 +17,7 @@ where $W$ is a Brownian motion. Let the risk-free interest rate be $r$. Then, th
 $$
 rD = \pdv{D}{t} + rS\pdv{D}{S} + \frac{1}{2} \sigma^2 S^2 \pdv{^2 D}{S^2}.
 $$
+:::
 
 **Risk-neutral pricing:** we state without proof that the unique arbitrage-free price of a derivative is given by the expectation value of the derivative under the risk-neutral probability measure. Let us define this measure now.
 
@@ -97,11 +99,13 @@ where I used $\E[\mathcal{N}(0,1)^2] = 1$. By risk-neutral pricing, the expected
 
 This method is much more straightforward, provided one is familiar with Itô's lemma.
 
-**Itô's lemma:** Consider a stochastic process $X_t$, and a function $f = f(t,X)$. The process followed by $f$ is:
+::: {.lemma title="Itô’s lemma"}
+Consider a stochastic process $X_t$, and a function $f = f(t,X)$. The process followed by $f$ is:
 
 $$
 df = \pdv{f}{t}dt + \pdv{f}{X}dX + \frac{1}{2}\pdv{^2f}{X^2} dX^2, \quad \text{where} \quad dt^2 = 0,\quad dt dW = 0, \quad dW^2 = dt.
 $$
+:::
 
 Applying Itô's lemma to a derivative $D$ on an underlying following geometric Brownian motion yields:
 
@@ -130,7 +134,8 @@ which is the Black-Scholes equation.
 
 We need a series of mathematical facts about martingales and measure changes on the space of Brownian motions.
 
-**Fact 1 (Martingales):** a process $X_t$ is a martingale if for all $t,s$ with $t > s$, the conditional expectation of $X_t$ in filtration $\mathcal{F}_s$ is $X_s$:
+::: {.fact title="Martingales"}
+a process $X_t$ is a martingale if for all $t,s$ with $t > s$, the conditional expectation of $X_t$ in filtration $\mathcal{F}_s$ is $X_s$:
 
 $$
 \E(X_t \mid \mathcal{F}_s) = X_s.
@@ -143,12 +148,17 @@ dX_t = \varphi(X_t) dW_t
 $$
 
 are martingales.
+:::
 
-**Fact 2 (Martingale pricing):** there can be no arbitrage if all tradable assets in a market are martingales. This is easy to see in zero-interest case: suppose all tradable assets are martingales. The expected value of any portfolio equals today's value, and so if the portfolio has value $P=0$ initially, the existence of a non-zero probability of $P>0$ at a later time implies the existence of a non-zero probability of $P<0$ at that same time.
+::: {.fact title="Martingale pricing"}
+there can be no arbitrage if all tradable assets in a market are martingales. This is easy to see in zero-interest case: suppose all tradable assets are martingales. The expected value of any portfolio equals today's value, and so if the portfolio has value $P=0$ initially, the existence of a non-zero probability of $P>0$ at a later time implies the existence of a non-zero probability of $P<0$ at that same time.
 
 In the non-zero interest case, one denominates all assets in zero-coupon riskless bonds, effectively working with the discounted values. Therefore, denoting the riskless bond as $B_t$, one demands for all tradable assets $A_t$ that the process $A_t/B_t$ is a martingale.
+:::
 
-**Fact 3 (Measure change):** a measure change on the space of Brownian paths is equivalent to changing the drift of the Brownian motion. That is, given some Brownian motion $W_t$ under some measure, there exists an equivalent measure under which the process $\tilde{W}_t = W_t - \nu t$ is a Brownian motion, for a reasonable function $\nu$.
+::: {.fact title="Measure change"}
+a measure change on the space of Brownian paths is equivalent to changing the drift of the Brownian motion. That is, given some Brownian motion $W_t$ under some measure, there exists an equivalent measure under which the process $\tilde{W}_t = W_t - \nu t$ is a Brownian motion, for a reasonable function $\nu$.
+:::
 
 Combining these facts, let us consider a stock following geometric Brownian motion in the real-world measure and a riskless bond with continuously compounding interest rate $r$:
 

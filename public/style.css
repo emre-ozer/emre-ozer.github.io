@@ -50,3 +50,16 @@ figure img {
     max-width: 100%;
     height: auto;
 }
+
+figcaption {
+    font-style: italic;
+}
+
+figcaption strong {
+    font-style: normal;
+}
+
+.proof > :last-child::after {
+    content: "□";
+    float: right;
+}

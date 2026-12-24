@@ -75,7 +75,8 @@ $$
 
 where $S_T$ is evolved with drift $r-\lambda\E_J[J-1]$ and the superposed Poisson jumps.
 
-**Claim (Itô's lemma for Poisson driven processes):** Let $X_t$ be driven with a Poisson process and drift:
+::: {.claim title="Itô's lemma for Poisson driven processes"}
+Let $X_t$ be driven with a Poisson process and drift:
 
 $$
 dX_t = \mu_t dt + g_t dN_t.
@@ -88,6 +89,7 @@ df(X_t) = \mu_t f'(X_t) dt + \left[f(X_{t_-} + g_t) - f(X_{t_-})\right] dN_t.
 $$
 
 Of course, any additional stochastic terms (such as Brownian motion) will be orthogonal to the Poisson term (that is, there will be no Itô terms). I will not provide the proof for this here.
+:::
 
 Let us compute the process for $\log S_T$. In our case, we let $g_t = S_t(J-1)$ and $f = \log$. The Poisson term becomes:
 
@@ -208,13 +210,17 @@ $$
 \alpha = \alpha (t, S_{t_-}), \quad \beta = \beta(t, S_{t_-}).
 $$
 
-**Claim:** suppose stock $S$ follows a jump-diffusion process. No arbitrage price of any vanilla option on $S$ with *convex* payoff is *greater than* the price obtained by taking no jumps.
+::: {.claim}
+suppose stock $S$ follows a jump-diffusion process. No arbitrage price of any vanilla option on $S$ with *convex* payoff is *greater than* the price obtained by taking no jumps.
+:::
 
-*Proof:* the price of the option is a convex function of spot in the Black-Scholes world. Let $C_{\text{BS}}(t,S_t)$ denote the Black-Scholes price. Continuous hedging strategy is to set up a portfolio worth initially $C_{\text{BS}}(0, S_0)$ and at any given time hold $\partial C_{\text{BS}}/\partial S$ units of stock and rest in bonds. Without jumps, this portfolio replicates the option perfectly.
+::: {.proof}
+the price of the option is a convex function of spot in the Black-Scholes world. Let $C_{\text{BS}}(t,S_t)$ denote the Black-Scholes price. Continuous hedging strategy is to set up a portfolio worth initially $C_{\text{BS}}(0, S_0)$ and at any given time hold $\partial C_{\text{BS}}/\partial S$ units of stock and rest in bonds. Without jumps, this portfolio replicates the option perfectly.
 
 The key point here is that the value of this delta-hedged portfolio at any given time as a function of $S$ equals the *tangent* line (on the $S$-price plane) through the point $(S_t, C_{\text{BS}}(t,S_t) )$.
 
 Convexity implies that any jump will make the delta-hedged portfolio worth less than the option, since the admissible functions of the self-financing portfolio are previsible. Therefore, the portfolio set up at cost $C_{\text{BS}}(0,S_0)$ is worth less than the payoff at expiry if any jumps occur in the interval $[0,T]$. QED.
+:::
 
 ## Choosing the measure and model calibration
 

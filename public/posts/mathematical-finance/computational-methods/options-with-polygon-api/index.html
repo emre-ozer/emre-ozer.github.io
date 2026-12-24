@@ -32,7 +32,8 @@
     were in 2023.</em></p>
     <p>GitHub repository for this project: <a
     href="https://github.com/emre-ozer/mathematical-finance/blob/main/polygon-options/option.py">option.py</a></p>
-    <h2 id="what-is-polygon.io">What is polygon.io?</h2>
+    <h2 class="unnumbered" id="what-is-polygon.io">What is
+    polygon.io?</h2>
     <p><a href="https://polygon.io">polygon.io</a> provides APIs for
     various financial markets including stock, option, index, forex and
     crypto. For this project, we will need option market data (as well
@@ -48,7 +49,7 @@
     <p>For reference, here is the documentation I have referred to: <a
     href="https://polygon.readthedocs.io/en/latest/index.html">Polygon
     Python documentation</a></p>
-    <h2 id="roadmap">Roadmap</h2>
+    <h2 class="unnumbered" id="roadmap">Roadmap</h2>
     <p>Here is a rough outline of the roadmap I followed for the
     implementation:</p>
     <ol type="1">
@@ -74,7 +75,8 @@
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>reference_client <span class="op">=</span> polygon.ReferenceClient(client_ID)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>stocks_client <span class="op">=</span> polygon.StocksClient(client_ID)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>options_client <span class="op">=</span> polygon.OptionsClient(client_ID)</span></code></pre></div>
-    <h2 id="determining-inputs">Determining inputs</h2>
+    <h2 class="unnumbered" id="determining-inputs">Determining
+    inputs</h2>
     <ul>
     <li><p><strong>Risk-free interest rate:</strong> for this, I use the
     risk-free one-year treasury rate. Note that this rate (yield)
@@ -118,7 +120,8 @@
     <li><p><strong>Strike:</strong> this is a user input, determined by
     the particular option contract one is interested in.</p></li>
     </ul>
-    <h2 id="computing-the-implied-volatility">Computing the implied
+    <h2 class="unnumbered"
+    id="computing-the-implied-volatility">Computing the implied
     volatility</h2>
     <p>This is simple, one just needs to fetch the market price of the
     option and solve for
@@ -154,7 +157,7 @@
     <div class="sourceCode" id="cb6"><pre
     class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> __phi(<span class="va">self</span>, x):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="fl">1.0</span> <span class="op">+</span> erf(x <span class="op">/</span> sqrt(<span class="fl">2.0</span>))) <span class="op">/</span> <span class="fl">2.0</span></span></code></pre></div>
-    <h2 id="greeks">Greeks</h2>
+    <h2 class="unnumbered" id="greeks">Greeks</h2>
     <p>Once we have solved for the implied volatility, we simply
     evaluate the analytic expressions for the Greeks. See <a
     href="/posts/mathematical-finance/theory/vanilla-greeks">Vanilla
@@ -176,7 +179,8 @@
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> exp(<span class="op">-</span>d<span class="op">*</span>T)<span class="op">*</span><span class="va">self</span>.__phi(a1) <span class="op">+</span> (exp(<span class="op">-</span>d<span class="op">*</span>T)<span class="op">*</span>S<span class="op">*</span>exp(<span class="op">-</span>a1<span class="op">*</span>a1<span class="op">/</span><span class="dv">2</span>) <span class="op">-</span> exp(<span class="op">-</span>r<span class="op">*</span>T)<span class="op">*</span>K<span class="op">*</span>exp(<span class="op">-</span>a2<span class="op">*</span>a2<span class="op">/</span><span class="dv">2</span>)) <span class="op">/</span> (S<span class="op">*</span>vol<span class="op">*</span>sqrt(<span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>T)) <span class="op">-</span> exp(<span class="op">-</span>d<span class="op">*</span>T)</span></code></pre></div>
     <p>where the type variable equals <code>'C'</code> for a call, and
     <code>'P'</code> for a put.</p>
-    <h2 id="output-and-a-test-run">Output and a test run</h2>
+    <h2 class="unnumbered" id="output-and-a-test-run">Output and a test
+    run</h2>
     <p>I have structured the output similar to the polygon’s snapshot
     function, it returns a set of dictionaries:</p>
     <div class="sourceCode" id="cb8"><pre

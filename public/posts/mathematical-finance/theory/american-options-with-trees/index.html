@@ -37,8 +37,8 @@ trees</h1>
     vanilla option prices. We focus on European and American call and
     put options, and consider their prices as functions of the dividend
     rate, spot and expiry.</p>
-    <h2 id="theory-qualitative-features">Theory: qualitative
-    features</h2>
+    <h2 class="unnumbered" id="theory-qualitative-features">Theory:
+    qualitative features</h2>
     <p>Here are some theoretical results:</p>
     <ol type="1">
     <li><p>An American option is worth at least as much as a European
@@ -105,24 +105,25 @@ trees</h1>
     governs the riskless profit provided by the money market
     account.</p></li>
     </ol>
-    <h2 id="observations">Observations</h2>
+    <h2 class="unnumbered" id="observations">Observations</h2>
     <p>For all of the following, I fix the number of time steps to
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">N=500</annotation></semantics></math>,
     and always compute the even-odd averaged tree price. For European
     options, I use the analytic prices.</p>
-    <h3 id="part-1-dividend-rate">Part 1: dividend rate</h3>
+    <h3 class="unnumbered" id="part-1-dividend-rate">Part 1: dividend
+    rate</h3>
     <p>We consider first the at-the-money case.</p>
     <figure>
     <img src="/images/american-options-with-trees-dividends-atm.svg"
     width="1000"
-    alt="Figure 1: At-the-money (S=K=100) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
-    <figcaption aria-hidden="true"><em>Figure 1: At-the-money
+    alt="At-the-money (S=K=100) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
+    <figcaption><strong>Figure 1.</strong> At-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=K=100)</annotation></semantics></math>
     American and European call (left) and put (right) option prices as a
     function of the ratio of dividend and interest rates
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">d/r</annotation></semantics></math>.
     The remaining parameters are fixed to
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></figcaption>
     </figure>
     <p>As expected, at
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
@@ -138,14 +139,14 @@ trees</h1>
     <img
     src="/images/american-options-with-trees-dividends-low-strike.svg"
     width="1000"
-    alt="Figure 2: In/out-the-money (S=100, \; K=80) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
-    <figcaption aria-hidden="true"><em>Figure 2: In/out-the-money
+    alt="In/out-the-money (S=100, \; K=80) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
+    <figcaption><strong>Figure 2.</strong> In/out-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>80</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=100, \; K=80)</annotation></semantics></math>
     American and European call (left) and put (right) option prices as a
     function of the ratio of dividend and interest rates
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">d/r</annotation></semantics></math>.
     The remaining parameters are fixed to
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></figcaption>
     </figure>
     <p>The put option prices converge, although a slight difference can
     still be observed at
@@ -164,21 +165,22 @@ trees</h1>
     <img
     src="/images/american-options-with-trees-dividends-high-strike.svg"
     width="1000"
-    alt="Figure 3: Out/in-the-money (S=100, \; K=120) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
-    <figcaption aria-hidden="true"><em>Figure 3: Out/in-the-money
+    alt="Out/in-the-money (S=100, \; K=120) American and European call (left) and put (right) option prices as a function of the ratio of dividend and interest rates d/r. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
+    <figcaption><strong>Figure 3.</strong> Out/in-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>120</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=100, \; K=120)</annotation></semantics></math>
     American and European call (left) and put (right) option prices as a
     function of the ratio of dividend and interest rates
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">d/r</annotation></semantics></math>.
     The remaining parameters are fixed to
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></figcaption>
     </figure>
     <p>The opposite trend to the case before is observed: call prices
     converge and the put price saturates at
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mi>S</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">K-S = 20</annotation></semantics></math>
     below some dividend rate
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≈</mo><mn>1.25</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">d \approx 1.25r</annotation></semantics></math>.</p>
-    <h3 id="part-2-time-to-expiry">Part 2: time to expiry</h3>
+    <h3 class="unnumbered" id="part-2-time-to-expiry">Part 2: time to
+    expiry</h3>
     <p>Now, consider the call and put prices as a function of time to
     expiry
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
@@ -193,8 +195,8 @@ trees</h1>
     <figure>
     <img src="/images/american-options-with-trees-expiry.svg"
     width="1000"
-    alt="Figure 4: At-the-money (S=100, \; K=100) American and European call (left) and put (right) option prices as a function of the time to expiry. For the put option, the dividend rate is d=0, whereas for the call it is d=0.05. The remaining parameters are fixed to r=0.05, \sigma =0.2." />
-    <figcaption aria-hidden="true"><em>Figure 4: At-the-money
+    alt="At-the-money (S=100, \; K=100) American and European call (left) and put (right) option prices as a function of the time to expiry. For the put option, the dividend rate is d=0, whereas for the call it is d=0.05. The remaining parameters are fixed to r=0.05, \sigma =0.2." />
+    <figcaption><strong>Figure 4.</strong> At-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=100, \; K=100)</annotation></semantics></math>
     American and European call (left) and put (right) option prices as a
     function of the time to expiry. For the put option, the dividend
@@ -203,9 +205,9 @@ trees</h1>
     whereas for the call it is
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">d=0.05</annotation></semantics></math>.
     The remaining parameters are fixed to
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, \sigma =0.2.</annotation></semantics></math></em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, \sigma =0.2.</annotation></semantics></math></figcaption>
     </figure>
-    <h3 id="part-3-spot">Part 3: spot</h3>
+    <h3 class="unnumbered" id="part-3-spot">Part 3: spot</h3>
     <p>In this part, we plot American and European call and put option
     prices as a function of the spot. We also plot the payoff (intrinsic
     value). We expect to see the American option prices to be greater
@@ -215,15 +217,15 @@ trees</h1>
     bounds.</p>
     <figure>
     <img src="/images/american-options-with-trees-spot.svg" width="1000"
-    alt="Figure 5: American and European call (left) and put (right) option prices as a function of the spot. For the put option, the dividend rate is d=0, whereas for the call it is d=0.1. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
-    <figcaption aria-hidden="true"><em>Figure 5: American and European
-    call (left) and put (right) option prices as a function of the spot.
-    For the put option, the dividend rate is
+    alt="American and European call (left) and put (right) option prices as a function of the spot. For the put option, the dividend rate is d=0, whereas for the call it is d=0.1. The remaining parameters are fixed to r=0.05, T=1, \sigma =0.2." />
+    <figcaption><strong>Figure 5.</strong> American and European call
+    (left) and put (right) option prices as a function of the spot. For
+    the put option, the dividend rate is
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>,
     whereas for the call it is
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">d=0.1</annotation></semantics></math>.
     The remaining parameters are fixed to
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></em></figcaption>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>0.2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r=0.05, T=1, \sigma =0.2.</annotation></semantics></math></figcaption>
     </figure>
   </main>
 </body>

@@ -6,15 +6,18 @@ The following pops up in many places, one example being the proof of Liouvilleâ€
 
 For notational convenience, I will denote equality up to linear order in $\epsilon$ with $\approx$.
 
-**Claim.** Given any matrix $M$, one has
+::: {.claim}
+Given any matrix $M$, one has
 
 $$
 \mathrm{det}(I + \epsilon M) = 1 + \epsilon \mathrm{Tr}(M) + \mathcal{O}(\epsilon^2) \approx 1 + \epsilon \mathrm{Tr}(M),
 $$
 
 where $I$ is the identity matrix.
+:::
 
-*Proof 1.* There are many ways to proceed, the purest is to start with the following definition of the determinant:
+::: {.proof title="1"}
+There are many ways to proceed, the purest is to start with the following definition of the determinant:
 
 $$
 \mathrm{det}(M) = \sum_{\pi \in S_n} \mathrm{sgn}(\pi) \prod_{i=1}^n M_{i\pi(i)},
@@ -33,8 +36,10 @@ Here comes the clever bit: suppose $\pi$ is not the identity element in $S_n$. T
 $$
 \mathrm{det}(I + \epsilon M) \approx \prod_{i=1}^n (1 + \epsilon M_{ii}) \approx 1 + \epsilon \sum_{i=1}^n M_{ii} = 1 + \epsilon \mathrm{Tr}(M).
 $$
+:::
 
-*Proof 2.* An easier proof is to work in terms of the eigenvalues, in terms of which the determinant and trace take the forms:
+::: {.proof title="2"}
+An easier proof is to work in terms of the eigenvalues, in terms of which the determinant and trace take the forms:
 
 $$
 \mathrm{det}(M) = \prod_i \lambda_i, \qquad \mathrm{Tr}(M) = \sum_i \lambda_i.
@@ -45,3 +50,4 @@ The result directly follows:
 $$
 \mathrm{det}(1 + \epsilon M) = \prod_i (1 + \epsilon \lambda_i) \approx 1 + \epsilon \sum_i \lambda_i = 1 + \epsilon \mathrm{Tr}(M).
 $$
+:::

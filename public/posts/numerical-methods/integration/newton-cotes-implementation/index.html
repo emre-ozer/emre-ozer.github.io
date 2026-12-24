@@ -29,7 +29,7 @@ implementation</h1>
       interpolation</a></li>
       </ul>
     </nav>
-    <h2 id="how-to-implement">How to implement?</h2>
+    <h2 class="unnumbered" id="how-to-implement">How to implement?</h2>
     <p>I wrote a very basic implementation of the Newton-Cotes method to
     arbitrary order in Python. In this section, I will go over (not in
     too much detail) how it all works.</p>
@@ -86,7 +86,8 @@ implementation</h1>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> c, n <span class="kw">in</span> <span class="bu">zip</span>(coeff,nodes):</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            I <span class="op">+=</span> c<span class="op">*</span>f(a<span class="op">+</span>h<span class="op">*</span>(k<span class="op">+</span>n),<span class="op">*</span>args)</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> h<span class="op">*</span>I</span></code></pre></div>
-    <h2 id="test-1-error-bound-order">Test 1: Error bound order</h2>
+    <h2 class="unnumbered" id="test-1-error-bound-order">Test 1: Error
+    bound order</h2>
     <p>Let’s test our theory and implementation. We know how to
     calculate the scaling of the error bound in interval length
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
@@ -123,14 +124,15 @@ implementation</h1>
     <img src="/images/newton-cotes-implementation-step-size.svg"
     width="500"
     alt="Integration error for the sine function as a function of step size." />
-    <figcaption aria-hidden="true"><em>Integration error for the sine
-    function as a function of step size.</em></figcaption>
+    <figcaption><strong>Figure 1.</strong> Integration error for the
+    sine function as a function of step size.</figcaption>
     </figure>
     <p>We see that, as expected from theory, the error orders are
     grouped up in pairs. It would be interesting to compute the exact
     error coefficient and compare the error bound to the actual error
     for different types of functions.</p>
-    <h2 id="test-2-runges-phenomenon">Test 2: Runge’s phenomenon</h2>
+    <h2 class="unnumbered" id="test-2-runges-phenomenon">Test 2: Runge’s
+    phenomenon</h2>
     <p>Consider the function</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
     f(x) = \frac{1}{1+25x^2},
@@ -155,8 +157,8 @@ implementation</h1>
     <img src="/images/newton-cotes-implementation-runge-error.svg"
     width="600"
     alt="Integration error for the Runge function as the order increases." />
-    <figcaption aria-hidden="true"><em>Integration error for the Runge
-    function as the order increases.</em></figcaption>
+    <figcaption><strong>Figure 2.</strong> Integration error for the
+    Runge function as the order increases.</figcaption>
     </figure>
     <p>Note again the logarithmic scale on the error axis. We see, for
     all values of
@@ -197,8 +199,8 @@ implementation</h1>
     the error should diverge. But it shows that the divergence, caused
     by the factorial growth of the derivatives of the function, is
     consistent with the theory.</p>
-    <h2 id="test-3-lagrange-interpolation">Test 3: Lagrange
-    interpolation</h2>
+    <h2 class="unnumbered" id="test-3-lagrange-interpolation">Test 3:
+    Lagrange interpolation</h2>
     <p>First, we write a function which returns the <a
     href="/posts/numerical-methods/integration/lagrange-polynomial-interpolation">Lagrange
     interpolating polynomial</a>, given a function and a set of nodes. A
@@ -247,8 +249,8 @@ implementation</h1>
     src="/images/newton-cotes-implementation-sine-interpolation.svg"
     width="600"
     alt="Lagrange interpolation of the sine function with 5, 10, 20 and 35 nodes." />
-    <figcaption aria-hidden="true"><em>Lagrange interpolation of the
-    sine function with 5, 10, 20 and 35 nodes.</em></figcaption>
+    <figcaption><strong>Figure 3.</strong> Lagrange interpolation of the
+    sine function with 5, 10, 20 and 35 nodes.</figcaption>
     </figure>
     <p>This shows a general characteristic, where as
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
@@ -269,8 +271,8 @@ implementation</h1>
     src="/images/newton-cotes-implementation-runge-interpolation.svg"
     width="600"
     alt="Lagrange interpolation of the Runge function with equally spaced nodes." />
-    <figcaption aria-hidden="true"><em>Lagrange interpolation of the
-    Runge function with equally spaced nodes.</em></figcaption>
+    <figcaption><strong>Figure 4.</strong> Lagrange interpolation of the
+    Runge function with equally spaced nodes.</figcaption>
     </figure>
     <p>Here is the polynomial for
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>
@@ -279,8 +281,8 @@ implementation</h1>
     <img src="/images/newton-cotes-implementation-runge-100-nodes.svg"
     width="600"
     alt="The Runge function and its interpolating polynomial with 100 nodes." />
-    <figcaption aria-hidden="true"><em>The Runge function and its
-    interpolating polynomial with 100 nodes.</em></figcaption>
+    <figcaption><strong>Figure 5.</strong> The Runge function and its
+    interpolating polynomial with 100 nodes.</figcaption>
     </figure>
   </main>
 </body>

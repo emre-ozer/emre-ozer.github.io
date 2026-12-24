@@ -54,7 +54,7 @@ convergence and oscillations</h1>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">S/K</annotation></semantics></math>.
     We will consider at-the-money, slightly in/out-of-money and far
     in/out-of-money cases.</p>
-    <h2 id="case-1">Case 1: at-the-money
+    <h2 class="unnumbered" id="case-1">Case 1: at-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=K=100)</annotation></semantics></math></h2>
     <p>First, we will look at the simpler type of oscillation: even-odd
     oscillation. This is simply the statement that tree prices for even
@@ -71,18 +71,18 @@ convergence and oscillations</h1>
     and
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
     layer trees.</p>
-    <figure>
+    <figure id="fig:atm">
     <img src="/images/binomial-tree-convergence-atm.svg" width="800"
-    alt="Figure 1: At-the-money call (left) and put (right) option price errors as functions of N. Blue dots are single N layer prices, red dots are average prices of N and N+1 layers." />
-    <figcaption aria-hidden="true"><em>Figure 1: At-the-money call
-    (left) and put (right) option price errors as functions of N. Blue
-    dots are single
+    alt="At-the-money call (left) and put (right) option price errors as functions of N. Blue dots are single N layer prices, red dots are average prices of N and N+1 layers." />
+    <figcaption><strong>Figure 1.</strong> At-the-money call (left) and
+    put (right) option price errors as functions of N. Blue dots are
+    single
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
     layer prices, red dots are average prices of
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
     and
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
-    layers.</em></figcaption>
+    layers.</figcaption>
     </figure>
     <p>Even-odd oscillations are evident: one curve corresponds to odd
     values of
@@ -116,10 +116,10 @@ convergence and oscillations</h1>
     up to 2000:</p>
     <figure>
     <img src="/images/binomial-tree-convergence-atm-large-n.svg"
-    width="800" alt="Figure 2: Extension of figure 1 to larger N." />
-    <figcaption aria-hidden="true"><em>Figure 2: Extension of figure 1
-    to larger
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</em></figcaption>
+    width="800" alt="Extension of figure 1 to larger N." />
+    <figcaption><strong>Figure 2.</strong> Extension of figure <a
+    href="#fig:atm">1</a> to larger
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</figcaption>
     </figure>
     <p>The two overlapping curves correspond to even and odd layers,
     with each oscillations in a qualitatively similar manner. It is
@@ -132,22 +132,22 @@ convergence and oscillations</h1>
     vanilla options. It would be interesting to consider different types
     of options (such as exotics, digitals, down-and-outs) to see whether
     similar oscillations also occur in those cases.</p>
-    <h2 id="case-2-1">Case 2.1: slightly in/out-of-money
+    <h2 class="unnumbered" id="case-2-1">Case 2.1: slightly
+    in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>120</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=120, \; K = 100)</annotation></semantics></math></h2>
     <p>We repeat the same analysis, for
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">N = 100,101,\ldots,1000</annotation></semantics></math>.
     Again, we consider both put and call options. Both types of
     oscillations are evident from the plot:</p>
-    <figure>
+    <figure id="fig:spot-120">
     <img src="/images/binomial-tree-convergence-spot-120.svg"
     width="800"
-    alt="Figure 3: Slightly in/out-of-money (S=120,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
-    <figcaption aria-hidden="true"><em>Figure 3: Slightly
-    in/out-of-money
+    alt="Slightly in/out-of-money (S=120,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
+    <figcaption><strong>Figure 3.</strong> Slightly in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>120</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=120,\,K=100)</annotation></semantics></math>
     call (left) and put (right) option price errors as functions of N.
     Non-averaged prices shown in blue, averaged prices shown in
-    red.</em></figcaption>
+    red.</figcaption>
     </figure>
     <p>There are a couple features of interest: firstly, the
     large-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
@@ -170,10 +170,11 @@ convergence and oscillations</h1>
     <figure>
     <img src="/images/binomial-tree-convergence-spot-120-log.svg"
     width="800"
-    alt="Figure 4: Positive subset of data shown in figure 3, with x and y axes logarithmically scaled. (Negative error data points not shown)." />
-    <figcaption aria-hidden="true"><em>Figure 4: Positive subset of data
-    shown in figure 3, with x and y axes logarithmically scaled.
-    (Negative error data points not shown).</em></figcaption>
+    alt="Positive subset of data shown in figure 3, with x and y axes logarithmically scaled. (Negative error data points not shown)." />
+    <figcaption><strong>Figure 4.</strong> Positive subset of data shown
+    in figure <a href="#fig:spot-120">3</a>, with x and y axes
+    logarithmically scaled. (Negative error data points not
+    shown).</figcaption>
     </figure>
     <p>The local maxima, for both non-averaged and averaged cases,
     displays a linear relationship on the log-log plot. This indicates a
@@ -196,78 +197,79 @@ convergence and oscillations</h1>
     function of
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
     This can be future work.</p>
-    <h2 id="case-2-2">Case 2.2: slightly in/out-of-money
+    <h2 class="unnumbered" id="case-2-2">Case 2.2: slightly
+    in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>80</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=80, \; K = 100)</annotation></semantics></math></h2>
     <p>A very similar pattern to the previous case emerges, but as
     expected the call price converges much more slowly and the put price
     more rapidly.</p>
-    <figure>
+    <figure id="fig:spot-80">
     <img src="/images/binomial-tree-convergence-spot-80.svg" width="800"
-    alt="Figure 5: Slightly in/out-of-money (S=80,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
-    <figcaption aria-hidden="true"><em>Figure 5: Slightly
-    in/out-of-money
+    alt="Slightly in/out-of-money (S=80,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
+    <figcaption><strong>Figure 5.</strong> Slightly in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>80</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=80,\,K=100)</annotation></semantics></math>
     call (left) and put (right) option price errors as functions of N.
     Non-averaged prices shown in blue, averaged prices shown in
-    red.</em></figcaption>
+    red.</figcaption>
     </figure>
     <figure>
     <img src="/images/binomial-tree-convergence-spot-80-log.svg"
     width="800"
-    alt="Figure 6: Positive subset of data shown in figure 5, with x and y axes logarithmically scaled. (Negative error data points not shown)." />
-    <figcaption aria-hidden="true"><em>Figure 6: Positive subset of data
-    shown in figure 5, with x and y axes logarithmically scaled.
-    (Negative error data points not shown).</em></figcaption>
+    alt="Positive subset of data shown in figure 5, with x and y axes logarithmically scaled. (Negative error data points not shown)." />
+    <figcaption><strong>Figure 6.</strong> Positive subset of data shown
+    in figure <a href="#fig:spot-80">5</a>, with x and y axes
+    logarithmically scaled. (Negative error data points not
+    shown).</figcaption>
     </figure>
-    <h2 id="case-3-1">Case 3.1: far in/out-of-money
+    <h2 class="unnumbered" id="case-3-1">Case 3.1: far in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>200</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 200, \; K =100)</annotation></semantics></math></h2>
     <p>This is an interesting case which is qualitatively different from
     the previous cases. The oscillations aren’t centered around zero,
     but approach zero from below.</p>
-    <figure>
+    <figure id="fig:spot-200">
     <img src="/images/binomial-tree-convergence-spot-200.svg"
     width="800"
-    alt="Figure 7: Far in/out-of-money (S=200,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
-    <figcaption aria-hidden="true"><em>Figure 7: Far in/out-of-money
+    alt="Far in/out-of-money (S=200,\,K=100) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
+    <figcaption><strong>Figure 7.</strong> Far in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>200</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=200,\,K=100)</annotation></semantics></math>
     call (left) and put (right) option price errors as functions of N.
     Non-averaged prices shown in blue, averaged prices shown in
-    red.</em></figcaption>
+    red.</figcaption>
     </figure>
     <figure>
     <img src="/images/binomial-tree-convergence-spot-200-log.svg"
     width="800"
-    alt="Figure 8: Absolute value of error data in figure 7, with x and y axes logarithmically scaled." />
-    <figcaption aria-hidden="true"><em>Figure 8: Absolute value of error
-    data in figure 7, with x and y axes logarithmically
-    scaled.</em></figcaption>
+    alt="Absolute value of error data in figure 7, with x and y axes logarithmically scaled." />
+    <figcaption><strong>Figure 8.</strong> Absolute value of error data
+    in figure <a href="#fig:spot-200">7</a>, with x and y axes
+    logarithmically scaled.</figcaption>
     </figure>
     <p>I would interpret this as a sort of “phase transition”, happening
     somewhere in the
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>120</mn><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">S\in[120,200]</annotation></semantics></math>
     region of parameter space, characterized by the overall
     oscillatory/decaying behaviour of the error vs. N curve.</p>
-    <h2 id="case-3-2">Case 3.2: far in/out-of-money
+    <h2 class="unnumbered" id="case-3-2">Case 3.2: far in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>200</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 100, \; K = 200)</annotation></semantics></math></h2>
     <p>Similar to the previous case with the call and put convergence
     rates reversed.</p>
-    <figure>
+    <figure id="fig:strike-200">
     <img src="/images/binomial-tree-convergence-strike-200.svg"
     width="800"
-    alt="Figure 9: Far in/out-of-money (S=100,\,K=200) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
-    <figcaption aria-hidden="true"><em>Figure 9: Far in/out-of-money
+    alt="Far in/out-of-money (S=100,\,K=200) call (left) and put (right) option price errors as functions of N. Non-averaged prices shown in blue, averaged prices shown in red." />
+    <figcaption><strong>Figure 9.</strong> Far in/out-of-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>K</mi><mo>=</mo><mn>200</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=100,\,K=200)</annotation></semantics></math>
     call (left) and put (right) option price errors as functions of N.
     Non-averaged prices shown in blue, averaged prices shown in
-    red.</em></figcaption>
+    red.</figcaption>
     </figure>
     <figure>
     <img src="/images/binomial-tree-convergence-strike-200-log.svg"
     width="800"
-    alt="Figure 10: Absolute value of error data in figure 9, with x and y axes logarithmically scaled." />
-    <figcaption aria-hidden="true"><em>Figure 10: Absolute value of
-    error data in figure 9, with x and y axes logarithmically
-    scaled.</em></figcaption>
+    alt="Absolute value of error data in figure 9, with x and y axes logarithmically scaled." />
+    <figcaption><strong>Figure 10.</strong> Absolute value of error data
+    in figure <a href="#fig:strike-200">9</a>, with x and y axes
+    logarithmically scaled.</figcaption>
     </figure>
   </main>
 </body>

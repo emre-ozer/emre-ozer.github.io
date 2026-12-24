@@ -3,7 +3,9 @@ title: Newton-Cotes - theory
 toc: true
 ---
 
-*Disclaimer:* I am not an expert on numerical analysis. All implementation are mine and I haven't spent too much time on them. The source is the lecture notes I have taken for the Mathematical Methods course at Imperial College.
+::: {.disclaimer}
+I am not an expert on numerical analysis. All implementation are mine and I haven't spent too much time on them. The source is the lecture notes I have taken for the Mathematical Methods course at Imperial College.
+:::
 
 ## Introduction
 
@@ -19,7 +21,7 @@ Our goal is to obtain the best accuracy while minimising the number of calculati
 
 The idea is to approximate $f(x)$ by picking a set of points (*nodes*), and joining consecutive nodes by line segments, like below:
 
-![*Trapezium rule with four nodes.*](/images/newton-cotes-theory-trapezium.svg){width=600}
+![Trapezium rule with four nodes.](/images/newton-cotes-theory-trapezium.svg){width=600}
 
 The integral is approximated by the area bounded by the trapeziums. The general expression for a set of $n$ nodes $\{x_k\}$ is
 
@@ -164,7 +166,8 @@ $$
 
 I chose to restrict to the interval $[0,1]$, which we are free to do without loss of generality as any changes in the integration range can be compensated by an appropriate scaling of the polynomials.
 
-**Example (Trapezium).** Let's check this condition for the trapezium rule:
+::: {.example title="Trapezium"}
+Let's check this condition for the trapezium rule:
 
 $$
 \begin{aligned}
@@ -175,8 +178,10 @@ p &= 2: \int_0^1 x^2 dx = \frac{1}{3} \neq \frac{1}{2}(0) + \frac{1}{2}(1)
 $$
 
 We see that we can satisfy the condition up to $\ell=1$, and so the error is on the order $\mathcal{O}(h^2)$.
+:::
 
-**Example (Simpson).** Similarly for Simpson's rule:
+::: {.example title="Simpson"}
+Similarly for Simpson's rule:
 
 $$
 \begin{aligned}
@@ -189,6 +194,7 @@ p &= 4: \int_0^1 x^4 dx = \frac{1}{5} \neq \frac{1}{6}(0) + \frac{4}{6}\left( \f
 $$
 
 Here, we can solve until $\ell=3$, so the error is on order $\mathcal{O}(h^4)$.
+:::
 
 In general, since we have $m+1$ weights to determine, at a minimum we should be able to satisfy $m+1$ equations and so the error will be as least as good as $\mathcal{O}(h^{m+1})$. However, it may be the case - as it is with Simpson's rule - that $m+1$ weights are able to satisfy $m+2$ equations and so the error order is suppressed by an additional factor of $h$.
 
@@ -207,7 +213,8 @@ and the error order is determined by the maximum number $\ell$ of such equations
 
 ## Appendix: Lagrange remainder
 
-**Claim 1:** The error $R_n$ after $n$ terms of a Taylor series,
+::: {.claim #claim:remainder}
+The error $R_n$ after $n$ terms of a Taylor series,
 
 $$
 f(x) = f(x_0) + f'(x_0) (x-x_0) + \cdots + f^{(n)}(x_0) \frac{(x-x_0)^n}{n!} + R_n,
@@ -218,8 +225,10 @@ is given by
 $$
 R_n = \int_{x_0}^{x} f^{(n+1)}(u) \frac{(x-u)^n}{n!} du.
 $$
+:::
 
-*Proof 1:* Clearly this follows from a sequence of integration by parts. It is easiest to use induction. First, look at the $n=0$ case:
+::: {.proof}
+Clearly this follows from a sequence of integration by parts. It is easiest to use induction. First, look at the $n=0$ case:
 
 $$
 R_0 = \int_{x_0}^x f'(u) du = f(x) - f(x_0)
@@ -231,7 +240,8 @@ $$
 R_n = f^{(n+1)}(x_0) \frac{(x-x_0)^{n+1}}{(n+1)!} + \int_{x_0}^x du f^{(n+2)}(u) \frac{(x-u)^{n+1}}{(n+1)!} = f^{(n+1)}(x_0) \frac{(x-x_0)^{n+1}}{(n+1)!} + R_{n+1}.
 $$
 
-This completes the proof of claim 1.
+This completes the proof of claim @claim:remainder.
+:::
 
 Finally, note the identity:
 

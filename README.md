@@ -57,3 +57,68 @@ for more examples.
 Pandoc warnings fail the build. Raw HTML and legacy math delimiters are
 rejected in article prose. Use code spans or fenced code blocks for literal
 examples. Link checks are offline, covering local files and HTML fragments.
+
+## Numbering and references
+
+By default, headings and TOC entries are unnumbered. Equations, figures
+and each kind of mathematical statement count independently across the
+whole article. Set `number-sections: true` in the YAML to number headings
+and use section-based counters. This works independently of `toc`.
+
+```yaml
+---
+title: Pricing
+toc: true
+number-sections: true
+---
+```
+
+Omit `number-sections` or set it to `false` for the default. Use ordinary
+links such as `[Pricing](#sec:pricing)` for unnumbered headings.
+
+With section numbering enabled, each numbered
+`##` section restarts the counters for equations, figures and each kind of
+mathematical statement. Subsections share their parent section's counters.
+Before the first section, or in an article without sections, numbers have
+no section prefix. The homepage and bibliography remain unnumbered.
+
+Write the surrounding words yourself. In section 2, the first labelled
+equation is linked as (2.1), the first figure as 2.1 and the first theorem
+as 2.1. Forward references work anywhere in the same article.
+
+```markdown
+## Pricing {#sec:pricing}
+
+See section @sec:pricing, figure @fig:spot and theorem @thm:price.
+
+![Option price as a function of spot.](/images/spot.svg){#fig:spot width=600}
+
+::: {.theorem #thm:price title="Option price"}
+The option price is non-negative.
+:::
+
+::: {.proof}
+The payoff is non-negative, so its discounted expectation is non-negative.
+:::
+```
+
+Standalone figures and numbered environments only need an ID if you want
+to reference them. Use `.unnumbered` to skip a number. Keep the caption
+free of manual numbering and styling. Inline images are unaffected.
+Environment titles are optional plain text. Regular Markdown, mathematics,
+references and nested divisions work in the body.
+
+| Element | Label prefix |
+| --- | --- |
+| Labelled display equation, standalone figure, numbered `##` heading | `eq:`, `fig:`, `sec:` |
+| `.definition`, `.theorem`, `.lemma`, `.proposition`, `.corollary` | `def:`, `thm:`, `lem:`, `prop:`, `cor:` |
+| `.conjecture`, `.axiom`, `.claim`, `.fact` | `conj:`, `ax:`, `claim:`, `fact:` |
+| `.example`, `.exercise` | `ex:`, `exer:` |
+| `.proof`, `.solution`, `.remark`, `.note`, `.disclaimer` | Unnumbered |
+
+These prefixes are reserved for local references. For a list, write
+`figures @fig:a and @fig:b` or use `[@fig:a; @fig:b; @fig:c]` for a
+comma-separated group. Write `@eq:a--@eq:c` for a range with linked
+endpoints in document order. Keep each group or range to one kind of
+element and put bibliography citations in their own brackets.
+See the [cross-reference fixture](tests/fixtures/crossrefs.md) for examples.

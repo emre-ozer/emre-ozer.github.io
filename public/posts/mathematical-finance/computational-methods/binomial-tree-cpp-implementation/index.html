@@ -43,7 +43,8 @@ implementation</h1>
     </nav>
     <p>GitHub repository for this project: <a
     href="https://github.com/emre-ozer/mathematical-finance/tree/main/binomial_tree">binomial_tree</a></p>
-    <h2 id="general-considerations">General considerations</h2>
+    <h2 class="unnumbered" id="general-considerations">General
+    considerations</h2>
     <p>A binomial tree is simple: it is a recombining tree with every
     node having two daughter nodes in the next layer. See this <a
     href="https://en.wikipedia.org/wiki/Binomial_options_pricing_model">Wikipedia
@@ -66,7 +67,8 @@ implementation</h1>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
     which makes it simpler to relate neighbouring layers of the
     tree.</p>
-    <h2 id="risk-neutral-evolution">Risk-neutral evolution</h2>
+    <h2 class="unnumbered" id="risk-neutral-evolution">Risk-neutral
+    evolution</h2>
     <p>First, we discretise the risk-neutral process (with interest rate
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
     dividend rate
@@ -114,7 +116,7 @@ implementation</h1>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>±</mo><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
     \Delta \log S = \left(r-d-\frac{1}{2}\sigma^2\right)\Delta t \pm \sigma \sqrt{\Delta t}.
     </annotation></semantics></math></p>
-    <h2 id="options-pricing">Options pricing</h2>
+    <h2 class="unnumbered" id="options-pricing">Options pricing</h2>
     <p>The general method for pricing options on trees is to work
     backwards, starting from the final layer which is determined by the
     payoff. Here is a rough outline:</p>
@@ -135,7 +137,8 @@ implementation</h1>
     </annotation></semantics></math></p>
     <p>For American options and exotics, the update rule will be
     slightly more complicated.</p>
-    <h2 id="determining-the-tree-structure">Determining the tree
+    <h2 class="unnumbered"
+    id="determining-the-tree-structure">Determining the tree
     structure</h2>
     <p>Before we start implementing, we should determine what
     information we would like the tree to provide. This essentially
@@ -149,8 +152,8 @@ implementation</h1>
     to the entirety of the tree. And so, I will present both cases,
     though the final implementation will not store the tree in the
     memory.</p>
-    <h2 id="case-1-storing-the-entire-tree">Case 1: storing the entire
-    tree</h2>
+    <h2 class="unnumbered" id="case-1-storing-the-entire-tree">Case 1:
+    storing the entire tree</h2>
     <p>This is by far the more difficult case, as to store the tree
     efficiently one needs to enumerate the nodes in an efficient manner.
     At each time step, the tree gains 1 new node, and so after
@@ -187,8 +190,8 @@ implementation</h1>
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{(i+1, j), (i+1,j+1)\}</annotation></semantics></math>.</p>
     <p>This completes the representation of a binomial tree as a lower
     triangular matrix.</p>
-    <h2 id="case-2-storing-only-a-single-layer">Case 2: storing only a
-    single layer</h2>
+    <h2 class="unnumbered" id="case-2-storing-only-a-single-layer">Case
+    2: storing only a single layer</h2>
     <p>This is a much simpler case as at most we need to store the final
     layer, and so we only need an array of length
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>.
@@ -222,13 +225,14 @@ implementation</h1>
     </annotation></semantics></math></p>
     <p>This completes our representation of a single layer of the
     tree.</p>
-    <h2 id="object-oriented-implementation">Object-oriented
+    <h2 class="unnumbered"
+    id="object-oriented-implementation">Object-oriented
     implementation</h2>
     <p>We would like to separate, as much as possible, the binomial tree
     from the option payoff and update rules (so that it is easier to
     price different options). For this, an object-oriented approach is
     well suited.</p>
-    <h2 id="option-class">Option class</h2>
+    <h2 class="unnumbered" id="option-class">Option class</h2>
     <p>First, note that the tree is specified by the following set of
     parameters:
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>,</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">S_0,r,d,\sigma,T,N</annotation></semantics></math>,
@@ -325,7 +329,8 @@ implementation</h1>
     cleanest way to do this is to simply discount node_up and node_down
     when pricing, and use the discounted node values in the update
     rule.</p>
-    <h2 id="binomialtree-class">BinomialTree class</h2>
+    <h2 class="unnumbered" id="binomialtree-class">BinomialTree
+    class</h2>
     <p>We define the BinomialTree class such that the constructor takes
     an Option and an integer
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
@@ -437,7 +442,7 @@ implementation</h1>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    price <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="op">(</span>price1 <span class="op">+</span> price2<span class="op">);</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price<span class="op">;</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-    <h2 id="examples">Examples</h2>
+    <h2 class="unnumbered" id="examples">Examples</h2>
     <p>Here is an example use case, pricing at-the-money call and put
     options for European and American exercise styles. The parameters
     are as follows:

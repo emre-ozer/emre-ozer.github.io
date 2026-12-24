@@ -19,12 +19,12 @@ def render(source, destination, *, home):
         "--toc", "--fail-if-warnings", f"--template=templates/{template}",
         "--lua-filter=filters/validate.lua",
         "--lua-filter=filters/external-links.lua",
-        "--lua-filter=filters/equations.lua",
+        "--lua-filter=filters/crossrefs.lua",
         "--variable=site_base:", f"--output={destination}",
     ]
     if not home:
         options.extend([
-            "--bibliography=references.bib", "--metadata=link-citations:true",
+            "--number-sections", "--bibliography=references.bib", "--metadata=link-citations:true",
             "--citeproc", "--lua-filter=filters/post.lua",
         ])
 

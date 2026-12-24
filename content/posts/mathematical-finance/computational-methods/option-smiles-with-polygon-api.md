@@ -52,10 +52,10 @@ I find it easiest to go to Yahoo Finance, and look up the option chains manually
 
 Below is a plot of implied volatilities (at the time of writing) for various call options on the following underlyings: AAPL, AMZN, GOOG, JNJ, META, XOM; all with expiry on 18th of August 2023. Options with the most trading volume display the cleanest smiles, such as AAPL, AMZN and GOOG.
 
-![*Call options on AAPL, AMZN, GOOG, JNJ, META and XOM expiring on 18 August 2023.*](/images/polygon-option-smiles.svg){width=1000}
+![Call options on AAPL, AMZN, GOOG, JNJ, META and XOM expiring on 18 August 2023.](/images/polygon-option-smiles.svg){width=1000}
 
 It is straightforward to extend this analysis to other option types, expiries and underlyings. It is illustrative to observe the time dependency (or rather the expiry dependency) of smiles. Consider calls struck on SPY, for which the volumes are sufficiently large. Below plotted are smiles for options contracts expiring on August 18, September 15 and October 20 (the time of writing is 10 July 2023). Roughly, each contract expires a month apart.
 
-![*SPY call option smiles for the August, September and October 2023 expiries.*](/images/polygon-spy-smiles.svg){width=600}
+![SPY call option smiles for the August, September and October 2023 expiries.](/images/polygon-spy-smiles.svg){width=600}
 
 A clear trend can be seen here: the smiles tighten as the expiry approaches. Equivalently, one observes that the second derivative of implied volatility with respect to strike is monotonically decreasing as a function of time to expiry.

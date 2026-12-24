@@ -72,7 +72,7 @@ Using this, we can choose a simple test function, say $\sin(x)$, and an interval
 
 Below I have plotted the error as a function of the step size, for different orders of the Newton-Cotes method. In the plot, $m$ denotes the number of nodes per sub-interval, as in the code, with $m=2,3$ the trapezium and Simpson rules. Note the logarithmic scale on the error axis.
 
-![*Integration error for the sine function as a function of step size.*](/images/newton-cotes-implementation-step-size.svg){width=500}
+![Integration error for the sine function as a function of step size.](/images/newton-cotes-implementation-step-size.svg){width=500}
 
 We see that, as expected from theory, the error orders are grouped up in pairs. It would be interesting to compute the exact error coefficient and compare the error bound to the actual error for different types of functions.
 
@@ -88,7 +88,7 @@ called the Runge function. Immediately, the analytic properties of this function
 
 Let's first do a numerical experiment, and integrate the Runge function over the interval $[-1,1]$ and plot the error as a function of Newton-Cotes order. And to be extra cautious, let's also consider different values of $N$. The result is plotted below.
 
-![*Integration error for the Runge function as the order increases.*](/images/newton-cotes-implementation-runge-error.svg){width=600}
+![Integration error for the Runge function as the order increases.](/images/newton-cotes-implementation-runge-error.svg){width=600}
 
 Note again the logarithmic scale on the error axis. We see, for all values of $N$ considered above, that the error starts growing with order at large orders. Increasing $N$ delays the order after which the error starts to grow, but doesn't prevent it.
 
@@ -143,14 +143,14 @@ def lagrange_basis(x, j, nodes):
 
 Below is a test case, where the function $\sin(10x)$ is interpolated in the interval $[0,\pi]$ with $N$ equidistant nodes, for various values of $N$. The function is plotted in blue, and the interpolating polynomial in red.
 
-![*Lagrange interpolation of the sine function with 5, 10, 20 and 35 nodes.*](/images/newton-cotes-implementation-sine-interpolation.svg){width=600}
+![Lagrange interpolation of the sine function with 5, 10, 20 and 35 nodes.](/images/newton-cotes-implementation-sine-interpolation.svg){width=600}
 
 This shows a general characteristic, where as $N$ is increased the interpolating polynomial starts to take on very large values between the nodes to match the highly oscillatory parts of the function. Nevertheless, given enough nodes (in this case around 35), the interpolating polynomial matches with the function almost perfectly. This is guaranteed by the fact that $\sin(z)$ is an entire function on the complex plane.
 
 For comparison, let's consider the Runge function on the interval $[-1,1]$. We already know Newton-Cotes methods diverge at large order, which implies the interpolating polynomials don't converge to the function even for a large number of nodes. This is evident from the plot:
 
-![*Lagrange interpolation of the Runge function with equally spaced nodes.*](/images/newton-cotes-implementation-runge-interpolation.svg){width=600}
+![Lagrange interpolation of the Runge function with equally spaced nodes.](/images/newton-cotes-implementation-runge-interpolation.svg){width=600}
 
 Here is the polynomial for $N = 100$ equidistant nodes, just for fun:
 
-![*The Runge function and its interpolating polynomial with 100 nodes.*](/images/newton-cotes-implementation-runge-100-nodes.svg){width=600}
+![The Runge function and its interpolating polynomial with 100 nodes.](/images/newton-cotes-implementation-runge-100-nodes.svg){width=600}

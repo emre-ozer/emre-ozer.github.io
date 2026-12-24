@@ -113,6 +113,45 @@ $\E[X]$, $\R$ and $\Q$.
         for symbol in "∂𝔼ℝℚ":
             self.assertIn(symbol, html)
 
+    def test_article_wide_crossrefs(self):
+        fixture = (ROOT / "tests/fixtures/crossrefs.md").read_text()
+        (self.root / "static/plot.svg").touch()
+        for setting in ("", "number-sections: false"):
+            with self.subTest(setting=setting):
+                self.source.write_text(fixture.replace("number-sections: true", setting)
+                                       .replace("@sec:next", "[Second](#sec:next)"))
+                self.run_build()
+                html = " ".join((self.public / "posts/article/index.html").read_text().split())
+                self.assertIn("<nav", html)
+                self.assertNotIn("header-section-number", html)
+                self.assertNotIn("toc-section-number", html)
+                self.assertIn('href="#eq:c">(3)</a>', html)
+                self.assertIn("Figure 3.</strong> Last", html)
+                self.assertIn("Theorem 3.</strong> Third", html)
+                self.assertIn('href="#def:a">1</a>', html)
+
+    def test_section_crossrefs(self):
+        shutil.copy(ROOT / "tests/fixtures/crossrefs.md", self.source)
+        (self.root / "static/plot.svg").touch()
+        self.run_build()
+        html = " ".join((self.public / "posts/article/index.html").read_text().split())
+        for expected in [
+            'class="toc-section-number">2</span> Second',
+            'href="#sec:next">2</a>', 'href="#ref-example"',
+            'href="#thm:b">1.2</a>', 'href="#def:a">1.1</a>',
+            'href="#eq:a">(1.1)</a>, <a href="#eq:b">(1.2)</a>',
+            'href="#eq:a">(1.1)</a>–<a href="#eq:c">(2.1)</a>',
+            'Theorem 1.1 (First result).', 'Theorem 1.2.', 'Theorem 2.1.',
+            'Definition 1.1.', '<em>Proof.</em>', '<strong>Theorem.</strong>',
+            'href="#fig:b">1.2</a>', 'Figure 1.1.</strong> First',
+            'Figure 1.2.</strong> See figure <a href="#fig:a">1.1</a>',
+            'Figure 2.1.</strong> Last', 'width="600"', 'alt="See figure 1.1."',
+        ]:
+            with self.subTest(expected=expected):
+                self.assertIn(expected, html)
+        self.assertEqual(html.count('<strong>Figure '), 3)
+        self.assertIn('<h2 class="unnumbered" id="references">References</h2>', html)
+
     def test_bad_markdown(self):
         for body, error in [
             ("", "Empty page"),
@@ -122,6 +161,13 @@ $\E[X]$, $\R$ and $\Q$.
             (r"Legacy \[ x \]", "Legacy math delimiters"),
             (r"$\undefinedMacro{x}$", "undefinedMacro"),
             ("[@unknown]", "unknown"),
+            ("$$a$$ {#eq:a}\n\n$$b$$ {#eq:b}\n\n@eq:b--@eq:a", "Invalid reference range"),
+            ("::: {.lemma #lem:a}\nA\n:::\n\n$$x$$ {#eq:x}\n\n@lem:a--@eq:x", "Invalid reference range"),
+            ("See @fig:missing.", "Unknown figure reference"),
+            ("::: {.theorem #lem:x}\nText\n:::", "Expected thm:"),
+            ("::: {.lemma #lem:x}\nA\n:::\n\n" * 2, "Duplicate lemma label"),
+            ("[@example; @eq:x]", "Mixed reference group"),
+            ("$$x$$ {#eq:x}\n\n[@eq:x; @example]", "Mixed reference group"),
             ("See @eq:missing.", "Unknown equation reference"),
             ("$$x$$ {#eq:x}\n\n$$y$$ {#eq:x}", "Duplicate equation label"),
         ]:
