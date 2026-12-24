@@ -238,7 +238,7 @@ $$
 R_0 = \int_{x_0}^x f'(u) du = f(x) - f(x_0)
 $$
 
-and the claim clearly holds. Next, we integrate \( R_n \) by parts:</p>
+and the claim clearly holds. Next, we integrate $R_n$ by parts:
 
 $$
 R_n = f^{(n+1)}(x_0) \frac{(x-x_0)^{n+1}}{(n+1)!} + \int_{x_0}^x du f^{(n+2)}(u) \frac{(x-u)^{n+1}}{(n+1)!} = f^{(n+1)}(x_0) \frac{(x-x_0)^{n+1}}{(n+1)!} + R_{n+1}.

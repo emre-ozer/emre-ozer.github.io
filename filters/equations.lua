@@ -24,6 +24,9 @@ local function number_equations(doc)
                 )
 
                 if id then
+                    if equation_numbers[id] then
+                        error("Duplicate equation label: " .. id)
+                    end
                     next_number = next_number + 1
                     equation_numbers[id] = next_number
 

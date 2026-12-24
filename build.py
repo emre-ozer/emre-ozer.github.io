@@ -1,117 +1,95 @@
+"""Build the site in a staging directory and publish only validated output."""
+
+import argparse
 from pathlib import Path
-import subprocess
 import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).parent
-CONTENT = ROOT / "content"
-STATIC = ROOT / "static"
-PUBLIC = ROOT / "public"
-SITE_BASE = ""
+from validate import ValidationError, validate_site
 
-MD_TYPE_HOME = "HOME"
-MD_TYPE_POST = "POST"
+ROOT = Path(__file__).resolve().parent
 
 
-def resolve_md_type(source: Path) -> str:
-    relative = source.relative_to(CONTENT)
-    if relative == Path("index.md"):
-        return MD_TYPE_HOME
-    elif relative.parts[0] == "posts":
-        return MD_TYPE_POST
-    raise ValueError(f"{source} type could not be resolved.")
-
-
-def get_html_template(source: Path) -> Path:
-    md_type = resolve_md_type(source)
-    if md_type == MD_TYPE_HOME:
-        return ROOT / "templates/home.html"
-    elif md_type == MD_TYPE_POST:
-        return ROOT / "templates/post.html"
-    raise ValueError
-
-
-def output_path(source: Path) -> Path:
-    md_type = resolve_md_type(source)
-    # pages/index.md -> public/index.html
-    if md_type == MD_TYPE_HOME:
-        return PUBLIC / "index.html"
-    # posts/foo.md  -> public/posts/foo/index.html
-    elif md_type == MD_TYPE_POST:
-        return PUBLIC / source.relative_to(CONTENT).with_suffix("") / "index.html"
-    raise ValueError
-
-
-def build_page(source: Path) -> None:
-    md_type = resolve_md_type(source)
-    if md_type == MD_TYPE_HOME:
-        build_page_home(source)
-    elif md_type == MD_TYPE_POST:
-        build_page_post(source)
-    else:
-        raise ValueError
-
-
-def build_page_home(source: Path) -> None:
-    destination = output_path(source)
+def render(source, destination, *, home):
     destination.parent.mkdir(parents=True, exist_ok=True)
-    template = get_html_template(source)
-    subprocess.run([
-        "pandoc",
-        str(source),
-        "--from=markdown",
-        "--to=html5",
-        "--mathml",
-        "--toc",
-        f"--template={template}",
-        "--lua-filter=filters/external-links.lua",
-        f"--variable=site_base:{SITE_BASE}",
-        f"--output={destination}",
-    ], check=True)
-    print(f"{source} -> {destination}")
-
-
-def build_page_post(source: Path) -> None:
-    destination = output_path(source)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    template = get_html_template(source)
-    subprocess.run([
-        "pandoc",
-        str(source),
-        "--from=markdown",
-        "--to=html5",
-        "--mathml",
-        f"--template={template}",
+    template = "home.html" if home else "post.html"
+    options = [
+        "pandoc", str(source), "--from=markdown", "--to=html5", "--mathml",
+        "--fail-if-warnings", f"--template=templates/{template}",
+        "--lua-filter=filters/validate.lua",
         "--lua-filter=filters/external-links.lua",
         "--lua-filter=filters/equations.lua",
-        f"--variable=site_base:{SITE_BASE}",
-        f"--output={destination}",
-        f"--bibliography={ROOT/'references.bib'}",
-        "--citeproc",
-    ], check=True)
-    print(f"{source} -> {destination}")
-    post_process_page(destination)
+        "--variable=site_base:", f"--output={destination}",
+    ]
+    if home:
+        options.append("--toc")
+    else:
+        options.extend(["--bibliography=references.bib", "--citeproc"])
+
+    try:
+        subprocess.run(options, cwd=ROOT, check=True)
+    except subprocess.CalledProcessError as exc:
+        raise ValidationError(f"{source}: Pandoc failed (exit {exc.returncode})") from exc
+
+    # Keep fractions in aligned equations at display size.
+    html = destination.read_text(encoding="utf-8")
+    html = html.replace("<mtable>", '<mtable displaystyle="true">')
+    destination.write_text(html, encoding="utf-8")
 
 
-def post_process_page(source: Path) -> None:
-    html = source.read_text(encoding="utf-8")
-    html = html.replace("<mtable>", "<mtable displaystyle=\"true\">")
-    source.write_text(html)
+def build(output):
+    shutil.copytree(ROOT / "static", output, ignore=shutil.ignore_patterns(".DS_Store"))
+    pages = {}
+    for source in sorted((ROOT / "content").rglob("*.md")):
+        path = source.relative_to(ROOT / "content")
+        home = path == Path("index.md")
+        if not home and path.parts[0] != "posts":
+            raise ValidationError(f"Unexpected Markdown file: content/{path}")
+        target = Path("index.html") if home else path.with_suffix("") / "index.html"
+        if (output / target).exists():
+            raise ValidationError(f"content/{path}: output collision at {target}")
+        pages[target] = source.relative_to(ROOT)
+        render(pages[target], output / target, home=home)
+
+    validate_site(output, pages)
+    print(f"Validated {len(pages)} pages.")
+
+
+def publish(output, public):
+    # Staging and public are on the same filesystem. Retain a rollback copy
+    # until the second rename succeeds.
+    # Keep the backup outside TemporaryDirectory so even a failed rollback
+    # cannot cause cleanup to delete the last good site.
+    previous = output.parent.with_name(output.parent.name + "-previous")
+    if previous.exists() or previous.is_symlink():
+        raise ValidationError(f"Backup path already exists: {previous}")
+    if public.is_symlink() or (public.exists() and not public.is_dir()):
+        raise ValidationError(f"Expected a regular directory: {public}")
+    if public.exists():
+        public.rename(previous)
+    try:
+        output.rename(public)
+    except BaseException:
+        if previous.exists():
+            previous.rename(public)
+        raise
+    if previous.exists():
+        shutil.rmtree(previous)
 
 
 def main():
-    # start with clean output dir
-    if PUBLIC.exists():
-        shutil.rmtree(PUBLIC)
-    PUBLIC.mkdir()
-    # copy statics
-    for source in STATIC.rglob("*"):
-        if source.is_file():
-            destination = PUBLIC / source.relative_to(STATIC)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
-    # build pages
-    for source in CONTENT.rglob("*.md"):
-        build_page(source)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="validate without replacing public/")
+    args = parser.parse_args()
+    try:
+        with TemporaryDirectory(dir=ROOT, prefix=".build-") as temp:
+            output = Path(temp) / "site"
+            build(output)
+            if not args.check:
+                publish(output, ROOT / "public")
+    except (ValidationError, OSError) as exc:
+        parser.exit(1, f"Build failed: {exc}\n")
 
 
 if __name__ == "__main__":

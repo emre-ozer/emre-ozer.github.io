@@ -1,0 +1,120 @@
+"""Exercise the real Pandoc pipeline on a small, disposable website."""
+
+from html import unescape
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from build import publish
+from validate import Page
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = "---\ntitle: Home\n---\n\n[Article](/posts/article)\n"
+HEADER = "---\ntitle: Article\n---\n\n# Article\n\n"
+
+
+class BuildTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for filename in ("build.py", "validate.py"):
+            shutil.copy(ROOT / filename, self.root)
+        for directory in ("templates", "filters"):
+            shutil.copytree(ROOT / directory, self.root / directory)
+        (self.root / "static").mkdir()
+        (self.root / "static/style.css").touch()
+        (self.root / "references.bib").write_text(
+            "@book{example, author={Smith, A.}, title={Example}, year={2023}}\n"
+        )
+        self.home = self.root / "content/index.md"
+        self.source = self.root / "content/posts/article.md"
+        self.source.parent.mkdir(parents=True)
+        self.home.write_text(HOME)
+        self.source.write_text(HEADER + "Body")
+        self.public = self.root / "public"
+        self.public.mkdir()
+        self.old = self.public / "index.html"
+        self.old.write_text("previous build")
+
+    def run_build(self, *args, error=None):
+        result = subprocess.run(
+            [sys.executable, self.root / "build.py", *args],
+            cwd=self.root.parent, capture_output=True, text=True,
+        )
+        if error:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(error, result.stderr)
+        else:
+            self.assertEqual(result.returncode, 0, result.stderr)
+        if error or "--check" in args:
+            self.assertEqual(self.old.read_text(), "previous build")
+            self.assertEqual(list(self.public.iterdir()), [self.old])
+        self.assertFalse(list(self.root.glob(".build-*")))
+
+    def test_math_and_citations(self):
+        shutil.copy(ROOT / "tests/fixtures/math.md", self.source)
+        self.run_build()
+        html = (self.public / "posts/article/index.html").read_text()
+        self.assertEqual(html.count('<math display="block"'), 3)
+        self.assertEqual(html.count('<math display="inline"'), 4)
+        self.assertIn('<mtable displaystyle="true">', html)
+        self.assertIn('<mfrac>', html)
+        self.assertIn('href="#eq:matrix">(1)</a>', html)
+        self.assertIn('href="#eq:aligned">(2)</a>', html)
+        self.assertIn('href="#ref-example"', html)
+        self.assertIn('vector<double> values;', unescape(re.sub('<[^>]*>', '', html)))
+        self.assertNotIn('class="math inline"', html)
+
+    def test_bad_markdown(self):
+        for body, error in [
+            ("", "Empty page"),
+            ("<p>Text</p>", "Unexpected raw"),
+            ("Text</p>", "Unexpected raw"),
+            (r"Legacy \( R_n \)", "Legacy math delimiters"),
+            (r"Legacy \[ x \]", "Legacy math delimiters"),
+            (r"$\undefinedMacro{x}$", "undefinedMacro"),
+            ("[@unknown]", "unknown"),
+            ("See @eq:missing.", "Unknown equation reference"),
+            ("$$x$$ {#eq:x}\n\n$$y$$ {#eq:x}", "Duplicate equation label"),
+        ]:
+            with self.subTest(body=body):
+                self.source.write_text(HEADER + body)
+                self.run_build(error=error)
+
+    def test_missing_title(self):
+        self.source.write_text("# Heading\n\nText")
+        self.run_build(error="Missing title")
+
+    def test_links_and_catalogue(self):
+        self.source.write_text(HEADER + "[bad](#absent) ![img](/missing.svg) [pdf](/lost.pdf)")
+        for error in ("missing fragment: #absent", "missing local target: /missing.svg",
+                      "missing local target: /lost.pdf"):
+            self.run_build(error=error)
+        self.source.write_text(HEADER + "Text")
+        self.home.write_text(HOME.replace("/posts/article", "/posts/article#absent"))
+        self.run_build(error="missing fragment")
+        self.home.write_text("---\ntitle: Home\n---\n\nNo posts")
+        self.run_build(error="missing from homepage")
+
+    def test_check_only(self):
+        self.home.write_text(HOME.replace("/posts/article", "/posts/article/?q=1#article"))
+        (self.root / "static/a b.pdf").touch()
+        self.source.write_text(HEADER + "[PDF](../../a%20b.pdf#page=2) [Web](https://example.org)")
+        self.run_build("--check")
+
+    def test_html_checks(self):
+        page = Page('<p id="x"></p><div id="x"><span class="math inline">$x$</span></div>')
+        self.assertIn("duplicate HTML id: x", page.errors)
+        self.assertTrue(any("unconverted TeX" in e for e in page.errors))
+
+    def test_failed_publish_rolls_back(self):
+        staging = self.root / ".build-test"
+        staging.mkdir()
+        with self.assertRaises(OSError):
+            publish(staging / "missing", self.public)
+        self.assertEqual(self.old.read_text(), "previous build")
