@@ -1,8 +1,7 @@
 ---
 title: Black-Scholes equation
+toc: true
 ---
-
-# Black-Scholes equation
 
 Here, I will present three independent derivations of the Black-Scholes equation, assuming the risk-neutral pricing principle without proof. First, I will show how the equation emerges in the continuum limit of a binomial tree. The next method makes use of stochastic calculus and a simple no-arbitrage argument. Finally, I present the martingale pricing method, which is the simplest but requires a lot of formal mathematical background.
 
@@ -15,7 +14,7 @@ $$
 where $W$ is a Brownian motion. Let the risk-free interest rate be $r$. Then, the unique arbitrage-free price of the derivative follows the Black-Scholes equation:
 
 $$
-rD = \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 D}{\partial S^2}.
+rD = \pdv{D}{t} + rS\pdv{D}{S} + \frac{1}{2} \sigma^2 S^2 \pdv{^2 D}{S^2}.
 $$
 
 **Risk-neutral pricing:** we state without proof that the unique arbitrage-free price of a derivative is given by the expectation value of the derivative under the risk-neutral probability measure. Let us define this measure now.
@@ -23,16 +22,8 @@ $$
 Let $B_t$ be the money-market account continuously compounding at rate $r$, so that $B_t = e^{rt}B_0$. We measure all values with respect to this account, which is equivalent to discounting or using present values. The risk-neutral probability measure is defined so that the expectation value of any tradable asset $A_t$, measured with respect to $B_t$, is constant:
 
 $$
-\mathbb{E}_{RN}\left(\frac{A_t}{B_t}\right) = \mathbb{E}_{RN}\left(\frac{A_{t'}}{B_{t'}}\right) \quad\Leftrightarrow\quad \mathbb{E}_{RN}(A_t) = e^{r(t-t')} \mathbb{E}_{RN}(A_{t'}).
+\E_{RN}\left(\frac{A_t}{B_t}\right) = \E_{RN}\left(\frac{A_{t'}}{B_{t'}}\right) \quad\Leftrightarrow\quad \E_{RN}(A_t) = e^{r(t-t')} \E_{RN}(A_{t'}).
 $$
-
-### Table of contents
-
-- [Binomial tree: continuum limit](#binomial-tree-continuum-limit)
-
-- [Stochastic calculus](#stochastic-calculus)
-
-- [Martingale pricing](#martingale-pricing)
 
 ## Binomial tree: continuum limit
 
@@ -62,7 +53,7 @@ $$
 
 where $\mathcal{N}(0,1)$ is a random variable drawn from the normal distribution with unit variance. Clearly, to have a well-defined non-trivial continuum limit the quantities $\tilde{\mu} = \mu/\Delta t$ and $\tilde{\sigma} = \sigma/\sqrt{\Delta t}$ both have to be finite. This determines implicitly the scalings of $u, d$ with $\Delta t$.
 
-First, consider $\mu = \mathbb{E}(X) = p u - (1-p) d$. Let us define rescaled jumps $u = \Delta t^\nu \tilde{u}$, $d = \Delta t^\nu \tilde{d}$. With some algebra, one obtains:
+First, consider $\mu = \E(X) = p u - (1-p) d$. Let us define rescaled jumps $u = \Delta t^\nu \tilde{u}$, $d = \Delta t^\nu \tilde{d}$. With some algebra, one obtains:
 
 $$
 (\tilde{u} + \tilde{d})\tilde{\mu} = r(\tilde{u} + \tilde{d}) - \frac{1}{2}\Delta t^{2\nu - 1} (\tilde{u}\tilde{d}^2 + \tilde{u}^2\tilde{d}).
@@ -94,13 +85,13 @@ Consider the expected value of the change in $D(S,t)$ under the risk-neutral mea
 
 $$
 \begin{aligned}
-\mathbb{E}[\Delta D] &= \frac{\partial D}{\partial t}\Delta t + \frac{\partial D}{\partial \log S} \mathbb{E}[\Delta \log S] + \frac{1}{2} \frac{\partial^2 D}{\partial \log S^2} \mathbb{E}[(\Delta \log S)^2] \\
-&= \frac{\partial D}{\partial t}\Delta t + S\frac{\partial D}{\partial S} \left(r- \frac{1}{2} \tilde{\sigma}\right)\Delta t + \frac{1}{2} \left( S\frac{\partial D}{\partial S} + S^2\frac{\partial^2 D}{\partial S^2} \right) \tilde{\sigma}^2 \Delta t \\
-&= \frac{\partial D}{\partial t}\Delta t + rS\frac{\partial D}{\partial S}\Delta t + \frac{1}{2} \tilde{\sigma}^2 S^2 \frac{\partial^2 D}{\partial S^2} \Delta t,
+\E[\Delta D] &= \pdv{D}{t}\Delta t + \pdv{D}{\log S} \E[\Delta \log S] + \frac{1}{2} \pdv{^2 D}{\log S^2} \E[(\Delta \log S)^2] \\
+&= \pdv{D}{t}\Delta t + S\pdv{D}{S} \left(r- \frac{1}{2} \tilde{\sigma}\right)\Delta t + \frac{1}{2} \left( S\pdv{D}{S} + S^2\pdv{^2 D}{S^2} \right) \tilde{\sigma}^2 \Delta t \\
+&= \pdv{D}{t}\Delta t + rS\pdv{D}{S}\Delta t + \frac{1}{2} \tilde{\sigma}^2 S^2 \pdv{^2 D}{S^2} \Delta t,
 \end{aligned}
 $$
 
-where I used $\mathbb{E}[\mathcal{N}(0,1)^2] = 1$. By risk-neutral pricing, the expected change in the value of $D$ is $r\Delta t D$, and so we recover the Black-Scholes equation.
+where I used $\E[\mathcal{N}(0,1)^2] = 1$. By risk-neutral pricing, the expected change in the value of $D$ is $r\Delta t D$, and so we recover the Black-Scholes equation.
 
 ## Stochastic calculus
 
@@ -109,28 +100,28 @@ This method is much more straightforward, provided one is familiar with Itô's l
 **Itô's lemma:** Consider a stochastic process $X_t$, and a function $f = f(t,X)$. The process followed by $f$ is:
 
 $$
-df = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}dX + \frac{1}{2}\frac{\partial^2f}{\partial X^2} dX^2, \quad \text{where} \quad dt^2 = 0,\quad dt dW = 0, \quad dW^2 = dt.
+df = \pdv{f}{t}dt + \pdv{f}{X}dX + \frac{1}{2}\pdv{^2f}{X^2} dX^2, \quad \text{where} \quad dt^2 = 0,\quad dt dW = 0, \quad dW^2 = dt.
 $$
 
 Applying Itô's lemma to a derivative $D$ on an underlying following geometric Brownian motion yields:
 
 $$
 \begin{aligned}
-dD &= \frac{\partial D}{\partial t}dt + \frac{\partial D}{\partial S} dS + \frac{1}{2} \frac{\partial^2 D}{\partial S^2} dS^2 \\
-&= dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2} \right] + S\sigma \frac{\partial D}{\partial S}dW.
+dD &= \pdv{D}{t}dt + \pdv{D}{S} dS + \frac{1}{2} \pdv{^2 D}{S^2} dS^2 \\
+&= dt\left[ \pdv{D}{t} + \pdv{D}{S} S\mu + \frac{1}{2}S^2\sigma^2\pdv{^2 D}{S^2} \right] + S\sigma \pdv{D}{S}dW.
 \end{aligned}
 $$
 
 Now, let us consider instead a portfolio without a stochastic component. Consider the portfolio long one unit of $D$ and $\alpha$ units of the underlying $S$. The change in the value of this portfolio due to movements of the underlying and elapsed time (fixing our holding $\alpha$ constant) is:
 
 $$
-d(D + \alpha S) = dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \alpha \mu S + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2} \right] + S\sigma \left(\frac{\partial D}{\partial S} + \alpha \right)dW.
+d(D + \alpha S) = dt\left[ \pdv{D}{t} + \pdv{D}{S} S\mu + \alpha \mu S + \frac{1}{2}S^2\sigma^2\pdv{^2 D}{S^2} \right] + S\sigma \left(\pdv{D}{S} + \alpha \right)dW.
 $$
 
 To cancel the stochastic component, we can fix $\alpha = -\partial D / \partial S$, obtaining a portfolio which grows at some constant rate. No-arbitrage requires this rate to equal the risk-free interest rate, hence we obtain:
 
 $$
-r(D - \frac{\partial D}{\partial S} S) = \frac{\partial D}{\partial t} + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2},
+r(D - \pdv{D}{S} S) = \pdv{D}{t} + \frac{1}{2}S^2\sigma^2\pdv{^2 D}{S^2},
 $$
 
 which is the Black-Scholes equation.
@@ -142,7 +133,7 @@ We need a series of mathematical facts about martingales and measure changes on 
 **Fact 1 (Martingales):** a process $X_t$ is a martingale if for all $t,s$ with $t > s$, the conditional expectation of $X_t$ in filtration $\mathcal{F}_s$ is $X_s$:
 
 $$
-\mathbb{E}(X_t \mid \mathcal{F}_s) = X_s.
+\E(X_t \mid \mathcal{F}_s) = X_s.
 $$
 
 This is essentially the statement that information available time $s$ contains no information about the future process $X_t - X_s$. For our purposes, we can simply state that driftless processes of the general form
@@ -180,13 +171,13 @@ $$
 Now, consider a derivative $D$. Under the risk-neutral measure, it follows the process
 
 $$
-dD = \left( \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2D}{\partial S^2} \right) dt + \sigma S \frac{\partial D}{\partial S}dW
+dD = \left( \pdv{D}{t} + rS\pdv{D}{S} + \frac{1}{2}\sigma^2 S^2 \pdv{^2D}{S^2} \right) dt + \sigma S \pdv{D}{S}dW
 $$
 
 As before we demand that $D/B$ is a martingale:
 
 $$
-d\left(\frac{D}{B}\right) = \frac{1}{B}(dD - rD dt) \quad\Rightarrow\quad dD - \sigma S \frac{\partial D}{\partial S}dW = rDdt,
+d\left(\frac{D}{B}\right) = \frac{1}{B}(dD - rD dt) \quad\Rightarrow\quad dD - \sigma S \pdv{D}{S}dW = rDdt,
 $$
 
 hence recovering the Black-Scholes equation.

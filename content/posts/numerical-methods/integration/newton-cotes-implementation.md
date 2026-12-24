@@ -1,18 +1,7 @@
 ---
-title: Newton-Cotes implementation
+title: Newton-Cotes - implementation
+toc: true
 ---
-
-# Newton-Cotes - implementation
-
-### Table of contents
-
-- [How to implement?](#how-to-implement)
-
-- [Test 1: Error bound order](#test-1-error-bound-order)
-
-- [Test 2: Runge's phenomenon](#test-2-runges-phenomenon)
-
-- [Test 3: Lagrange interpolation](#test-3-lagrange-interpolation)
 
 ## How to implement?
 
@@ -112,7 +101,7 @@ $$
 where $M_{n+1}$ is the bound on the $(n+1)$st derivative of the function. Finding the upper bound on the $n$th derivative of the Runge function isn't too difficult, one gets a series of terms with alternating signs. Hence, it suffices to look at the term with the most unstable growth:
 
 $$
-\big|\frac{d^n f(x)}{dx^n}\big| \supset \frac{(50x)^n n!}{(1+25x^2)^{n+1}}.
+\big|\dv{^n f(x)}{x^n}\big| \supset \frac{(50x)^n n!}{(1+25x^2)^{n+1}}.
 $$
 
 The maximum of this function is roughly at $1 = 25 x^2$, and so we set $M_{n} = 5^n n!$. The error is therefore bounded by $(b-a)h^n 5^n$. Of course, this is an upper bound and so it doesn't by itself imply the error should diverge. But it shows that the divergence, caused by the factorial growth of the derivatives of the function, is consistent with the theory.

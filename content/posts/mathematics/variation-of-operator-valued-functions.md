@@ -2,8 +2,6 @@
 title: Variation of operator valued functions
 ---
 
-# Variation of operator valued functions
-
 Consider some operator valued function $F(\hat{A})$, and its variation with respect to $\hat{A}$:
 
 $$

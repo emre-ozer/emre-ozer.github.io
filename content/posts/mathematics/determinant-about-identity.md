@@ -2,8 +2,6 @@
 title: Determinant about identity
 ---
 
-# Determinant about identity
-
 The following pops up in many places, one example being the proof of Liouville’s theorem in Hamiltonian mechanics. There, it arises from the Jacobian associated with an infinitesimal time evolution.
 
 For notational convenience, I will denote equality up to linear order in $\epsilon$ with $\approx$.

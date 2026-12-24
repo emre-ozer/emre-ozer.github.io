@@ -15,17 +15,18 @@ def render(source, destination, *, home):
     destination.parent.mkdir(parents=True, exist_ok=True)
     template = "home.html" if home else "post.html"
     options = [
-        "pandoc", str(source), "--from=markdown", "--to=html5", "--mathml",
-        "--fail-if-warnings", f"--template=templates/{template}",
+        "pandoc", "math/macros.tex", str(source), "--from=markdown+latex_macros", "--to=html5", "--mathml",
+        "--toc", "--fail-if-warnings", f"--template=templates/{template}",
         "--lua-filter=filters/validate.lua",
         "--lua-filter=filters/external-links.lua",
         "--lua-filter=filters/equations.lua",
         "--variable=site_base:", f"--output={destination}",
     ]
-    if home:
-        options.append("--toc")
-    else:
-        options.extend(["--bibliography=references.bib", "--citeproc"])
+    if not home:
+        options.extend([
+            "--bibliography=references.bib", "--metadata=link-citations:true",
+            "--citeproc", "--lua-filter=filters/post.lua",
+        ])
 
     try:
         subprocess.run(options, cwd=ROOT, check=True)

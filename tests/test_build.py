@@ -14,7 +14,7 @@ from validate import Page
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = "---\ntitle: Home\n---\n\n[Article](/posts/article)\n"
-HEADER = "---\ntitle: Article\n---\n\n# Article\n\n"
+HEADER = "---\ntitle: Article\n---\n\n"
 
 
 class BuildTests(unittest.TestCase):
@@ -24,7 +24,7 @@ class BuildTests(unittest.TestCase):
         self.root = Path(temp.name)
         for filename in ("build.py", "validate.py"):
             shutil.copy(ROOT / filename, self.root)
-        for directory in ("templates", "filters"):
+        for directory in ("templates", "filters", "math"):
             shutil.copytree(ROOT / directory, self.root / directory)
         (self.root / "static").mkdir()
         (self.root / "static/style.css").touch()
@@ -69,6 +69,49 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="#ref-example"', html)
         self.assertIn('vector<double> values;', unescape(re.sub('<[^>]*>', '', html)))
         self.assertNotIn('class="math inline"', html)
+
+        self.assertEqual(html.count('id="references"'), 1)
+        self.assertNotIn('<nav', html)
+
+    def test_authoring_defaults(self):
+        self.source.write_text(HEADER + "## Section\n\nBody")
+        self.run_build()
+        html = (self.public / "posts/article/index.html").read_text()
+        self.assertEqual(html.count("<h1 "), 1)
+        self.assertIn('<h1 id="article">Article</h1>', html)
+        self.assertNotIn('<nav', html)
+        self.assertNotIn('id="references"', html)
+        self.assertNotIn('id="refs"', html)
+
+    def test_shared_macros_and_generated_toc(self):
+        self.source.write_text(r"""---
+title: Test $1/x$
+toc: true
+---
+
+## Derivatives
+
+$$
+\pdv{V}{t} + \dv{x}{t}
+$$ {#eq:derivative}
+
+See @eq:derivative and [@example].
+
+## Spaces
+
+$\E[X]$, $\R$ and $\Q$.
+""")
+        self.run_build()
+        html = (self.public / "posts/article/index.html").read_text()
+        self.assertIn("<title>Test 1/x</title>", html)
+        self.assertIn("<math ", html.split("</h1>")[0])
+        nav = html.split("<nav")[1].split("</nav>")[0]
+        for anchor in ("derivatives", "spaces", "references"):
+            self.assertIn(f'href="#{anchor}"', nav)
+        self.assertEqual(html.count("<mfrac>"), 2)
+        self.assertIn('href="#eq:derivative"', html)
+        for symbol in "∂𝔼ℝℚ":
+            self.assertIn(symbol, html)
 
     def test_bad_markdown(self):
         for body, error in [

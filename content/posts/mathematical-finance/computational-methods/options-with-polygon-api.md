@@ -1,26 +1,11 @@
 ---
-title: "Options with Polygon API"
+title: Options with Polygon API
+toc: true
 ---
-
-# Options with Polygon API
 
 *These examples use the Polygon API and market data as they were in 2023.*
 
 GitHub repository for this project: [option.py](https://github.com/emre-ozer/mathematical-finance/blob/main/polygon-options/option.py)
-
-### Table of contents
-
-- [What is polygon.io?](#what-is-polygon.io)
-
-- [Roadmap](#roadmap)
-
-- [Determining inputs](#determining-inputs)
-
-- [Computing the implied volatility](#computing-the-implied-volatility)
-
-- [Greeks](#greeks)
-
-- [Output and a test run](#output-and-a-test-run)
 
 ## What is polygon.io?
 

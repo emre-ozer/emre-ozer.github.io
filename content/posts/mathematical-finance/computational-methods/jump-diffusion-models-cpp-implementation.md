@@ -1,22 +1,11 @@
 ---
 title: "Jump-diffusion models: C++ implementation"
+toc: true
 ---
-
-# Jump-diffusion models: C++ implementation
 
 *Reference: [Jump-diffusion models.](/posts/mathematical-finance/theory/jump-diffusion-models)*
 
 GitHub repository: [jump_diffusion](https://github.com/emre-ozer/mathematical-finance/tree/main/jump_diffusion)
-
-### Table of contents
-
-- [Outline](#outline)
-
-- [Part 1: analytic and Monte-Carlo pricers](#part-1-analytic-and-monte-carlo-pricers)
-
-- [Part 2: implied volatility and smiles](#part-2-implied-volatility-and-smiles)
-
-- [Part 3: varying jump intensity](#part-3-varying-jump-intensity)
 
 ## Outline
 
@@ -43,7 +32,7 @@ $$
 where $S_n = S_0 m^n e^{(\mu - r) T}$ and $\sigma_n = \sqrt{\sigma^2 + n\nu^2 / T}$. The risk-neutral measure is:
 
 $$
-\mu = r - \lambda \mathbb{E}[J-1] = r - \lambda(m - 1),
+\mu = r - \lambda \E[J-1] = r - \lambda(m - 1),
 $$
 
 where the last equality follows from the log-normal jump distribution.
@@ -340,7 +329,7 @@ The results are shown below.
 In both cases, we observe that the price is a monotonically increasing function of $\lambda$ - that is:
 
 $$
-\frac{\partial}{\partial \lambda} (\text{Jump-diffusion price}) > 0.
+\pdv{}{\lambda} (\text{Jump-diffusion price}) > 0.
 $$
 
 This is consistent with the sub-replication argument: the Black-Scholes price ($\lambda = 0$ case) is a lower bound on the price of any option with convex payoff.

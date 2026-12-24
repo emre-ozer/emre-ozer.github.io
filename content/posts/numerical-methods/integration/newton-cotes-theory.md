@@ -1,29 +1,16 @@
 ---
-title: Newton-Cotes theory
+title: Newton-Cotes - theory
+toc: true
 ---
 
-# Newton-Cotes - theory
-
 *Disclaimer:* I am not an expert on numerical analysis. All implementation are mine and I haven't spent too much time on them. The source is the lecture notes I have taken for the Mathematical Methods course at Imperial College.
-
-### Table of contents
-
-- [Introduction](#introduction)
-
-- [Trapezium rule](#trapezium-rule)
-
-- [Simpson's rule](#simpsons-rule)
-
-- [General method](#general-method)
-
-- [Appendix: Lagrange remainder](#appendix-lagrange-remainder)
 
 ## Introduction
 
 I will deal with the simplest case - a real integral over a compact domain:
 
 $$
-\int_{a}^{b} f(x) dx, \quad f: [a,b] \to \mathbb{R}.
+\int_{a}^{b} f(x) dx, \quad f: [a,b] \to \R.
 $$
 
 Our goal is to obtain the best accuracy while minimising the number of calculations. Even more importantly, we would like to keep track of errors - this is probably the most important point of numerical analysis. First, let's look at two specific (simple) methods, the trapezium and Simpson's rule. Then, I will present the general method.

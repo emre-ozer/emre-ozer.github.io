@@ -1,8 +1,7 @@
 ---
 title: "Binomial tree: convergence and oscillations"
+toc: true
 ---
-
-# Binomial tree: convergence and oscillations
 
 Implementation: [Binomial tree: C++ implementation](/posts/mathematical-finance/computational-methods/binomial-tree-cpp-implementation)
 
@@ -19,18 +18,6 @@ T = 1, \quad r = 0.05, \quad d = 0, \quad \sigma = 0.2
 $$
 
 The general idea is to investigate how the convergence depends on $N$ and $S/K$. We will consider at-the-money, slightly in/out-of-money and far in/out-of-money cases.
-
-### Table of contents
-
-- [Case 1: at-the-money $(S=K=100)$](#case-1)
-
-- [Case 2.1: slightly in/out-of-money $(S=120, \; K = 100)$](#case-2-1)
-
-- [Case 2.2: slightly in/out-of-money $(S=80, \; K = 100)$](#case-2-2)
-
-- [Case 3.1: far in/out-of-money $(S = 200, \; K =100)$](#case-3-1)
-
-- [Case 3.2: far in/out-of-money $(S = 100, \; K = 200)$](#case-3-2)
 
 ## Case 1: at-the-money $(S=K=100)$ {#case-1}
 

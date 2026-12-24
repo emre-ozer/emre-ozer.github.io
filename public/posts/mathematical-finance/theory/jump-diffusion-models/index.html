@@ -12,30 +12,34 @@
 <body>
   <main>
     <h1 id="jump-diffusion-models">Jump-diffusion models</h1>
+    <nav id="table-of-contents" class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <ul>
+      <li><a href="#motivation" id="toc-motivation">Motivation</a></li>
+      <li><a href="#poisson-distribution"
+      id="toc-poisson-distribution">Poisson distribution</a></li>
+      <li><a href="#geometric-brownian-motion-with-jumps"
+      id="toc-geometric-brownian-motion-with-jumps">Geometric Brownian
+      motion with jumps</a></li>
+      <li><a href="#single-jump-size-case"
+      id="toc-single-jump-size-case">Single jump-size case</a></li>
+      <li><a href="#log-normal-jump-distribution-case"
+      id="toc-log-normal-jump-distribution-case">Log-normal jump
+      distribution case</a></li>
+      <li><a href="#market-incompleteness"
+      id="toc-market-incompleteness">Market incompleteness</a></li>
+      <li><a href="#sub-replication-and-previsible-functions"
+      id="toc-sub-replication-and-previsible-functions">Sub-replication
+      and previsible functions</a></li>
+      <li><a href="#choosing-the-measure-and-model-calibration"
+      id="toc-choosing-the-measure-and-model-calibration">Choosing the
+      measure and model calibration</a></li>
+      <li><a href="#references" id="toc-references">References</a></li>
+      </ul>
+    </nav>
     <p><em>Reference:</em> <span class="citation"
     data-cites="Joshi:2003">(<a href="#ref-Joshi:2003"
     role="doc-biblioref">Joshi 2003</a>)</span>.</p>
-    <h3 id="table-of-contents">Table of contents</h3>
-    <ul>
-    <li><p><a href="#motivation">Motivation</a></p></li>
-    <li><p><a href="#poisson-distribution">Poisson
-    distribution</a></p></li>
-    <li><p><a href="#geometric-brownian-motion-with-jumps">Geometric
-    Brownian motion with jumps</a></p></li>
-    <li><p><a href="#single-jump-size-case">Single jump-size
-    case</a></p></li>
-    <li><p><a href="#log-normal-jump-distribution-case">Log-normal jump
-    distribution case</a></p></li>
-    <li><p><a href="#market-incompleteness">Market
-    incompleteness</a></p></li>
-    <li><p><a
-    href="#sub-replication-and-previsible-functions">Sub-replication and
-    previsible functions</a></p></li>
-    <li><p><a
-    href="#choosing-the-measure-and-model-calibration">Choosing the
-    measure and model calibration</a></p></li>
-    <li><p><a href="#references">References</a></p></li>
-    </ul>
     <h2 id="motivation">Motivation</h2>
     <p>Jump-diffusion models are an improvement over the regular
     diffusive model of Black-Scholes, which incorporates sudden stock

@@ -2,8 +2,6 @@
 title: Vanilla Greeks
 ---
 
-# Vanilla Greeks
-
 Here I present a derivation of all vanilla call Greeks, and show how to obtain the put Greeks from put-call parity. Recall the [Black-Scholes call price](/posts/mathematical-finance/theory/pricing-of-vanilla-options#call-option) (with dividend rate $d$):
 
 $$
@@ -28,26 +26,26 @@ $$
 
 $$
 \begin{aligned}
-\Delta_C &= \frac{\partial}{\partial S}\left[ e^{-dT}S \Phi(a_+) - e^{-rT} K \Phi(a_-) \right] \\
-&= e^{-dT} \Phi(a_+) + e^{-dT} S \Phi'(a_+) \frac{\partial a_+}{\partial S} - e^{-rT} K \Phi'(a_-) \frac{\partial a_-}{\partial S} \\
+\Delta_C &= \pdv{}{S}\left[ e^{-dT}S \Phi(a_+) - e^{-rT} K \Phi(a_-) \right] \\
+&= e^{-dT} \Phi(a_+) + e^{-dT} S \Phi'(a_+) \pdv{a_+}{S} - e^{-rT} K \Phi'(a_-) \pdv{a_-}{S} \\
 &= e^{-dT} \Phi(a_+) + \frac{e^{-dT} e^{-a_+^2 / 2}}{\sigma\sqrt{2\pi T}} - \frac{K}{S} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}},
 \end{aligned}
 $$
 
-where we used $\Phi'(x) = \displaystyle\frac{e^{-x^2/2}}{\sqrt{2\pi}}$ and $\displaystyle\frac{\partial a_{\pm}}{\partial S} = \frac{1}{S\sigma\sqrt{T}}$.
+where we used $\Phi'(x) = \displaystyle\frac{e^{-x^2/2}}{\sqrt{2\pi}}$ and $\displaystyle\pdv{a_{\pm}}{S} = \frac{1}{S\sigma\sqrt{T}}$.
 
 **Put Delta:** $\Delta_P \equiv \partial P / \partial S$. Differentiating the put-call parity with respect to $S$ yields:
 
 $$
-\frac{\partial C}{\partial S} - \frac{\partial P}{\partial S} = \frac{\partial F}{\partial S} \quad \Rightarrow \quad \Delta_C - \Delta_P = e^{-dT} \quad \Leftrightarrow \quad \Delta_P = \Delta_C - e^{-dT}.
+\pdv{C}{S} - \pdv{P}{S} = \pdv{F}{S} \quad \Rightarrow \quad \Delta_C - \Delta_P = e^{-dT} \quad \Leftrightarrow \quad \Delta_P = \Delta_C - e^{-dT}.
 $$
 
 **Call Gamma:** $\Gamma_C \equiv \partial^2 C / \partial S^2 = \partial \Delta_C / \partial S$. Again, simply differentiate the Delta:
 
 $$
 \begin{aligned}
-\Gamma_C &= \frac{\partial}{\partial S} \left[e^{-dT} \Phi(a_+) + \frac{e^{-dT} e^{-a_+^2 / 2}}{\sigma\sqrt{2\pi T}} - \frac{K}{S} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}}\right] \\
-&= e^{-dT} \Phi'(a_+) \frac{\partial a_+}{\partial S} + \frac{e^{-dT} e^{-a_+^2 / 2}}{\sigma\sqrt{2\pi T}} (-a_+) \frac{\partial a_+}{\partial S} + \frac{K}{S^2} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}} - \frac{K}{S} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}} (-a_-) \frac{\partial a_-}{\partial S} \\
+\Gamma_C &= \pdv{}{S} \left[e^{-dT} \Phi(a_+) + \frac{e^{-dT} e^{-a_+^2 / 2}}{\sigma\sqrt{2\pi T}} - \frac{K}{S} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}}\right] \\
+&= e^{-dT} \Phi'(a_+) \pdv{a_+}{S} + \frac{e^{-dT} e^{-a_+^2 / 2}}{\sigma\sqrt{2\pi T}} (-a_+) \pdv{a_+}{S} + \frac{K}{S^2} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}} - \frac{K}{S} \frac{e^{-rT} e^{-a_-^2 / 2}}{\sigma\sqrt{2\pi T}} (-a_-) \pdv{a_-}{S} \\
 &= \frac{1}{S\sigma\sqrt{2\pi T}} \left[ e^{-dT} e^{-a_+^2 / 2} - \frac{a_+ e^{-dT} e^{-a_+^2/2}}{\sigma\sqrt{T}} + \frac{K}{S} e^{-rT} e^{-a_-^2/2} + \frac{K}{S} \frac{a_- e^{-rT} e^{-a_-^2/2}}{\sigma\sqrt{T}} \right].
 \end{aligned}
 $$
@@ -57,7 +55,7 @@ $$
 **Call Vega (Kappa):** $\kappa_C \equiv \partial C / \partial\sigma$. Let us define the pair:
 
 $$
-b_{\pm} \equiv \frac{\partial a_{\pm}}{\partial \sigma} = -\frac{a_{\pm}}{\sigma} \pm \sqrt T.
+b_{\pm} \equiv \pdv{a_{\pm}}{\sigma} = -\frac{a_{\pm}}{\sigma} \pm \sqrt T.
 $$
 
 Then, the call Vega (Kappa) is simply:
@@ -69,14 +67,14 @@ $$
 **Put Vega (Kappa):** differentiating the put-call parity with respect to volatility yields
 
 $$
-\frac{\partial C}{\partial \sigma} - \frac{\partial P}{\partial \sigma} = \frac{\partial F}{\partial \sigma} = 0 \quad \Rightarrow \quad \kappa_P = \kappa_C.
+\pdv{C}{\sigma} - \pdv{P}{\sigma} = \pdv{F}{\sigma} = 0 \quad \Rightarrow \quad \kappa_P = \kappa_C.
 $$
 
 **Call Rho:** $\rho_C \equiv \partial C / \partial r.$
 
 $$
 \begin{aligned}
-\rho_C &= e^{-dT} S \Phi'(a_+) \frac{\partial a_+}{\partial r} + T e^{-rT} K \Phi(a_-) - e^{-rT} K \Phi'(a_-) \frac{\partial a_-}{\partial r} \\
+\rho_C &= e^{-dT} S \Phi'(a_+) \pdv{a_+}{r} + T e^{-rT} K \Phi(a_-) - e^{-rT} K \Phi'(a_-) \pdv{a_-}{r} \\
 &= \frac{\sqrt{T}}{\sigma} \left[ e^{-dT} S \Phi'(a_+) - e^{-rT} K \Phi'(a_-) \right] + T e^{-rT} K \Phi(a_-).
 \end{aligned}
 $$
@@ -84,13 +82,13 @@ $$
 **Put Rho:** differentiate the put-call parity with respect to $r$:
 
 $$
-\frac{\partial C}{\partial r} - \frac{\partial P}{\partial r} = \frac{\partial F}{\partial r} = T e^{-rT} K \quad \Rightarrow \quad \rho_P = \rho_C - T e^{-rT} K.
+\pdv{C}{r} - \pdv{P}{r} = \pdv{F}{r} = T e^{-rT} K \quad \Rightarrow \quad \rho_P = \rho_C - T e^{-rT} K.
 $$
 
 **Call Theta:** this is the time derivative of the call price, which is equivalent to minus the expiry derivative, $\theta_C \equiv - \partial C / \partial T$. Let us define the pair
 
 $$
-c_\pm \equiv \frac{\partial a_\pm}{\partial T} = -\frac{1}{2} \frac{\log S/K}{\sigma T^{3/2}} + \frac{1}{2} \frac{(r-d\pm \sigma^2/2)}{\sigma\sqrt{T}}.
+c_\pm \equiv \pdv{a_\pm}{T} = -\frac{1}{2} \frac{\log S/K}{\sigma T^{3/2}} + \frac{1}{2} \frac{(r-d\pm \sigma^2/2)}{\sigma\sqrt{T}}.
 $$
 
 Then,
@@ -102,5 +100,5 @@ $$
 **Put Theta:** $\theta_P \equiv -\partial P / \partial T$.
 
 $$
-\frac{\partial C}{\partial T} - \frac{\partial P}{\partial T} = \frac{\partial F}{\partial T} = -de^{-dT}S + re^{-rT}K \quad \Rightarrow \quad \theta_P = \theta_C -de^{-dT}S + re^{-rT}K.
+\pdv{C}{T} - \pdv{P}{T} = \pdv{F}{T} = -de^{-dT}S + re^{-rT}K \quad \Rightarrow \quad \theta_P = \theta_C -de^{-dT}S + re^{-rT}K.
 $$

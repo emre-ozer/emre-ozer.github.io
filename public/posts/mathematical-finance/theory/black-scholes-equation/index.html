@@ -12,6 +12,18 @@
 <body>
   <main>
     <h1 id="black-scholes-equation">Black-Scholes equation</h1>
+    <nav id="table-of-contents" class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <ul>
+      <li><a href="#binomial-tree-continuum-limit"
+      id="toc-binomial-tree-continuum-limit">Binomial tree: continuum
+      limit</a></li>
+      <li><a href="#stochastic-calculus"
+      id="toc-stochastic-calculus">Stochastic calculus</a></li>
+      <li><a href="#martingale-pricing"
+      id="toc-martingale-pricing">Martingale pricing</a></li>
+      </ul>
+    </nav>
     <p>Here, I will present three independent derivations of the
     Black-Scholes equation, assuming the risk-neutral pricing principle
     without proof. First, I will show how the equation emerges in the
@@ -40,7 +52,7 @@
     Then, the unique arbitrage-free price of the derivative follows the
     Black-Scholes equation:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>D</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>r</mi><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
-    rD = \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 D}{\partial S^2}.
+    rD = \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2} \sigma^2 S^2 \frac{\partial ^2 D}{\partial S^2}.
     </annotation></semantics></math></p>
     <p><strong>Risk-neutral pricing:</strong> we state without proof
     that the unique arbitrage-free price of a derivative is given by the
@@ -63,14 +75,6 @@
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi>R</mi><mi>N</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>A</mi><mi>t</mi></msub><msub><mi>B</mi><mi>t</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi>R</mi><mi>N</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>A</mi><msup><mi>t</mi><mo>′</mo></msup></msub><msub><mi>B</mi><msup><mi>t</mi><mo>′</mo></msup></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi>R</mi><mi>N</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow></msup><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi>R</mi><mi>N</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><msup><mi>t</mi><mo>′</mo></msup></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
     \mathbb{E}_{RN}\left(\frac{A_t}{B_t}\right) = \mathbb{E}_{RN}\left(\frac{A_{t&#39;}}{B_{t&#39;}}\right) \quad\Leftrightarrow\quad \mathbb{E}_{RN}(A_t) = e^{r(t-t&#39;)} \mathbb{E}_{RN}(A_{t&#39;}).
     </annotation></semantics></math></p>
-    <h3 id="table-of-contents">Table of contents</h3>
-    <ul>
-    <li><p><a href="#binomial-tree-continuum-limit">Binomial tree:
-    continuum limit</a></p></li>
-    <li><p><a href="#stochastic-calculus">Stochastic
-    calculus</a></p></li>
-    <li><p><a href="#martingale-pricing">Martingale pricing</a></p></li>
-    </ul>
     <h2 id="binomial-tree-continuum-limit">Binomial tree: continuum
     limit</h2>
     <p>Consider a simple two-state world in which the stock evolves
@@ -186,9 +190,9 @@
     under the risk-neutral measure:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable displaystyle="true"><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi mathvariant="normal">Δ</mi><mi>D</mi><mo stretchy="false" form="postfix">]</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow></mfrac><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mover><mi>σ</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mo>+</mo><msup><mi>S</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mover><mi>σ</mi><mo accent="true">̃</mo></mover><mn>2</mn></msup><mi mathvariant="normal">Δ</mi><mi>t</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mi>r</mi><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mover><mi>σ</mi><mo accent="true">̃</mo></mover><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
     \begin{aligned}
-    \mathbb{E}[\Delta D] &amp;= \frac{\partial D}{\partial t}\Delta t + \frac{\partial D}{\partial \log S} \mathbb{E}[\Delta \log S] + \frac{1}{2} \frac{\partial^2 D}{\partial \log S^2} \mathbb{E}[(\Delta \log S)^2] \\
-    &amp;= \frac{\partial D}{\partial t}\Delta t + S\frac{\partial D}{\partial S} \left(r- \frac{1}{2} \tilde{\sigma}\right)\Delta t + \frac{1}{2} \left( S\frac{\partial D}{\partial S} + S^2\frac{\partial^2 D}{\partial S^2} \right) \tilde{\sigma}^2 \Delta t \\
-    &amp;= \frac{\partial D}{\partial t}\Delta t + rS\frac{\partial D}{\partial S}\Delta t + \frac{1}{2} \tilde{\sigma}^2 S^2 \frac{\partial^2 D}{\partial S^2} \Delta t,
+    \mathbb{E}[\Delta D] &amp;= \frac{\partial D}{\partial t}\Delta t + \frac{\partial D}{\partial \log S} \mathbb{E}[\Delta \log S] + \frac{1}{2} \frac{\partial ^2 D}{\partial \log S^2} \mathbb{E}[(\Delta \log S)^2] \\
+    &amp;= \frac{\partial D}{\partial t}\Delta t + S\frac{\partial D}{\partial S} \left(r- \frac{1}{2} \tilde{\sigma}\right)\Delta t + \frac{1}{2} \left( S\frac{\partial D}{\partial S} + S^2\frac{\partial ^2 D}{\partial S^2} \right) \tilde{\sigma}^2 \Delta t \\
+    &amp;= \frac{\partial D}{\partial t}\Delta t + rS\frac{\partial D}{\partial S}\Delta t + \frac{1}{2} \tilde{\sigma}^2 S^2 \frac{\partial ^2 D}{\partial S^2} \Delta t,
     \end{aligned}
     </annotation></semantics></math></p>
     <p>where I used
@@ -209,15 +213,15 @@
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
     is:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mi>d</mi><mi>t</mi><mo>+</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>X</mi></mrow></mfrac><mi>d</mi><mi>X</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>∂</mi><msup><mi>X</mi><mn>2</mn></msup></mrow></mfrac><mi>d</mi><msup><mi>X</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">where</mtext><mspace width="1.0em"></mspace><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mi>t</mi><mi>d</mi><mi>W</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><msup><mi>W</mi><mn>2</mn></msup><mo>=</mo><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
-    df = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}dX + \frac{1}{2}\frac{\partial^2f}{\partial X^2} dX^2, \quad \text{where} \quad dt^2 = 0,\quad dt dW = 0, \quad dW^2 = dt.
+    df = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}dX + \frac{1}{2}\frac{\partial ^2f}{\partial X^2} dX^2, \quad \text{where} \quad dt^2 = 0,\quad dt dW = 0, \quad dW^2 = dt.
     </annotation></semantics></math></p>
     <p>Applying Itô’s lemma to a derivative
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
     on an underlying following geometric Brownian motion yields:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable displaystyle="true"><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>D</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mi>d</mi><mi>t</mi><mo>+</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>d</mi><mi>S</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mi>d</mi><msup><mi>S</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>d</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>S</mi><mi>μ</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>S</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>S</mi><mi>σ</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>d</mi><mi>W</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
     \begin{aligned}
-    dD &amp;= \frac{\partial D}{\partial t}dt + \frac{\partial D}{\partial S} dS + \frac{1}{2} \frac{\partial^2 D}{\partial S^2} dS^2 \\
-    &amp;= dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2} \right] + S\sigma \frac{\partial D}{\partial S}dW.
+    dD &amp;= \frac{\partial D}{\partial t}dt + \frac{\partial D}{\partial S} dS + \frac{1}{2} \frac{\partial ^2 D}{\partial S^2} dS^2 \\
+    &amp;= dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \frac{1}{2}S^2\sigma^2\frac{\partial ^2 D}{\partial S^2} \right] + S\sigma \frac{\partial D}{\partial S}dW.
     \end{aligned}
     </annotation></semantics></math></p>
     <p>Now, let us consider instead a portfolio without a stochastic
@@ -232,7 +236,7 @@
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
     constant) is:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>α</mi><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>S</mi><mi>μ</mi><mo>+</mo><mi>α</mi><mi>μ</mi><mi>S</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>S</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>S</mi><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mo>+</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
-    d(D + \alpha S) = dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \alpha \mu S + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2} \right] + S\sigma \left(\frac{\partial D}{\partial S} + \alpha \right)dW.
+    d(D + \alpha S) = dt\left[ \frac{\partial D}{\partial t} + \frac{\partial D}{\partial S} S\mu + \alpha \mu S + \frac{1}{2}S^2\sigma^2\frac{\partial ^2 D}{\partial S^2} \right] + S\sigma \left(\frac{\partial D}{\partial S} + \alpha \right)dW.
     </annotation></semantics></math></p>
     <p>To cancel the stochastic component, we can fix
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>−</mi><mi>∂</mi><mi>D</mi><mi>/</mi><mi>∂</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\alpha = -\partial D / \partial S</annotation></semantics></math>,
@@ -240,7 +244,7 @@
     No-arbitrage requires this rate to equal the risk-free interest
     rate, hence we obtain:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>−</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>S</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
-    r(D - \frac{\partial D}{\partial S} S) = \frac{\partial D}{\partial t} + \frac{1}{2}S^2\sigma^2\frac{\partial^2 D}{\partial S^2},
+    r(D - \frac{\partial D}{\partial S} S) = \frac{\partial D}{\partial t} + \frac{1}{2}S^2\sigma^2\frac{\partial ^2 D}{\partial S^2},
     </annotation></semantics></math></p>
     <p>which is the Black-Scholes equation.</p>
     <h2 id="martingale-pricing">Martingale pricing</h2>
@@ -325,7 +329,7 @@
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
     Under the risk-neutral measure, it follows the process</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>r</mi><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>D</mi></mrow><mrow><mi>∂</mi><msup><mi>S</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mi>S</mi><mfrac><mrow><mi>∂</mi><mi>D</mi></mrow><mrow><mi>∂</mi><mi>S</mi></mrow></mfrac><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">
-    dD = \left( \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2D}{\partial S^2} \right) dt + \sigma S \frac{\partial D}{\partial S}dW
+    dD = \left( \frac{\partial D}{\partial t} + rS\frac{\partial D}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial ^2D}{\partial S^2} \right) dt + \sigma S \frac{\partial D}{\partial S}dW
     </annotation></semantics></math></p>
     <p>As before we demand that
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">D/B</annotation></semantics></math>

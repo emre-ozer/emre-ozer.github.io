@@ -12,22 +12,39 @@
 <body>
   <main>
     <h1 id="jump-diffusion-models-c-implementation">Jump-diffusion
-    models: C++ implementation</h1>
+models: C++ implementation</h1>
+    <nav id="table-of-contents" class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <ul>
+      <li><a href="#outline" id="toc-outline">Outline</a></li>
+      <li><a href="#part-1-analytic-and-monte-carlo-pricers"
+      id="toc-part-1-analytic-and-monte-carlo-pricers">Part 1: analytic
+      and Monte-Carlo pricers</a>
+      <ul>
+      <li><a href="#monte-carlo-generating-random-normal-variables"
+      id="toc-monte-carlo-generating-random-normal-variables">Monte-Carlo:
+      generating random normal variables</a></li>
+      <li><a href="#monte-carlo-generating-poisson-random-variables"
+      id="toc-monte-carlo-generating-poisson-random-variables">Monte-Carlo:
+      generating Poisson random variables</a></li>
+      </ul></li>
+      <li><a href="#part-2-implied-volatility-and-smiles"
+      id="toc-part-2-implied-volatility-and-smiles">Part 2: implied
+      volatility and smiles</a>
+      <ul>
+      <li><a href="#investigating-smiles"
+      id="toc-investigating-smiles">Investigating smiles</a></li>
+      </ul></li>
+      <li><a href="#part-3-varying-jump-intensity"
+      id="toc-part-3-varying-jump-intensity">Part 3: varying jump
+      intensity</a></li>
+      </ul>
+    </nav>
     <p><em>Reference: <a
     href="/posts/mathematical-finance/theory/jump-diffusion-models">Jump-diffusion
     models.</a></em></p>
     <p>GitHub repository: <a
     href="https://github.com/emre-ozer/mathematical-finance/tree/main/jump_diffusion">jump_diffusion</a></p>
-    <h3 id="table-of-contents">Table of contents</h3>
-    <ul>
-    <li><p><a href="#outline">Outline</a></p></li>
-    <li><p><a href="#part-1-analytic-and-monte-carlo-pricers">Part 1:
-    analytic and Monte-Carlo pricers</a></p></li>
-    <li><p><a href="#part-2-implied-volatility-and-smiles">Part 2:
-    implied volatility and smiles</a></p></li>
-    <li><p><a href="#part-3-varying-jump-intensity">Part 3: varying jump
-    intensity</a></p></li>
-    </ul>
     <h2 id="outline">Outline</h2>
     <p>For this project, we focus on a jump-diffusion model with
     log-normally distributed jumps of the form
@@ -428,7 +445,7 @@
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
     - that is:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>λ</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Jump-diffusion price</mtext><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
-    \frac{\partial}{\partial \lambda} (\text{Jump-diffusion price}) &gt; 0.
+    \frac{\partial }{\partial \lambda} (\text{Jump-diffusion price}) &gt; 0.
     </annotation></semantics></math></p>
     <p>This is consistent with the sub-replication argument: the
     Black-Scholes price

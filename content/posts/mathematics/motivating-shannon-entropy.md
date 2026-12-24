@@ -2,8 +2,6 @@
 title: Motivating Shannon entropy
 ---
 
-# Motivating Shannon entropy
-
 How can we define *information*? One approach is to identify information with the way we transmit it: some sequence of characters.
 
 Consider a set (alphabet) $A = \{ x_1, \ldots, x_n \}$ and suppose we form some sequence out of the elements (letters). Let's say that for the sequences that are of interest to us, each letter occurs with probability $p_i$ with no correlation between letters.

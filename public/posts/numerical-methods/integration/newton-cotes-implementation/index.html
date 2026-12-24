@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Newton-Cotes implementation</title>
+  <title>Newton-Cotes - implementation</title>
 
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -12,17 +12,23 @@
 <body>
   <main>
     <h1 id="newton-cotes---implementation">Newton-Cotes -
-    implementation</h1>
-    <h3 id="table-of-contents">Table of contents</h3>
-    <ul>
-    <li><p><a href="#how-to-implement">How to implement?</a></p></li>
-    <li><p><a href="#test-1-error-bound-order">Test 1: Error bound
-    order</a></p></li>
-    <li><p><a href="#test-2-runges-phenomenon">Test 2: Runge’s
-    phenomenon</a></p></li>
-    <li><p><a href="#test-3-lagrange-interpolation">Test 3: Lagrange
-    interpolation</a></p></li>
-    </ul>
+implementation</h1>
+    <nav id="table-of-contents" class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <ul>
+      <li><a href="#how-to-implement" id="toc-how-to-implement">How to
+      implement?</a></li>
+      <li><a href="#test-1-error-bound-order"
+      id="toc-test-1-error-bound-order">Test 1: Error bound
+      order</a></li>
+      <li><a href="#test-2-runges-phenomenon"
+      id="toc-test-2-runges-phenomenon">Test 2: Runge’s
+      phenomenon</a></li>
+      <li><a href="#test-3-lagrange-interpolation"
+      id="toc-test-3-lagrange-interpolation">Test 3: Lagrange
+      interpolation</a></li>
+      </ul>
+    </nav>
     <h2 id="how-to-implement">How to implement?</h2>
     <p>I wrote a very basic implementation of the Newton-Cotes method to
     arbitrary order in Python. In this section, I will go over (not in
@@ -179,7 +185,7 @@
     series of terms with alternating signs. Hence, it suffices to look
     at the term with the most unstable growth:</p>
     <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mfrac><mrow><msup><mi>d</mi><mi>n</mi></msup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>d</mi><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>⊃</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mi>n</mi><mi>!</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
-    \big|\frac{d^n f(x)}{dx^n}\big| \supset \frac{(50x)^n n!}{(1+25x^2)^{n+1}}.
+    \big|\frac{d ^n f(x)}{d x^n}\big| \supset \frac{(50x)^n n!}{(1+25x^2)^{n+1}}.
     </annotation></semantics></math></p>
     <p>The maximum of this function is roughly at
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1 = 25 x^2</annotation></semantics></math>,

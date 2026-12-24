@@ -28,7 +28,7 @@ local function validate(doc)
 
     -- The default reader discards the backslashes in legacy math delimiters.
     -- Ask Pandoc to distinguish them from examples in code and escaped text.
-    local file = assert(io.open(PANDOC_STATE.input_files[1], "r"))
+    local file = assert(io.open(PANDOC_STATE.input_files[#PANDOC_STATE.input_files], "r"))
     local source = file:read("*a")
     file:close()
     if source:find("\\(", 1, true) or source:find("\\[", 1, true) then

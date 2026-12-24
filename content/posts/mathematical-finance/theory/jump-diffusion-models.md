@@ -1,31 +1,9 @@
 ---
 title: Jump-diffusion models
-link-citations: true
+toc: true
 ---
 
-# Jump-diffusion models
-
 *Reference:* [@Joshi:2003].
-
-### Table of contents
-
-- [Motivation](#motivation)
-
-- [Poisson distribution](#poisson-distribution)
-
-- [Geometric Brownian motion with jumps](#geometric-brownian-motion-with-jumps)
-
-- [Single jump-size case](#single-jump-size-case)
-
-- [Log-normal jump distribution case](#log-normal-jump-distribution-case)
-
-- [Market incompleteness](#market-incompleteness)
-
-- [Sub-replication and previsible functions](#sub-replication-and-previsible-functions)
-
-- [Choosing the measure and model calibration](#choosing-the-measure-and-model-calibration)
-
-- [References](#references)
 
 ## Motivation
 
@@ -66,36 +44,36 @@ $$
 where $J$ is a random variable describing the jump-size distribution, and $N(t)$ is the number of Poisson jumps up to time $t$. More precisely, $N(t)$ is a random variable taking on integer values s.t. for all $f$:
 
 $$
-\mathbb{E}[f(N(t))] = \sum_{j=0}^{\infty} e^{-\lambda t} \frac{(\lambda t)^j}{j!} f(j).
+\E[f(N(t))] = \sum_{j=0}^{\infty} e^{-\lambda t} \frac{(\lambda t)^j}{j!} f(j).
 $$
 
 In a distributional sense, we may write $N(t) \sim \mathcal{P}(\lambda,t)$. By the differential $dN$, we really mean the induced differential $dN(t) = N(dt)$.
 
-**Martingale property:** as before, to obtain a risk-neutral measure we demand $S/B$ be a martingale. There is a small subtlety, however; as we have superimposed discrete jumps on the underlying diffusive process, we should take the expectation with respect to the jump-size and occurrence. That is, we require $\mathbb{E}_{\text{jumps}}[S/B]$ to be driftless.
+**Martingale property:** as before, to obtain a risk-neutral measure we demand $S/B$ be a martingale. There is a small subtlety, however; as we have superimposed discrete jumps on the underlying diffusive process, we should take the expectation with respect to the jump-size and occurrence. That is, we require $\E_{\text{jumps}}[S/B]$ to be driftless.
 
 $$
 d\left(\frac{S}{B}\right) = \frac{S}{B}\left( \mu dt + \sigma dW + (J-1) dN(t) - r dt \right).
 $$
 
-We know that the Poisson distribution has mean $\lambda dt$, and so $\mathbb{E}[dN(t)] = \lambda dt$. Hence,
+We know that the Poisson distribution has mean $\lambda dt$, and so $\E[dN(t)] = \lambda dt$. Hence,
 
 $$
-\mathbb{E}_{\text{jumps}}[S/B] = \frac{S}{B}\left( \mu + \lambda \mathbb{E}_{J}[J-1] - r \right) dt + \frac{S}{B} \sigma dW.
+\E_{\text{jumps}}[S/B] = \frac{S}{B}\left( \mu + \lambda \E_{J}[J-1] - r \right) dt + \frac{S}{B} \sigma dW.
 $$
 
 The risk-neutral process for $S$ therefore has drift:
 
 $$
-\mu = r - \lambda \mathbb{E}_J[J-1].
+\mu = r - \lambda \E_J[J-1].
 $$
 
 An arbitrage-free price for a European option $O$ with expiry $T$ is obtained by computing
 
 $$
-e^{-rT}\mathbb{E}[O(S_T)],
+e^{-rT}\E[O(S_T)],
 $$
 
-where $S_T$ is evolved with drift $r-\lambda\mathbb{E}_J[J-1]$ and the superposed Poisson jumps.
+where $S_T$ is evolved with drift $r-\lambda\E_J[J-1]$ and the superposed Poisson jumps.
 
 **Claim (Itô's lemma for Poisson driven processes):** Let $X_t$ be driven with a Poisson process and drift:
 
@@ -148,7 +126,7 @@ $$
 Notice that the net effect of the jumps is a shift of the initial spot $S_0$, otherwise everything is identical to the diffusive Black-Scholes case. Let $BS(S_0,\sigma,r,T,K)$ be the Black-Scholes price of an option. The single-jump amplitude jump-diffusion price is then,
 
 $$
-\mathbb{E}_{\mathcal{P}}\left[ BS(S_0J^{N(T)} e^{(\mu-r)T},\sigma,r,T,K) \right] = \sum_{k=0}^\infty e^{\lambda T} \frac{(\lambda T)^k}{k!} BS(S_0J^{k} e^{(\mu-r)T},\sigma,r,T,K)
+\E_{\mathcal{P}}\left[ BS(S_0J^{N(T)} e^{(\mu-r)T},\sigma,r,T,K) \right] = \sum_{k=0}^\infty e^{\lambda T} \frac{(\lambda T)^k}{k!} BS(S_0J^{k} e^{(\mu-r)T},\sigma,r,T,K)
 $$
 
 ## Log-normal jump distribution case
@@ -247,5 +225,3 @@ This is not the end of the story, as the occurrence of a crash or a jump can cha
 Hence, one cannot hedge perfectly even if one uses stocks, options and bonds, without a perfect model of how the market would react to jumps. The measure keeps changing!
 
 If one prices with a jump-diffusion model, and translates back to Black-Scholes implied volatilities, one can reproduce smiles. One would then like to find a fit $\lambda(t)$ that matches smiles for options of all maturities. This is called *model calibration*.
-
-## References

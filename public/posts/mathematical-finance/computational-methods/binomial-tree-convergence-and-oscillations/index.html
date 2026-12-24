@@ -12,7 +12,26 @@
 <body>
   <main>
     <h1 id="binomial-tree-convergence-and-oscillations">Binomial tree:
-    convergence and oscillations</h1>
+convergence and oscillations</h1>
+    <nav id="table-of-contents" class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <ul>
+      <li><a href="#case-1" id="toc-case-1">Case 1: at-the-money
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=K=100)</annotation></semantics></math></a></li>
+      <li><a href="#case-2-1" id="toc-case-2-1">Case 2.1: slightly
+      in/out-of-money
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>120</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=120, \; K = 100)</annotation></semantics></math></a></li>
+      <li><a href="#case-2-2" id="toc-case-2-2">Case 2.2: slightly
+      in/out-of-money
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>80</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=80, \; K = 100)</annotation></semantics></math></a></li>
+      <li><a href="#case-3-1" id="toc-case-3-1">Case 3.1: far
+      in/out-of-money
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>200</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 200, \; K =100)</annotation></semantics></math></a></li>
+      <li><a href="#case-3-2" id="toc-case-3-2">Case 3.2: far
+      in/out-of-money
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>200</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 100, \; K = 200)</annotation></semantics></math></a></li>
+      </ul>
+    </nav>
     <p>Implementation: <a
     href="/posts/mathematical-finance/computational-methods/binomial-tree-cpp-implementation">Binomial
     tree: C++ implementation</a></p>
@@ -35,19 +54,6 @@
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">S/K</annotation></semantics></math>.
     We will consider at-the-money, slightly in/out-of-money and far
     in/out-of-money cases.</p>
-    <h3 id="table-of-contents">Table of contents</h3>
-    <ul>
-    <li><p><a href="#case-1">Case 1: at-the-money
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=K=100)</annotation></semantics></math></a></p></li>
-    <li><p><a href="#case-2-1">Case 2.1: slightly in/out-of-money
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>120</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=120, \; K = 100)</annotation></semantics></math></a></p></li>
-    <li><p><a href="#case-2-2">Case 2.2: slightly in/out-of-money
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>80</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=80, \; K = 100)</annotation></semantics></math></a></p></li>
-    <li><p><a href="#case-3-1">Case 3.1: far in/out-of-money
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>200</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 200, \; K =100)</annotation></semantics></math></a></p></li>
-    <li><p><a href="#case-3-2">Case 3.2: far in/out-of-money
-    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>K</mi><mo>=</mo><mn>200</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S = 100, \; K = 200)</annotation></semantics></math></a></p></li>
-    </ul>
     <h2 id="case-1">Case 1: at-the-money
     <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(S=K=100)</annotation></semantics></math></h2>
     <p>First, we will look at the simpler type of oscillation: even-odd

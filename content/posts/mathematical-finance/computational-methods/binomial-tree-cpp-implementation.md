@@ -1,32 +1,9 @@
 ---
 title: "Binomial tree: C++ implementation"
+toc: true
 ---
 
-# Binomial tree: C++ implementation
-
 GitHub repository for this project: [binomial_tree](https://github.com/emre-ozer/mathematical-finance/tree/main/binomial_tree)
-
-### Table of contents
-
-- [General considerations](#general-considerations)
-
-- [Risk-neutral evolution](#risk-neutral-evolution)
-
-- [Options pricing](#options-pricing)
-
-- [Determining the tree structure](#determining-the-tree-structure)
-
-- [Case 1: storing the entire tree](#case-1-storing-the-entire-tree)
-
-- [Case 2: storing only a single layer](#case-2-storing-only-a-single-layer)
-
-- [Object-oriented implementation](#object-oriented-implementation)
-
-- [Option class](#option-class)
-
-- [BinomialTree class](#binomialtree-class)
-
-- [Examples](#examples)
 
 ## General considerations
 

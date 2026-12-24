@@ -1,8 +1,6 @@
 ---
-title: "Option smiles with Polygon API"
+title: Option smiles with Polygon API
 ---
-
-# Option smiles with Polygon API
 
 *These examples use the Polygon API and market data as they were in 2023.*
 

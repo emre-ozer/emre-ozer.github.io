@@ -1,9 +1,6 @@
 ---
 title: Holographic entanglement entropy
-link-citations: true
 ---
-
-# Holographic entanglement entropy
 
 Entanglement entropy plays a central role in holography [@Rangamani:2016dms], and is particularly relevant for the information problem. For static spacetimes in the classical limit, the entanglement entropy is captured holographically through the Ryu-Takayanagi (RT) prescription [@Ryu:2006bv]. It states that the entanglement entropy associated with a CFT subregion $A$ is given by the area of the minimal bulk surface $\tilde{A}$ homologous to $A$, measured in Planck units:
 
@@ -48,5 +45,3 @@ The phase transition in the minimal QES is caused by the growing entanglement be
 The key difference of the island formula from the usual QES prescription is the inclusion of disconnected slices. This can be justified through a sum over topologies in the Euclidean gravitational path integral [@Almheiri:2019qdq; @Penington:2019kki; @Marolf:2020rpm]. Topologies that geometrically connect replica copies are referred to as "replica wormholes". The phase transition in the minimal QES can be understood as a phase transition in the dominant saddle point geometry.
 
 As a final comment, the expectation that the entropy follows a Page curve relies on the assumption that the black hole and its radiation, as subsystems, factorise in the Hilbert space of the quantum gravitational theory. There are claims that this factorisation fails, and that in gravity all information is stored holographically at the boundary and hence the fine-grained entropy is expected not to follow a Page curve [@Raju:2021lwh]. Further investigations of the Hilbert space factorisation issue would likely need to make use of the algebraic QFT framework, applied to theories with diffeomorphism invariance [@Faulkner:2022mlp].
-
-## References

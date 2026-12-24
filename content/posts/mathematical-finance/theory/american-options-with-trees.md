@@ -1,18 +1,11 @@
 ---
 title: American options with trees
+toc: true
 ---
-
-# American options with trees
 
 [Binomial tree: C++ implementation](/posts/mathematical-finance/computational-methods/binomial-tree-cpp-implementation)
 
 This is a quick study of how early exercise features affect vanilla option prices. We focus on European and American call and put options, and consider their prices as functions of the dividend rate, spot and expiry.
-
-### Table of contents
-
-- [Theory: qualitative features](#theory-qualitative-features)
-
-- [Observations](#observations)
 
 ## Theory: qualitative features
 

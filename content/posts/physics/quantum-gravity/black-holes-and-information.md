@@ -1,9 +1,7 @@
 ---
 title: Black holes and information
-link-citations: true
 ---
 
-# Black holes and information
 There is a reason black holes are almost always mentioned alongside quantum gravity. They give an example of a macroscopic system (so macroscopic in fact, that the supermassive black hole in the centre of the Milky Way galaxy has a diameter tens of times larger than our Sun), for which the semiclassical description breaks down. This break down arises in very long time scales, and is a consequence of Hawking radiation.
 
 It was shown by Hawking that leading order quantum effects make black holes emit thermal radiation [@Hawking:1975vcx; @Hawking:1976ra]. The backreaction on the metric causes the event horizon to shrink, and eventually disappear. The process can be roughly understood as the creation of an entangled pair of excitations (Hawking pair) near the horizon. One of the pairs escapes to infinity, constituting the radiation, and the other falls through the horizon. The fundamental issue lies in the fact that since the pairs are pulled out of the vacuum, they contain no information about the black hole interior.
@@ -15,5 +13,3 @@ Hawking’s original calculation, as outlined above, is not precise enough [@Raj
 Refinements of the information paradox apply the strong sub-additivity inequality to a newly created Hawking pair and the previously emitted radiation to show that, at each step of the radiation the entropy grows by an $\mathcal{O}(1)$ amount that cannot be compensated by small corrections [@Mathur:2009hf]. This line of argument proposes that smooth horizons can’t exist in quantum gravity.
     
 A complete resolution of the information problem should be able to identify precisely the mistake in Hawking’s semiclassical calculation and the microscopic physical mechanism that encodes the information in the radiation. Such a resolution will necessarily have to keep track of non-perturbative physics. In the big picture, the hope is that a precise understanding of how the semiclassical description breaks down will further our general understanding of quantum gravity. Black holes provide an explicit example of such a break down.
-
-## References

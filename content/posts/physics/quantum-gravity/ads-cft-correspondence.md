@@ -1,9 +1,6 @@
 ---
 title: AdS/CFT correspondence
-link-citations: true
 ---
-
-# AdS/CFT correspondence
 
 The anti-de Sitter/conformal field theory (AdS/CFT) correspondence, and more generally holography, lies at the centre of a significant portion of recent progress in the subject of quantum gravity. Here is my attempt at explaining the correspondence without removing technicalities.
 
@@ -29,7 +26,7 @@ $$
 
 This is a holographic duality as the field theory is lower dimensional. There is a sense in which the field theory can be thought of as living on the asymptotic boundary of the bulk spacetime [@Witten:1998qj], since the boundary values of bulk fields act as sources for corresponding dual CFT operators. The CFT and the gravitational theory are often referred to as the "boundary" and the "bulk" respectively.
 
-In its most general form, the AdS/CFT correspondence states that any CFT on $\mathbb{R} \times S^{d-1}$ is equivalent to quantum gravity on asymptotically $\text{AdS}_{d+1} \times M$ spacetime, with $M$ some compact manifold [@Harlow:2018fse]. The vacuum of the CFT is dual to empty AdS geometry, and thermal CFT states are either dual to thermal AdS or AdS-Schwarzschild spacetimes. Most CFT states aren't expected to correspond to semiclassical geometries, and it is an open question to determine which ones do.
+In its most general form, the AdS/CFT correspondence states that any CFT on $\R \times S^{d-1}$ is equivalent to quantum gravity on asymptotically $\text{AdS}_{d+1} \times M$ spacetime, with $M$ some compact manifold [@Harlow:2018fse]. The vacuum of the CFT is dual to empty AdS geometry, and thermal CFT states are either dual to thermal AdS or AdS-Schwarzschild spacetimes. Most CFT states aren't expected to correspond to semiclassical geometries, and it is an open question to determine which ones do.
 
 ## The special case of AdS2/CFT1
 The case of $\text{AdS}_{2}/\text{CFT}_{1}$ is special, with the decoupling limit being qualitatively different due to a gap in the spectrum [@Sarosi:2017ykf]. The fundamental issue arises because a 0-brane has no transverse spatial volume, and so the length scale which governs the scaling of the excitation energy must be provided by the UV scale. Hence, in the decoupling limit only the ground state survives.
@@ -53,5 +50,3 @@ $$
 $$
 
 This is an integral over random $L \times L$ hermitian matrices $H$ which are interpreted as the Hamiltonian of the boundary theory dual to JT gravity. The JT gravity partition function $Z(\beta) = \mathrm{Tr} e^{-\beta H}$ is then an observable of this matrix *ensemble*. $V(H)$ is called the matrix potential. The remarkable result is that, in an appropriate large $L$ limit called the double scaling limit, the JT partition function coincides to all orders in $e^{-S_{0}}$ with its random matrix counterpart.
-
-## References

@@ -2,8 +2,6 @@
 title: Topological spaces
 ---
 
-# Topological spaces
-
 Given a set $X$ and a collection $\mathcal{T} = \{ U_i \mid i \in I \}$ of subsets of $X$, the pair $(X, \mathcal{T})$ is a **topological space** if $\mathcal{T}$ satisfies the following conditions.
 
 1. $\emptyset, X \in \mathcal{T}$.
@@ -20,21 +18,21 @@ This topology is too general to be useful (at least from a physical perspective)
 
 This topology is too restrictive to be useful.
 
-**Example (Usual topology).** There has to be a happy middle between the discrete and trivial topologies, where we include not too many and not too few subsets. To find such topologies, we need to specify $X$ further. The best starting point is $X = \mathbb{R}$.
+**Example (Usual topology).** There has to be a happy middle between the discrete and trivial topologies, where we include not too many and not too few subsets. To find such topologies, we need to specify $X$ further. The best starting point is $X = \R$.
 
 Let $\mathcal{T}$ be the set of all open intervals $(a,b)$ and their unions. We also allow $a = -\infty$ and $b = \infty$. Let's check that $\mathcal{T}$ is indeed a topology.
 
-1. Taking $a=b$ gives $\emptyset$ (if we want to strictly impose $a < b$ when we define open intervals, we can always include $\emptyset$ in $\mathcal{T}$ by hand). Taking $a = -\infty$ and $b = \infty$ gives $\mathbb{R} \in \mathcal{T}$.
+1. Taking $a=b$ gives $\emptyset$ (if we want to strictly impose $a < b$ when we define open intervals, we can always include $\emptyset$ in $\mathcal{T}$ by hand). Taking $a = -\infty$ and $b = \infty$ gives $\R \in \mathcal{T}$.
 2. A union of unions of open intervals is itself a union of open intervals, so (2) holds by construction.
 3. The intersection of two open intervals is either an open interval or the empty set. What if the two open sets are themselves unions of intervals? We simply take all pairwise intersections, one interval from each union, and take their union. The extension to any finite collection follows by induction.
 
-The usual topology on $\mathbb{R}^n$ can be defined by taking all products $(a_1,b_1) \times \cdots \times (a_n,b_n)$ and their unions.
+The usual topology on $\R^n$ can be defined by taking all products $(a_1,b_1) \times \cdots \times (a_n,b_n)$ and their unions.
 
 ## Why only finite subcollections?
 
 Here is a question. *Why did we restrict condition (3) to finite subcollections?* Let's see what happens if we require arbitrary intersections of open sets to be open.
 
-Consider the usual topology on $\mathbb{R}$. Pick any $a \in \mathbb{R}$ and take the following infinite collection of open intervals centred at $a$.
+Consider the usual topology on $\R$. Pick any $a \in \R$ and take the following infinite collection of open intervals centred at $a$.
 
 $$
 U_n = \left(a-\frac{1}{n}, a+\frac{1}{n}\right), \quad n = 1, 2, \ldots
@@ -48,6 +46,6 @@ $$
 \bigcap_{n=1}^{\infty} U_n = \{a\}.
 $$
 
-*Proof.* First, note that $a \in U_n$ for every $n$, and so all we have to show is that there aren't any other elements in this intersection. Given any $x \in \mathbb{R}$ with $|x-a| = \delta > 0$, we choose $n > 1/\delta$. Then $1/n < |x-a|$, so $x \notin U_n$.
+*Proof.* First, note that $a \in U_n$ for every $n$, and so all we have to show is that there aren't any other elements in this intersection. Given any $x \in \R$ with $|x-a| = \delta > 0$, we choose $n > 1/\delta$. Then $1/n < |x-a|$, so $x \notin U_n$.
 
-The singleton $\{a\}$ is not open in the usual topology, since every open interval containing $a$ also contains other points. If we required arbitrary intersections to be open, we would have to include $\{a\}$ in our topology. Since $a$ was arbitrary, we would have to include every singleton. By condition (2), we would also have to include all of their unions. But every subset of $\mathbb{R}$ is a union of singletons! We would end up with the discrete topology.
+The singleton $\{a\}$ is not open in the usual topology, since every open interval containing $a$ also contains other points. If we required arbitrary intersections to be open, we would have to include $\{a\}$ in our topology. Since $a$ was arbitrary, we would have to include every singleton. By condition (2), we would also have to include all of their unions. But every subset of $\R$ is a union of singletons! We would end up with the discrete topology.
