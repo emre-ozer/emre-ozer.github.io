@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Jump-diffusion models: C++ implementation</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <h1 id="jump-diffusion-models-c-implementation">Jump-diffusion
+    models: C++ implementation</h1>
+    <p><em>Reference: <a
+    href="/posts/mathematical-finance/theory/jump-diffusion-models">Jump-diffusion
+    models.</a></em></p>
+    <p>GitHub repository: <a
+    href="https://github.com/emre-ozer/mathematical-finance/tree/main/jump_diffusion">jump_diffusion</a></p>
+    <h3 id="table-of-contents">Table of contents</h3>
+    <ul>
+    <li><p><a href="#outline">Outline</a></p></li>
+    <li><p><a href="#part-1-analytic-and-monte-carlo-pricers">Part 1:
+    analytic and Monte-Carlo pricers</a></p></li>
+    <li><p><a href="#part-2-implied-volatility-and-smiles">Part 2:
+    implied volatility and smiles</a></p></li>
+    <li><p><a href="#part-3-varying-jump-intensity">Part 3: varying jump
+    intensity</a></p></li>
+    </ul>
+    <h2 id="outline">Outline</h2>
+    <p>For this project, we focus on a jump-diffusion model with
+    log-normally distributed jumps of the form
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>∼</mo><mi>m</mi><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>ν</mi><mn>2</mn></msup><mo>+</mo><mi>ν</mi><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J \sim m \exp(-\frac{1}{2}\nu^2 + \nu Z)</annotation></semantics></math>
+    with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z \sim \mathcal{N}(0,1)</annotation></semantics></math>.
+    Here is a rough outline:</p>
+    <ul>
+    <li><p>Implement an analytic pricer for vanilla options.</p></li>
+    <li><p>Implement Monte-Carlo pricer and check that it matches the
+    analytic one.</p></li>
+    <li><p>Implement a function to numerically compute the implied
+    volatility, using Newton’s method.</p></li>
+    <li><p>Plot the implied volatility as a function of strike - observe
+    smiles.</p></li>
+    <li><p>Plot the price of a vanilla call option as a function of jump
+    intensity
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.</p></li>
+    </ul>
+    <h2 id="part-1-analytic-and-monte-carlo-pricers">Part 1: analytic
+    and Monte-Carlo pricers</h2>
+    <p>Let us recall the analytic price:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mfrac><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>T</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>T</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mrow><mi>n</mi><mi>!</mi></mrow></mfrac><mi>B</mi><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>n</mi></msub><mo>,</mo><mi>r</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \sum_{n=0}^{\infty} \frac{e^{-\lambda T} (\lambda T)^n}{n!} BS(S_n, \sigma_n, r, T, K),
+    </annotation></semantics></math></p>
+    <p>where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><msub><mi>S</mi><mn>0</mn></msub><msup><mi>m</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">S_n = S_0 m^n e^{(\mu - r) T}</annotation></semantics></math>
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>n</mi></msub><mo>=</mo><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><msup><mi>ν</mi><mn>2</mn></msup><mi>/</mi><mi>T</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sigma_n = \sqrt{\sigma^2 + n\nu^2 / T}</annotation></semantics></math>.
+    The risk-neutral measure is:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>λ</mi><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>J</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>r</mi><mo>−</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \mu = r - \lambda \mathbb{E}[J-1] = r - \lambda(m - 1),
+    </annotation></semantics></math></p>
+    <p>where the last equality follows from the log-normal jump
+    distribution.</p>
+    <p>The only non-triviality when implementing this formula in C++ is
+    the infinite sum: we need to choose a cutoff. In my implementation,
+    the cutoff is chosen as a user input however one can also demand an
+    error bound and choose the cutoff accordingly. It shouldn’t be too
+    difficult to analytically bound the error on the sum, but I will not
+    embark on such a task.</p>
+    <p>I am choosing to implement the analytic jump-diffusion pricer as
+    a member function of the option class, which I described in <a
+    href="/posts/mathematical-finance/computational-methods/binomial-tree-cpp-implementation">Binomial
+    tree: C++ implementation</a>.</p>
+    <div class="sourceCode" id="cb1"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> factorial<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>n <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> res <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            res <span class="op">*=</span> i<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> res<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> Option<span class="op">::</span>analytic_jump_diffusion<span class="op">(</span><span class="dt">double</span> m<span class="op">,</span> <span class="dt">double</span> nu<span class="op">,</span> <span class="dt">double</span> lam<span class="op">,</span> <span class="dt">int</span> cutoff<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns the analytic jump-diffusion price for log-normal jump distributions.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">    The jumps are distributed as J \sim m exp(-1/2 nu^2 + nu Z) with Z random normal variable.</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">    Only works for options for which there exists an analytic price (currently, only European vanilla call and put are implemented.)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">    Cutoff determines after which term the infinite series is terminated. By default, it is set to 10.</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> S_i <span class="op">=</span> S0<span class="op">;</span> <span class="co">// initial spot</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> vol_i <span class="op">=</span> vol<span class="op">;</span> <span class="co">// initial volatility</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> mu <span class="op">=</span> r <span class="op">-</span> lam <span class="op">*</span> <span class="op">(</span>m <span class="op">-</span> <span class="fl">1.0</span><span class="op">);</span> <span class="co">// risk-free rate</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> n <span class="op">&lt;=</span> cutoff<span class="op">;</span> n<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        S0 <span class="op">=</span> S_i <span class="op">*</span> pow<span class="op">(</span>m<span class="op">,</span>n<span class="op">)</span> <span class="op">*</span> exp<span class="op">((</span>mu<span class="op">-</span>r<span class="op">)*</span>T<span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        vol <span class="op">=</span> sqrt<span class="op">(</span>vol_i<span class="op">*</span>vol_i <span class="op">+</span> n<span class="op">*</span>nu<span class="op">*</span>nu<span class="op">/</span>T<span class="op">);</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        sum <span class="op">+=</span> exp<span class="op">(-</span>lam<span class="op">*</span>T<span class="op">)</span> <span class="op">*</span> pow<span class="op">(</span>lam<span class="op">*</span>T<span class="op">,</span> n<span class="op">)</span> <span class="op">/</span> factorial<span class="op">(</span>n<span class="op">)</span> <span class="op">*</span> analytic_price<span class="op">();</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">// restoring initial values</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    S0 <span class="op">=</span> S_i<span class="op">;</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    vol <span class="op">=</span> vol_i<span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sum<span class="op">;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p><strong>Note on factorial:</strong> it is very important to
+    compute the factorial as a double if one wants to set a high cutoff.
+    Since the number of digits grow very fast, integers (or even long
+    long integers) are not enough to store the exact number after about
+    20!. As we don’t need the exact number, the ability to compute
+    higher terms outweighs the loss of precision. I have set the default
+    cutoff to 100, which is good enough for all of the analysis that
+    follows.</p>
+    <p>For the Monte-Carlo implementation, first we need the
+    jump-diffusion evolution:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mn>0</mn></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>+</mo><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>T</mi><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ν</mi><mn>2</mn></msup></mrow></msqrt><mi>W</mi><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>m</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ν</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \log S_T = \log S_0 + \left(\mu - \frac{1}{2}\sigma^2\right) T + \sqrt{\sigma^2 T + N(T)\nu^2} W + N(T) \log m - \frac{1}{2} N(T) \nu^2,
+    </annotation></semantics></math></p>
+    <p>where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W \sim \mathcal{N}(0,1)</annotation></semantics></math>
+    is normal random, and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi mathvariant="script">𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>;</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(T) \sim \mathcal{P}(\lambda; T)</annotation></semantics></math>
+    is Poisson distributed. To draw normal random variables, I use the
+    inverse cumulative distribution.</p>
+    <h3 id="monte-carlo-generating-random-normal-variables">Monte-Carlo:
+    generating random normal variables</h3>
+    <p>The idea is simple: first, draw a uniform random variable
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">X \in [0,1]</annotation></semantics></math>
+    on the unit interval. Then, since the cumulative distribution
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(x)</annotation></semantics></math>
+    is a non-decreasing function, one has:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">ℙ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \mathbb{P}(X \leq N(x)) = \mathbb{P}(N^{-1}(X) \leq x).
+    </annotation></semantics></math></p>
+    <p>The left hand side is the definition of a variable belonging to
+    the underlying distribution of which
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(x)</annotation></semantics></math>
+    is the cumulative distribution. Hence, we have reduced the problem
+    to approximating the inverse cumulative normal distribution, for
+    which we refer to the method of Moro. Here is a C++ implementation
+    of the inverse cumulative normal distribution function:</p>
+    <div class="sourceCode" id="cb2"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> moro<span class="op">(</span><span class="dt">double</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Inverse cumulative normal function is defined for x in [0,1]. Below, x denotes the argument of the function. I know the implementation is slow, I will make it faster if it comes to it.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">double</span> a<span class="op">[]</span> <span class="op">=</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span>   <span class="fl">2.50662823884</span><span class="op">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span><span class="fl">18.61500062529</span><span class="op">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="fl">41.39119773534</span><span class="op">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span><span class="fl">25.44106049637</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">double</span> b<span class="op">[]</span> <span class="op">=</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span>   <span class="op">-</span><span class="fl">8.47351093090</span><span class="op">,</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="fl">23.08336743743</span><span class="op">,</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span><span class="fl">21.06224101826</span><span class="op">,</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="fl">3.13082909833</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">double</span> c<span class="op">[]</span> <span class="op">=</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span>   <span class="fl">0.3374754822726147</span><span class="op">,</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.9761690190917186</span><span class="op">,</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.1607979714918209</span><span class="op">,</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0276438810333863</span><span class="op">,</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0038405729373609</span><span class="op">,</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0003951896511919</span><span class="op">,</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0000321767881768</span><span class="op">,</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0000002888167364</span><span class="op">,</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.0000003960315187</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> y <span class="op">=</span> x<span class="op">-</span><span class="fl">0.5</span><span class="op">;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> r<span class="op">;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>y<span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0.42</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> y<span class="op">*</span>y<span class="op">;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> A <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> B <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j<span class="op">&lt;</span><span class="dv">4</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            A <span class="op">+=</span> a<span class="op">[</span>j<span class="op">]</span> <span class="op">*</span> pow<span class="op">(</span>r<span class="op">,</span>j<span class="op">);</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>            B <span class="op">+=</span> b<span class="op">[</span>j<span class="op">]</span> <span class="op">*</span> pow<span class="op">(</span>r<span class="op">,</span>j<span class="op">+</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> y<span class="op">*</span>A <span class="op">/</span> <span class="op">(</span>B <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>y <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> r <span class="op">=</span> x<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span> r <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>x<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> s <span class="op">=</span> log<span class="op">(-</span>log<span class="op">(</span>r<span class="op">));</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">9</span><span class="op">;</span>j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>            t <span class="op">+=</span> c<span class="op">[</span>j<span class="op">]*</span>pow<span class="op">(</span>s<span class="op">,</span>j<span class="op">);</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>x <span class="op">&gt;</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> t<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span> <span class="cf">return</span> <span class="op">-</span>t<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>Finally, here is a function that efficiently draws a sample of
+    normally distributed variables, returning them in a vector of
+    doubles:</p>
+    <div class="sourceCode" id="cb3"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> normal_sample<span class="op">(</span><span class="dt">int</span> N<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Given sample size N, generates an N dimensional vector of normally distributed random numbers. Uses the inverse cumulative distribution, approximated by the Moro method.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> sample<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    random_device rd<span class="op">;</span>  <span class="co">// Will be used to obtain a seed for the random number engine</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    mt19937 gen<span class="op">(</span>rd<span class="op">());</span> <span class="co">// Standard mersenne_twister_engine seeded with rd()</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    uniform_real_distribution<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> uni<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        sample<span class="op">.</span>push_back<span class="op">(</span>moro<span class="op">(</span>uni<span class="op">(</span>gen<span class="op">)));</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sample<span class="op">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3
+    id="monte-carlo-generating-poisson-random-variables">Monte-Carlo:
+    generating Poisson random variables</h3>
+    <p>For this, I refer to a method due to Knuth:</p>
+    <div class="sourceCode" id="cb4"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> poisson_draw<span class="op">(</span><span class="dt">double</span> lam<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    random_device rd<span class="op">;</span>  <span class="co">// Will be used to obtain a seed for the random number engine</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    mt19937 gen<span class="op">(</span>rd<span class="op">());</span> <span class="co">// Standard mersenne_twister_engine seeded with rd()</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    uniform_real_distribution<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> uni<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> L <span class="op">=</span> exp<span class="op">(-</span>lam<span class="op">),</span> p <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        k <span class="op">+=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        p <span class="op">*=</span> uni<span class="op">(</span>gen<span class="op">);</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>p <span class="op">&gt;</span> L<span class="op">);</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> k<span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> poisson_sample<span class="op">(</span><span class="dt">double</span> lam<span class="op">,</span> <span class="dt">int</span> N<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> sample<span class="op">;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    random_device rd<span class="op">;</span>  <span class="co">// Will be used to obtain a seed for the random number engine</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    mt19937 gen<span class="op">(</span>rd<span class="op">());</span> <span class="co">// Standard mersenne_twister_engine seeded with rd()</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    uniform_real_distribution<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> uni<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> L <span class="op">=</span> exp<span class="op">(-</span>lam<span class="op">);</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> p<span class="op">;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> k<span class="op">;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            k <span class="op">+=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>            p <span class="op">*=</span> uni<span class="op">(</span>gen<span class="op">);</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>p <span class="op">&gt;</span> L<span class="op">);</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        sample<span class="op">.</span>push_back<span class="op">(</span>k<span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sample<span class="op">;</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>Note that both this, and the inverse cumulative normal method
+    relies on generating a uniform random number on the interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.
+    It is very important to generate these random numbers separately,
+    that is not reusing the same uniform random numbers. Otherwise, one
+    would induce non-trivial correlations between the normal and Poisson
+    draws.</p>
+    <p>To complete the Monte-Carlo pricer, one simply takes the
+    discounted expectation of the jump-diffusion process evaluated at
+    the option of interest’s payoff. I have implemented this as a
+    separate function which takes as input an Option object, and the
+    parameters defining the jump distribution:</p>
+    <div class="sourceCode" id="cb5"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> jump_diffusion_MC<span class="op">(</span>Option opt<span class="op">,</span> <span class="dt">double</span> m<span class="op">,</span> <span class="dt">double</span> nu<span class="op">,</span> <span class="dt">double</span> lam<span class="op">,</span> <span class="dt">int</span> N<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> P <span class="op">=</span> poisson_sample<span class="op">(</span>lam<span class="op">*</span>opt<span class="op">.</span>T<span class="op">,</span> N<span class="op">);</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> W <span class="op">=</span> normal_sample<span class="op">(</span>N<span class="op">);</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> mu <span class="op">=</span> opt<span class="op">.</span>r <span class="op">-</span> lam<span class="op">*(</span>m<span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> logST<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> price <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">=</span> log<span class="op">(</span>opt<span class="op">.</span>S0<span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">+=</span> mu<span class="op">*</span>opt<span class="op">.</span>T<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">+=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">*</span>opt<span class="op">.</span>vol<span class="op">*</span>opt<span class="op">.</span>vol<span class="op">*</span>opt<span class="op">.</span>T<span class="op">;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">+=</span> P<span class="op">[</span>i<span class="op">]*</span>log<span class="op">(</span>m<span class="op">);</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">+=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">*</span>nu<span class="op">*</span>nu<span class="op">*</span>P<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        logST <span class="op">+=</span> sqrt<span class="op">(</span>opt<span class="op">.</span>vol<span class="op">*</span>opt<span class="op">.</span>vol<span class="op">*</span>opt<span class="op">.</span>T <span class="op">+</span> P<span class="op">[</span>i<span class="op">]*</span>nu<span class="op">*</span>nu<span class="op">)*</span>W<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        price <span class="op">+=</span> exp<span class="op">(-</span>opt<span class="op">.</span>r<span class="op">*</span>opt<span class="op">.</span>T<span class="op">)*</span>opt<span class="op">.</span>payoff<span class="op">(</span>exp<span class="op">(</span>logST<span class="op">));</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price <span class="op">/</span> N<span class="op">;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h2 id="part-2-implied-volatility-and-smiles">Part 2: implied
+    volatility and smiles</h2>
+    <p>Let us first recall how Newton’s method works: suppose we would
+    like to find an
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+    s.t.
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(\alpha) = 0</annotation></semantics></math>,
+    where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+    is differentiable in a neighbourhood of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>.
+    We start with an initial guess
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+    and iterate as follows:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    x_{n+1} = x_n - \frac{f(x_n)}{f&#39;(x_n)}.
+    </annotation></semantics></math></p>
+    <p>To implement this, we will need analytic expressions for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>′</mo></msup><annotation encoding="application/x-tex">f&#39;</annotation></semantics></math>.
+    In our case, for the implied volatility we set</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="normal">Black-Scholes price</mtext><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mtext mathvariant="normal">market price</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    f(\sigma) = \text{Black-Scholes price}(\sigma) - \text{market price}.
+    </annotation></semantics></math></p>
+    <p>We already have an analytic implementation for the Black-Scholes
+    price, for vanilla European put and call options. We further need to
+    implement its derivative with respect to volatility: vega (or
+    kappa). Here it is as a member function of the Option class:</p>
+    <div class="sourceCode" id="cb6"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> Option<span class="op">::</span>analytic_vega<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> a1 <span class="op">=</span> <span class="op">(</span>log<span class="op">(</span>S0<span class="op">/</span>K<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>r<span class="op">-</span>d<span class="op">+</span><span class="fl">0.5</span><span class="op">*</span>vol<span class="op">*</span>vol<span class="op">)*</span>T<span class="op">)</span> <span class="op">/</span> <span class="op">(</span>vol<span class="op">*</span>sqrt<span class="op">(</span>T<span class="op">));</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> a2 <span class="op">=</span> <span class="op">(</span>log<span class="op">(</span>S0<span class="op">/</span>K<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>r<span class="op">-</span>d<span class="op">-</span><span class="fl">0.5</span><span class="op">*</span>vol<span class="op">*</span>vol<span class="op">)*</span>T<span class="op">)</span> <span class="op">/</span> <span class="op">(</span>vol<span class="op">*</span>sqrt<span class="op">(</span>T<span class="op">));</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> b1 <span class="op">=</span> <span class="op">-</span>a1<span class="op">/</span>vol <span class="op">+</span> sqrt<span class="op">(</span>T<span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> b2 <span class="op">=</span> <span class="op">-</span>a2<span class="op">/</span>vol <span class="op">-</span> sqrt<span class="op">(</span>T<span class="op">);</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>exercise <span class="op">==</span> <span class="st">&quot;european&quot;</span> <span class="op">&amp;&amp;</span> contract <span class="op">==</span> <span class="st">&quot;call&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> exp<span class="op">(-</span>d<span class="op">*</span>T<span class="op">)*</span>S0<span class="op">*</span>phi_prime<span class="op">(</span>a1<span class="op">)*</span>b1 <span class="op">-</span> exp<span class="op">(-</span>r<span class="op">*</span>T<span class="op">)*</span>K<span class="op">*</span>phi_prime<span class="op">(</span>a2<span class="op">)*</span>b2<span class="op">;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>exercise <span class="op">==</span> <span class="st">&quot;european&quot;</span> <span class="op">&amp;&amp;</span> contract <span class="op">==</span> <span class="st">&quot;put&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> exp<span class="op">(-</span>d<span class="op">*</span>T<span class="op">)*</span>S0<span class="op">*</span>phi_prime<span class="op">(</span>a1<span class="op">)*</span>b1 <span class="op">-</span> exp<span class="op">(-</span>r<span class="op">*</span>T<span class="op">)*</span>K<span class="op">*</span>phi_prime<span class="op">(</span>a2<span class="op">)*</span>b2<span class="op">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;Unsupported option type&quot;</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">catch</span> <span class="op">(...)</span> <span class="op">{</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Option::analytic_vega supports only European put and call options.&quot;</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        exit<span class="op">(-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>Newton’s method is implemented in a straightforward fashion, but
+    one needs to be careful about when to stop iterations. In this case,
+    I hard-coded an upper limit on the number of iterations, as well as
+    a target error bound such that if consecutive points are separated
+    by less than the error bound the iterations are stopped. One can
+    make these parameters user inputs also.</p>
+    <div class="sourceCode" id="cb7"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> Option<span class="op">::</span>implied_volatility<span class="op">(</span><span class="dt">double</span> market_price<span class="op">,</span> <span class="dt">double</span> guess<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> vol_i <span class="op">=</span> vol<span class="op">;</span> <span class="co">// store initial volatility</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n_guess <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> err<span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        vol <span class="op">=</span> guess<span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        err <span class="op">=</span> <span class="op">(</span>analytic_price<span class="op">()-</span>market_price<span class="op">)</span> <span class="op">/</span> analytic_vega<span class="op">();</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        guess <span class="op">-=</span> err<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        n_guess<span class="op">++;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">while</span><span class="op">(</span>abs<span class="op">(</span>err<span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1e-3</span> <span class="op">||</span> n_guess <span class="op">&lt;</span> <span class="dv">15</span><span class="op">);</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    vol <span class="op">=</span> vol_i<span class="op">;</span> <span class="co">// restore initial volatility</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> guess<span class="op">;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h3 id="investigating-smiles">Investigating smiles</h3>
+    <p>We restrict ourselves to the following subspace of the stock
+    parameter space:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>σ</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>50</mn><mo>,</mo><mn>51</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.25</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    S=100, \quad r = 0.05, \quad \sigma = 0.1, \quad K \in \{50,51,\ldots,200\}, \quad T \in \{0.25,0.5,1,2,4,8\},
+    </annotation></semantics></math></p>
+    <p>and take
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>λ</mi><mo>=</mo><mn>0.2</mn><mo>,</mo><mspace width="0.167em"></mspace><mi>m</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.9</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\nu = 0.1, \, \lambda=0.2, \, m\in\{0.9,1.0\}</annotation></semantics></math>
+    for the jump distribution. We consider European call and put
+    options.</p>
+    <figure>
+    <img src="/images/jump-diffusion-call-smiles-m-09.svg" width="600"
+    alt="Figure 1: Call option smiles on jump-diffusion prices for m=0.9." />
+    <figcaption aria-hidden="true"><em>Figure 1: Call option smiles on
+    jump-diffusion prices for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</em></figcaption>
+    </figure>
+    <figure>
+    <img src="/images/jump-diffusion-call-smiles-m-10.svg" width="600"
+    alt="Figure 2: Call option smiles on jump-diffusion prices for m=1.0." />
+    <figcaption aria-hidden="true"><em>Figure 2: Call option smiles on
+    jump-diffusion prices for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</em></figcaption>
+    </figure>
+    <figure>
+    <img src="/images/jump-diffusion-put-smiles-m-09.svg" width="600"
+    alt="Figure 3: Put option smiles on jump-diffusion prices for m=0.9." />
+    <figcaption aria-hidden="true"><em>Figure 3: Put option smiles on
+    jump-diffusion prices for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">m=0.9</annotation></semantics></math>.</em></figcaption>
+    </figure>
+    <figure>
+    <img src="/images/jump-diffusion-put-smiles-m-10.svg" width="600"
+    alt="Figure 4: Put option smiles on jump-diffusion prices for m=1.0." />
+    <figcaption aria-hidden="true"><em>Figure 4: Put option smiles on
+    jump-diffusion prices for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">m=1.0</annotation></semantics></math>.</em></figcaption>
+    </figure>
+    <p>Firstly, it is clear that the jump-diffusion model is able to
+    produce smiles, at least for log-normally distributed jumps. It
+    should be noted that the jump distribution will affect the shape of
+    smiles, so this analysis is restricted to the log-normal case.</p>
+    <p>Next, one can see that smiles <em>tighten</em> as expiry
+    approaches zero. This qualitatively matches the market observed
+    smiles. Call and put smiles look almost identical. As
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+    is increased, smiles tighted and their minimum approaches the spot
+    at
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S=100</annotation></semantics></math>.</p>
+    <h2 id="part-3-varying-jump-intensity">Part 3: varying jump
+    intensity</h2>
+    <p>In this final section we investigate the jump-diffusion price of
+    vanilla call and put options as a function of the jump intensity
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+    The parameter subspace we will span is as follows:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>σ</mi><mo>=</mo><mn>0.2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>m</mi><mo>=</mo><mn>0.9</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>ν</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>λ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    S = K = 100, \quad r = 0.05, \quad \sigma=0.2, \quad T \in\{0.5,1,2,4\}, \quad m = 0.9, \quad \nu = 0.1, \quad \lambda \in [0,10].
+    </annotation></semantics></math></p>
+    <p>The results are shown below.</p>
+    <figure>
+    <img src="/images/jump-diffusion-call-intensity.svg" width="600"
+    alt="Figure 5: Jump-diffusion price of a call option as a function of jump intensity for various expiry times." />
+    <figcaption aria-hidden="true"><em>Figure 5: Jump-diffusion price of
+    a call option as a function of jump intensity for various expiry
+    times.</em></figcaption>
+    </figure>
+    <figure>
+    <img src="/images/jump-diffusion-put-intensity.svg" width="600"
+    alt="Figure 6: Jump-diffusion price of a put option as a function of jump intensity for various expiry times." />
+    <figcaption aria-hidden="true"><em>Figure 6: Jump-diffusion price of
+    a put option as a function of jump intensity for various expiry
+    times.</em></figcaption>
+    </figure>
+    <p>In both cases, we observe that the price is a monotonically
+    increasing function of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+    - that is:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>λ</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Jump-diffusion price</mtext><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \frac{\partial}{\partial \lambda} (\text{Jump-diffusion price}) &gt; 0.
+    </annotation></semantics></math></p>
+    <p>This is consistent with the sub-replication argument: the
+    Black-Scholes price
+    (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+    case) is a lower bound on the price of any option with convex
+    payoff.</p>
+    <p>We further observe that the second derivative is negative - as
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+    increases, the rate of price increase with respect to
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+    decreases.</p>
+    <p>It should be noted that at large values of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>,
+    the sum converges much slower. Even with a cutoff of 50 is not
+    enough to observe the large
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+    behaviour for large values of expiry shown above. The cutoff was set
+    to 100 to obtain the data above.</p>
+  </main>
+</body>
+</html>

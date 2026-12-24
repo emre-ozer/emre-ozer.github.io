@@ -85,3 +85,15 @@ Subjects I'm currently working on: fast Fourier transform (Cooley-Tukey algorith
 - [American options with trees](/posts/mathematical-finance/theory/american-options-with-trees)
 
 - [Jump-diffusion models](/posts/mathematical-finance/theory/jump-diffusion-models)
+
+### Computational Methods
+
+- [Options with Polygon API](/posts/mathematical-finance/computational-methods/options-with-polygon-api)
+
+- [Option smiles with Polygon API](/posts/mathematical-finance/computational-methods/option-smiles-with-polygon-api)
+
+- [Binomial tree: C++ implementation](/posts/mathematical-finance/computational-methods/binomial-tree-cpp-implementation)
+
+- [Binomial tree: convergence and oscillations](/posts/mathematical-finance/computational-methods/binomial-tree-convergence-and-oscillations)
+
+- [Jump-diffusion models: C++ implementation](/posts/mathematical-finance/computational-methods/jump-diffusion-models-cpp-implementation)

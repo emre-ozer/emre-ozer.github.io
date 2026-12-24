@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Binomial tree: C++ implementation</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <h1 id="binomial-tree-c-implementation">Binomial tree: C++
+    implementation</h1>
+    <p>GitHub repository for this project: <a
+    href="https://github.com/emre-ozer/mathematical-finance/tree/main/binomial_tree">binomial_tree</a></p>
+    <h3 id="table-of-contents">Table of contents</h3>
+    <ul>
+    <li><p><a href="#general-considerations">General
+    considerations</a></p></li>
+    <li><p><a href="#risk-neutral-evolution">Risk-neutral
+    evolution</a></p></li>
+    <li><p><a href="#options-pricing">Options pricing</a></p></li>
+    <li><p><a href="#determining-the-tree-structure">Determining the
+    tree structure</a></p></li>
+    <li><p><a href="#case-1-storing-the-entire-tree">Case 1: storing the
+    entire tree</a></p></li>
+    <li><p><a href="#case-2-storing-only-a-single-layer">Case 2: storing
+    only a single layer</a></p></li>
+    <li><p><a href="#object-oriented-implementation">Object-oriented
+    implementation</a></p></li>
+    <li><p><a href="#option-class">Option class</a></p></li>
+    <li><p><a href="#binomialtree-class">BinomialTree class</a></p></li>
+    <li><p><a href="#examples">Examples</a></p></li>
+    </ul>
+    <h2 id="general-considerations">General considerations</h2>
+    <p>A binomial tree is simple: it is a recombining tree with every
+    node having two daughter nodes in the next layer. See this <a
+    href="https://en.wikipedia.org/wiki/Binomial_options_pricing_model">Wikipedia
+    article</a> for reference.</p>
+    <p>There are two ways (as far as I know) of approaching tree
+    pricing: the first is to explicitly construct the risk-neutral
+    measure by computing the probabilities for up and down moves. This
+    is the method shown in the Wikipedia article. The alternate approach
+    is to simply use the tree as a proxy for risk-neutral evolution of
+    the underlying’s price. This, in my opinion, is much cleaner as the
+    probabilities for up and down movements are fixed to 1/2 each. I
+    will be following the second approach.</p>
+    <p>We choose to work with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\log S</annotation></semantics></math>,
+    that is, assign nodes the value of the logarithm of the price of the
+    underlying. The reason for this is simple: under geometric Brownian
+    motion
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\Delta \log S</annotation></semantics></math>
+    is independent of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+    which makes it simpler to relate neighbouring layers of the
+    tree.</p>
+    <h2 id="risk-neutral-evolution">Risk-neutral evolution</h2>
+    <p>First, we discretise the risk-neutral process (with interest rate
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+    dividend rate
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+    and volatility
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>):</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">
+    d \log S = \left(r-d-\frac{1}{2}\sigma^2\right)dt + \sigma dW
+    </annotation></semantics></math></p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mspace width="1.0em"></mspace><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mi>Z</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \Rightarrow \quad \Delta \log S = \left(r-d-\frac{1}{2}\sigma^2\right)\Delta t + \sigma \sqrt{\Delta t} Z,
+    </annotation></semantics></math></p>
+    <p>where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z \sim \mathcal{N}(0,1)</annotation></semantics></math>
+    is a random variable drawn from the normal distribution. We would
+    like to approximate this by a two-step process such that in the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t \to 0</annotation></semantics></math>
+    limit, the two-step process converges to above. This can be done by
+    invoking the central limit theorem: we simply replace
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+    by a random variable
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+    taking values
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm 1</annotation></semantics></math>
+    with equal probability. The two-step process is:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mi>t</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>+</mo><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \log S_{t+\Delta t} = \log S_t + \left(r-d-\frac{1}{2}\sigma^2\right)\Delta t + \sigma \sqrt{\Delta t} X_t,
+    </annotation></semantics></math></p>
+    <p>with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>t</mi></msub><annotation encoding="application/x-tex">X_t</annotation></semantics></math>
+    iid. Consider the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>T</mi><mi>/</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">N = T/\Delta t</annotation></semantics></math>
+    step process:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mn>0</mn></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>+</mo><mi>σ</mi><msqrt><mi>T</mi></msqrt><mfrac><mn>1</mn><msqrt><mi>N</mi></msqrt></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>X</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \log S_{T} = \log S_0 + \left(r-d-\frac{1}{2}\sigma^2\right)T + \sigma \sqrt{T} \frac{1}{\sqrt{N}} \sum_{i=1}^N X_i.
+    </annotation></semantics></math></p>
+    <p>The central limit theorem implies
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></msub><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msub><mi>X</mi><mi>i</mi></msub><mi>/</mi><msqrt><mi>N</mi></msqrt><mo>=</mo><mi>Z</mi><mo>∼</mo><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lim_{N\to\infty} \sum_{i=1}^N X_i / \sqrt{N} = Z \sim \mathcal{N}(0,1)</annotation></semantics></math>,
+    as the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+    have zero mean and unit variance.</p>
+    <p>To summarise, we can approximate the risk-neutral evolution of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\log S</annotation></semantics></math>
+    on a binomial tree by the process</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>±</mo><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \Delta \log S = \left(r-d-\frac{1}{2}\sigma^2\right)\Delta t \pm \sigma \sqrt{\Delta t}.
+    </annotation></semantics></math></p>
+    <h2 id="options-pricing">Options pricing</h2>
+    <p>The general method for pricing options on trees is to work
+    backwards, starting from the final layer which is determined by the
+    payoff. Here is a rough outline:</p>
+    <ol type="1">
+    <li><p>Construct a binomial tree of duration
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p></li>
+    <li><p>Determine the prices of the final layer nodes through the
+    option’s payoff.</p></li>
+    <li><p>Apply the suitable update rule recursively until you reach
+    the initial node.</p></li>
+    </ol>
+    <p>An option is completely specified by its payoff and update rule.
+    For vanilla options, the update rule is straightforward: the price
+    of a node equals the discounted expectation of its daughter
+    nodes.</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">price</mtext><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">up</mtext><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mtext mathvariant="normal">price</mtext><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">down</mtext><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \frac{1}{2} e^{-r\Delta t} \left( \text{price}(\text{up}) + \text{price}(\text{down}) \right).
+    </annotation></semantics></math></p>
+    <p>For American options and exotics, the update rule will be
+    slightly more complicated.</p>
+    <h2 id="determining-the-tree-structure">Determining the tree
+    structure</h2>
+    <p>Before we start implementing, we should determine what
+    information we would like the tree to provide. This essentially
+    reduces to the question of: do we store the entire tree or not? If
+    we are just interested in the initial price of an option, we
+    definitely do not need to store each layer in memory and it would be
+    very inefficient to do so. This is essentially the statement that
+    each layer is completely determined by its daughter, and so once we
+    compute a layer we no longer need its daughter. However, for other
+    purposes (or more exotic options), it might be useful to have access
+    to the entirety of the tree. And so, I will present both cases,
+    though the final implementation will not store the tree in the
+    memory.</p>
+    <h2 id="case-1-storing-the-entire-tree">Case 1: storing the entire
+    tree</h2>
+    <p>This is by far the more difficult case, as to store the tree
+    efficiently one needs to enumerate the nodes in an efficient manner.
+    At each time step, the tree gains 1 new node, and so after
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    steps the final layer has
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
+    nodes. Clearly, the most efficient way to store all nodes is to use
+    a triangular matrix (with the diagonal).</p>
+    <p>It doesn’t matter whether one uses an upper or lower triangular
+    matrix, although I would prefer lower as in that case the rows
+    correspond to the number of time steps and columns enumerate the
+    nodes in that particular layer. After
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    time steps, we obtain a lower triangular matrix of size
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
+    which has
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac{1}{2}(N+1)(N+2)</annotation></semantics></math>
+    elements.</p>
+    <p>Here is one way of representing a lower triangular matrix in C++:
+    we combine the two indices appropriately such that the entire tree
+    is represented in a 1d array. The appropriate map is:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi><mo>∣</mo><mi>i</mi><mo>≥</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+    \{i,j = 0,1,\dots,N \mid i \geq j\} \to \{ k = 0, 1, \dots, \frac{1}{2}(N+1)(N+2)-1 \}
+    </annotation></semantics></math></p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    (i,j) \mapsto \frac{1}{2} i (i+1) + j.
+    </annotation></semantics></math></p>
+    <p>We also need the connections between nodes expressed in terms of
+    the lower triangular matrix indices
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i, j</annotation></semantics></math>.
+    Given a node
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>,
+    its daughter nodes are
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{(i+1, j), (i+1,j+1)\}</annotation></semantics></math>.</p>
+    <p>This completes the representation of a binomial tree as a lower
+    triangular matrix.</p>
+    <h2 id="case-2-storing-only-a-single-layer">Case 2: storing only a
+    single layer</h2>
+    <p>This is a much simpler case as at most we need to store the final
+    layer, and so we only need an array of length
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>.
+    As we propagate backwards with the update rule, we will update the
+    first
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+    elements with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>N</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=N,N-1,\dots,1</annotation></semantics></math>.
+    By convention, let us choose to order the nodes with stock values
+    increasing in array index, with the lowest stock value node indexed
+    at zero.</p>
+    <p>The rule for computing
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\log S</annotation></semantics></math>
+    is straightforward: one first computes the minimum value of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\log S</annotation></semantics></math>
+    given a layer, and increments upwards. For an
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>-node
+    layer, the minimum is</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>m</mi></munder><mo stretchy="false" form="prefix">{</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>S</mi><mn>0</mn></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>d</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \min_m \{\log S\} = \log S_0 + \left(r-d-\frac{1}{2}\sigma^2\right)(m-1)\Delta t - (m-1) \sigma \sqrt{\Delta t}.
+    </annotation></semantics></math></p>
+    <p>Each consecutive node differs in value of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\log S</annotation></semantics></math>
+    by
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">2\sigma\sqrt{\Delta t}</annotation></semantics></math>,
+    and so the node at index
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+    has value:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>m</mi></munder><mo stretchy="false" form="prefix">{</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo stretchy="false" form="postfix">}</mo><mo>+</mo><mn>2</mn><mi>i</mi><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \min_m\{\log S\} + 2i\sigma \sqrt{\Delta t}.
+    </annotation></semantics></math></p>
+    <p>This completes our representation of a single layer of the
+    tree.</p>
+    <h2 id="object-oriented-implementation">Object-oriented
+    implementation</h2>
+    <p>We would like to separate, as much as possible, the binomial tree
+    from the option payoff and update rules (so that it is easier to
+    price different options). For this, an object-oriented approach is
+    well suited.</p>
+    <h2 id="option-class">Option class</h2>
+    <p>First, note that the tree is specified by the following set of
+    parameters:
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>,</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">S_0,r,d,\sigma,T,N</annotation></semantics></math>,
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi><mo>=</mo><mi>T</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">dt = T/N</annotation></semantics></math>.
+    All of these (except
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math>)
+    are also required to specify an option, so it makes sense to package
+    this set of variables in an Option class. Here is my implementation
+    of such a class:</p>
+    <div class="sourceCode" id="cb1"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;math.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Option <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> S0<span class="op">,</span> K<span class="op">,</span> T<span class="op">,</span> r<span class="op">,</span> d<span class="op">,</span> vol<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    string contract<span class="op">,</span> exercise<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    Option<span class="op">(</span><span class="dt">double</span><span class="op">=</span><span class="fl">100.0</span><span class="op">,</span> <span class="dt">double</span><span class="op">=</span><span class="fl">100.0</span><span class="op">,</span> <span class="dt">double</span><span class="op">=</span><span class="fl">1.0</span><span class="op">,</span> <span class="dt">double</span><span class="op">=</span><span class="fl">0.05</span><span class="op">,</span> <span class="dt">double</span><span class="op">=</span><span class="fl">0.0</span><span class="op">,</span><span class="dt">double</span><span class="op">=</span><span class="fl">0.2</span><span class="op">,</span> string<span class="op">=</span><span class="st">&quot;call&quot;</span><span class="op">,</span> string<span class="op">=</span><span class="st">&quot;european&quot;</span><span class="op">);</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> payoff<span class="op">(</span><span class="dt">double</span><span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> update_rule<span class="op">(</span><span class="dt">double</span><span class="op">,</span> <span class="dt">double</span><span class="op">,</span> <span class="dt">double</span><span class="op">);</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Option<span class="op">::</span>Option<span class="op">(</span><span class="dt">double</span> spot<span class="op">,</span> <span class="dt">double</span> strike<span class="op">,</span> <span class="dt">double</span> expiry<span class="op">,</span> <span class="dt">double</span> interest<span class="op">,</span> <span class="dt">double</span> dividend<span class="op">,</span> <span class="dt">double</span> volatility<span class="op">,</span> string <span class="dt">contract_type</span><span class="op">,</span> string <span class="dt">exercise_type</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">    Constructor for the Option class.</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">    Default is a European call option with strike and spot 100, expiry 1, interest 0.05, dividend 0.0 and volatility 0.2.</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    S0 <span class="op">=</span> spot<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> strike<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    T <span class="op">=</span> expiry<span class="op">;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> interest<span class="op">;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> dividend<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    vol <span class="op">=</span> volatility<span class="op">;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    contract <span class="op">=</span> <span class="dt">contract_type</span><span class="op">;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    exercise <span class="op">=</span> <span class="dt">exercise_type</span><span class="op">;</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>We can now use an Option class to initialize a Binomial tree.
+    Since an option is completely specified by its payoff and update
+    rule, it will be convenient to also include these functions as
+    members of the Option class. Let us first consider how the payoff
+    and update rule functions will look like.</p>
+    <p>The payoff is in general a function of stock price, and any
+    additional parameters of the option contract (strike, barrier etc.)
+    Here is a payoff function supporting call and put options:</p>
+    <div class="sourceCode" id="cb2"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> Option<span class="op">::</span>payoff<span class="op">(</span><span class="dt">double</span> S<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>contract <span class="op">==</span> <span class="st">&quot;call&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> max<span class="op">(</span>S <span class="op">-</span> K<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>contract <span class="op">==</span> <span class="st">&quot;put&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> max<span class="op">(</span>K <span class="op">-</span> S<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;Unsupported contract_type&quot;</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">catch</span> <span class="op">(...)</span> <span class="op">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Option::payoff supports only options of type &#39;call&#39; or &#39;put&#39;.&quot;</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        exit<span class="op">(-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>The update rule is more complicated, as it needs the values of
+    the two daughter nodes (call them node_up and node_down), as well as
+    possibly the stock price (for options with early exercise features.)
+    Here are the update rules for European, and American call and put
+    options:</p>
+    <div class="sourceCode" id="cb3"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> Option<span class="op">::</span>update_rule<span class="op">(</span><span class="dt">double</span> node_up<span class="op">,</span> <span class="dt">double</span> node_down<span class="op">,</span> <span class="dt">double</span> S<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>exercise <span class="op">==</span> <span class="st">&quot;european&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="op">(</span>node_up <span class="op">+</span> node_down<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>exercise <span class="op">==</span> <span class="st">&quot;american&quot;</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> max<span class="op">(</span><span class="fl">0.5</span> <span class="op">*</span> <span class="op">(</span>node_up <span class="op">+</span> node_down<span class="op">),</span> payoff<span class="op">(</span>S<span class="op">));</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;Unsupported exercise_type&quot;</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">catch</span> <span class="op">(...)</span> <span class="op">{</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Option::BT_update_rule supports only options of exercise &#39;european&#39; or &#39;american&#39;.&quot;</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        exit<span class="op">(-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p><strong>Comment on discounting:</strong> when pricing the option,
+    we care about the discounted expectation. However, we don’t want to
+    discount the immediate exercise value (intrinsic value) for american
+    options. Since the Option class does not have access to the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math>
+    parameter, the discounting should be done in the binomial tree. The
+    cleanest way to do this is to simply discount node_up and node_down
+    when pricing, and use the discounted node values in the update
+    rule.</p>
+    <h2 id="binomialtree-class">BinomialTree class</h2>
+    <p>We define the BinomialTree class such that the constructor takes
+    an Option and an integer
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    (the number of time steps). The class will have parameters
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>,</mo><mi>T</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S_0, T, r, d, \sigma, dt</annotation></semantics></math>
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+    and a public variable called price, corresponding to the initial
+    price of the option. Here is my implementation:</p>
+    <div class="sourceCode" id="cb4"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BinomialTree <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        Option p<span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> S0<span class="op">,</span> T<span class="op">,</span> r<span class="op">,</span> d<span class="op">,</span> vol<span class="op">,</span> dt<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> N<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> price<span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        BinomialTree <span class="op">(</span>Option<span class="op">,</span> <span class="dt">int</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">void</span> set_option<span class="op">(</span>Option opt<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            p <span class="op">=</span> opt<span class="op">;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            S0 <span class="op">=</span> opt<span class="op">.</span>S0<span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>            T <span class="op">=</span> opt<span class="op">.</span>T<span class="op">;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> opt<span class="op">.</span>r<span class="op">;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            d <span class="op">=</span> opt<span class="op">.</span>d<span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            vol <span class="op">=</span> opt<span class="op">.</span>vol<span class="op">;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            dt <span class="op">=</span> T <span class="op">/</span> N<span class="op">;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        Option get_option<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p<span class="op">;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">void</span> set_N<span class="op">(</span><span class="dt">int</span> m<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>            N <span class="op">=</span> m<span class="op">;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>            dt <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span> T <span class="op">/</span> N<span class="op">;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">void</span> set_T<span class="op">(</span><span class="dt">double</span> t<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>            T <span class="op">=</span> t<span class="op">;</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>            dt <span class="op">=</span> T <span class="op">/</span> N<span class="op">;</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> compute_price<span class="op">();</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">double</span> compute_averaged_price<span class="op">();</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>BinomialTree<span class="op">::</span>BinomialTree <span class="op">(</span>Option opt<span class="op">,</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> n<span class="op">;</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    dt <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span> opt<span class="op">.</span>T <span class="op">/</span> N<span class="op">;</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>The constructor simply unpacks the relevant parameters from the
+    option, and sets the time step
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math>.
+    There are some convenient member functions, set_option unpacks the
+    option parameter and can be used to change the option for which the
+    tree is defined, and set_N changes the number of time steps (and
+    adjusts dt accordingly). Finally, there are two computation
+    functions which I will go over now.</p>
+    <p>The compute_price function first uses the option payoff to set up
+    an array (named “nodes”) of length
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>,
+    containing the payoff. As outlined above, one then iterates
+    backwards using the update rule to obtain the initial price. The
+    price is therefore computed as follows:</p>
+    <div class="sourceCode" id="cb5"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> BinomialTree<span class="op">::</span>compute_price<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Constructs the final layer using the option payoff.</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Applies the update rule recursively to the first node.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Stores the initial node value as price, and outputs it.</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> S_min<span class="op">,</span> S<span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> <span class="op">*</span> nodes <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span>N<span class="op">+</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">// compute final layer</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    S_min <span class="op">=</span> S0 <span class="op">*</span> exp<span class="op">(</span> <span class="op">(</span>r <span class="op">-</span> d <span class="op">-</span> <span class="fl">0.5</span><span class="op">*</span>vol<span class="op">*</span>vol<span class="op">)*</span>T <span class="op">-</span> N<span class="op">*</span>vol<span class="op">*</span>sqrt<span class="op">(</span>dt<span class="op">)</span> <span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">+</span><span class="dv">1</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> S_min <span class="op">*</span> exp<span class="op">(</span><span class="dv">2</span><span class="op">*</span>i<span class="op">*</span>vol<span class="op">*</span>sqrt<span class="op">(</span>dt<span class="op">));</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        nodes<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> p<span class="op">.</span>payoff<span class="op">(</span>S<span class="op">);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// apply update rule backwards</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> m <span class="op">=</span> N<span class="op">;</span> m <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> m<span class="op">--)</span> <span class="op">{</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        S_min <span class="op">=</span> S0 <span class="op">*</span> exp<span class="op">(</span> <span class="op">(</span>r <span class="op">-</span> d <span class="op">-</span> <span class="fl">0.5</span><span class="op">*</span>vol<span class="op">*</span>vol<span class="op">)*(</span>m<span class="op">-</span><span class="dv">1</span><span class="op">)*</span>dt <span class="op">-</span> <span class="op">(</span>m<span class="op">-</span><span class="dv">1</span><span class="op">)*</span>vol<span class="op">*</span>sqrt<span class="op">(</span>dt<span class="op">)</span> <span class="op">);</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            S <span class="op">=</span> S_min <span class="op">*</span> exp<span class="op">(</span><span class="dv">2</span><span class="op">*</span>i<span class="op">*</span>vol<span class="op">*</span>sqrt<span class="op">(</span>dt<span class="op">));</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            nodes<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> p<span class="op">.</span>update_rule<span class="op">(</span>exp<span class="op">(-</span>r<span class="op">*</span>dt<span class="op">)</span> <span class="op">*</span> nodes<span class="op">[</span>i<span class="op">],</span> exp<span class="op">(-</span>r<span class="op">*</span>dt<span class="op">)</span> <span class="op">*</span> nodes<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">],</span> S<span class="op">);</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    price <span class="op">=</span> nodes<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">delete</span><span class="op">[]</span> nodes<span class="op">;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price<span class="op">;</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <p>Finally, tree pricing of options is susceptible to oscillations
+    depending on whether
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    is even or odd. For more details, refer to <a
+    href="/posts/mathematical-finance/computational-methods/binomial-tree-convergence-and-oscillations">Binomial
+    tree: convergence and oscillations</a>. An easy way to make the
+    price converge much faster is to average the prices obtained from
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    and
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
+    step trees. This is what the compute_averaged_price function
+    does:</p>
+    <div class="sourceCode" id="cb6"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> BinomialTree<span class="op">::</span>compute_averaged_price<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/*</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Computes the even-odd averaged price, for a given N outputs the averaged value of N and N+1 layers.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">    */</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> price1 <span class="op">=</span> compute_price<span class="op">();</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    set_N<span class="op">(</span>N<span class="op">+</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> price2 <span class="op">=</span> compute_price<span class="op">();</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    set_N<span class="op">(</span>N<span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    price <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="op">(</span>price1 <span class="op">+</span> price2<span class="op">);</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price<span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+    <h2 id="examples">Examples</h2>
+    <p>Here is an example use case, pricing at-the-money call and put
+    options for European and American exercise styles. The parameters
+    are as follows:
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=100</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">K=100</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">r=0.05</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\sigma=0.2</annotation></semantics></math>,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">N=1000</annotation></semantics></math>.</p>
+    <p><strong>Input:</strong></p>
+    <div class="sourceCode" id="cb7"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Option opt <span class="op">=</span> Option<span class="op">();</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>BinomialTree bt <span class="op">=</span> BinomialTree<span class="op">(</span>opt<span class="op">,</span> <span class="dv">1000</span><span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;European Call: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;put&quot;</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;European Put: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>exercise <span class="op">=</span> <span class="st">&quot;american&quot;</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;call&quot;</span><span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;American Call: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;put&quot;</span><span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;American Put: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div>
+    <p><strong>Output:</strong></p>
+    <pre class="text"><code>European Call: 10.4513
+European Put: 5.57422
+American Call: 10.4513
+American Put: 6.09108</code></pre>
+    <p>As expected, the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
+    prices for american and european call option are equal. For put
+    options, again it makes sense that the american put has greater
+    value than the european put.</p>
+    <p>Let us now consider the case
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">d &gt; r</annotation></semantics></math>,
+    where we expect the put prices to be close and the american call to
+    be worth more than the european. Let’s set
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">d = 0.1</annotation></semantics></math>,
+    and change the other parameters also.</p>
+    <p><strong>Input:</strong></p>
+    <div class="sourceCode" id="cb9"><pre
+    class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Option opt <span class="op">=</span> Option<span class="op">(</span><span class="dv">110</span><span class="op">,</span><span class="dv">105</span><span class="op">,</span><span class="fl">0.8</span><span class="op">,</span><span class="fl">0.05</span><span class="op">,</span><span class="fl">0.1</span><span class="op">,</span><span class="fl">0.2</span><span class="op">);</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>BinomialTree bt <span class="op">=</span> BinomialTree<span class="op">(</span>opt<span class="op">,</span> <span class="dv">1000</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;European Call: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;put&quot;</span><span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;European Put: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>exercise <span class="op">=</span> <span class="st">&quot;american&quot;</span><span class="op">;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;call&quot;</span><span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;American Call: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>opt<span class="op">.</span>contract <span class="op">=</span> <span class="st">&quot;put&quot;</span><span class="op">;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>bt<span class="op">.</span>set_option<span class="op">(</span>opt<span class="op">);</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;American Put: &quot;</span> <span class="op">&lt;&lt;</span> bt<span class="op">.</span>compute_averaged_price<span class="op">()</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div>
+    <p><strong>Output:</strong></p>
+    <pre class="text"><code>European Call: 7.54892
+European Put: 6.88902
+American Call: 8.39909
+American Put: 6.88902</code></pre>
+    <p>Again, the results match our expectations.</p>
+  </main>
+</body>
+</html>
