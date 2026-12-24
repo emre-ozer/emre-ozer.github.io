@@ -1,5 +1,6 @@
 ---
 title: Black-Scholes equation
+order: 1
 toc: true
 ---
 

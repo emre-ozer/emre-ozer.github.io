@@ -10,10 +10,10 @@ import tempfile
 import unittest
 
 from build import publish
-from validate import Page
+from validate import Page, ValidationError, validate_site
 
 ROOT = Path(__file__).resolve().parents[1]
-HOME = "---\ntitle: Home\n---\n\n[Article](/posts/article)\n"
+HOME = "---\ntitle: Home\n---\n\nWelcome.\n"
 HEADER = "---\ntitle: Article\n---\n\n"
 
 
@@ -185,16 +185,78 @@ $\E[X]$, $\R$ and $\Q$.
                       "missing local target: /lost.pdf"):
             self.run_build(error=error)
         self.source.write_text(HEADER + "Text")
-        self.home.write_text(HOME.replace("/posts/article", "/posts/article#absent"))
+        self.home.write_text(HOME + "[Article](/posts/article#absent)")
         self.run_build(error="missing fragment")
-        self.home.write_text("---\ntitle: Home\n---\n\nNo posts")
-        self.run_build(error="missing from homepage")
+        self.home.write_text(HOME)
+        self.run_build()
+        self.assertEqual(self.old.read_text().count('href="/posts/article"'), 1)
+        # Simulate a dropped catalogue entry after generation.
+        self.old.write_text("<p>No posts</p>")
+        with self.assertRaisesRegex(ValidationError, "missing from homepage"):
+            validate_site(self.public, {Path("index.html"): self.home,
+                                        Path("posts/article/index.html"): self.source})
+
+    def test_discovery_and_order(self):
+        posts = self.source.parent
+        subject = posts / "finance"
+        nested = subject / "option-pricing"
+        nested.mkdir(parents=True)
+        (subject / "_index.md").write_text(
+            "---\ntitle: Markets\norder: 1\n---\n\nA *short* introduction to $x$.")
+        (posts / "analysis").mkdir()
+        (posts / "analysis/result.md").write_text(HEADER + "Body")
+        for file, title, extra in [
+            ("first", "Zebra", "order: 1\n"),
+            ("second", "Beta", "order: 2\n"),
+            ("z", "apple", ""),
+            ("a", "Cherry", ""),
+            ("option-pricing/one", r"Price $\R$", ""),
+        ]:
+            (subject / (file + ".md")).write_text(f"---\ntitle: {title}\n{extra}---\n\nBody")
+        self.run_build()
+        html = " ".join(self.old.read_text().split())
+        body = html.split("</nav>")[1]
+        expected = ["Welcome.", "Markets", "A <em>short</em> introduction",
+                    "Zebra", "Beta", "apple", "Cherry", "Option Pricing", "Price", "Analysis"]
+        positions = [body.index(text) for text in expected]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('href="/posts/finance/option-pricing/one"', body)
+        self.assertIn('href="#option-pricing"', html)
+        self.assertIn("ℝ", body)
+        self.assertFalse((self.public / "posts/finance/index.html").exists())
+        self.assertNotIn("_index", html)
+
+    def test_drafts(self):
+        folder = self.source.parent / "unfinished"
+        folder.mkdir()
+        (folder / "note.md").write_text("---\ndraft: true\n---\n")
+        self.source.write_text(HEADER + "[Draft](/posts/unfinished/note)")
+        self.run_build(error="missing local target")
+        self.source.write_text(HEADER + "Body")
+        self.run_build()
+        self.assertNotIn("unfinished", self.old.read_text().lower())
+        self.assertFalse((self.public / "posts/unfinished").exists())
+
+    def test_catalogue_metadata(self):
+        for field, error in [("order: last", "integer order"), ("draft: unsure", "boolean")]:
+            self.source.write_text(f"---\ntitle: Article\n{field}\n---\n\nBody")
+            self.run_build(error=error)
 
     def test_check_only(self):
-        self.home.write_text(HOME.replace("/posts/article", "/posts/article/?q=1#article"))
+        self.home.write_text(HOME + "[Article](/posts/article/?q=1#article)")
         (self.root / "static/a b.pdf").touch()
         self.source.write_text(HEADER + "[PDF](../../a%20b.pdf#page=2) [Web](https://example.org)")
         self.run_build("--check")
+
+    def test_subject_validation(self):
+        topic = self.source.parent / "topic"
+        topic.mkdir()
+        (topic / "example.md").write_text(HEADER + "Body")
+        for body, error in [(r"\(x\)", "Legacy math delimiters"),
+                            ("<p>Bad</p>", "Unexpected raw"),
+                            ("[Broken](/gone)", "missing local target")]:
+            (topic / "_index.md").write_text(body)
+            self.run_build(error=error)
 
     def test_html_checks(self):
         page = Page('<p id="x"></p><div id="x"><span class="math inline">$x$</span></div>')

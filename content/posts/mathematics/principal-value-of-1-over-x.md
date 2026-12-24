@@ -1,5 +1,6 @@
 ---
 title: Principal value of $1/x$
+order: 4
 ---
 
 The following is nothing but an application of complex analysis. Nevertheless, it was something that confused me for a while when I was a student, so here's my take on it.

@@ -13,9 +13,8 @@ with Lua support. The current build was tested with Python 3.13 and Pandoc 3.10.
 ## Writing a post
 
 1. Create a Markdown file under `content/posts/` with a YAML title and body text.
-2. Link the post from `content/index.md`. For example, `content/posts/mathematics/example.md` becomes `/posts/mathematics/example/`.
-3. Put images and documents in `static/` and link them from the site root, e.g. `/images/example.svg`.
-4. Run `make check` while editing and `make build` before committing the source and generated files.
+2. Put images and documents in `static/` and link them from the site root, e.g. `/images/example.svg`.
+3. Run `make check` while editing and `make build` before committing the source and generated files.
 
 Write the title once in YAML. The template uses it for the browser title
 and the article heading. Start sections at `##`. Add `toc: true` for a
@@ -57,6 +56,37 @@ for more examples.
 Pandoc warnings fail the build. Raw HTML and legacy math delimiters are
 rejected in article prose. Use code spans or fenced code blocks for literal
 examples. Link checks are offline, covering local files and HTML fragments.
+
+## Homepage catalogue
+
+The build finds posts recursively and adds links to the homepage.
+For example, `content/posts/mathematics/example.md` appears under
+Mathematics at `/posts/mathematics/example/`. The YAML title supplies
+the link text, including any emphasis or maths. Keep the PDF collection
+and other handwritten homepage material in `content/index.md`.
+
+Folders create subject headings. A folder named `quantum-gravity`
+defaults to “Quantum Gravity”. To customise its title, position or
+introduction, add an optional `_index.md` inside that folder.
+
+```markdown
+---
+title: Quantum Gravity
+order: 1
+---
+
+Notes on black holes and holography.
+```
+
+- Direct articles appear first, followed by nested subjects. Neither
+  subject folders nor their `_index.md` files generate separate pages.
+- Within each group, set an optional non-negative integer `order` in
+  the article or subject YAML. Lower values come first. Unordered
+  entries follow, sorted by title. Ties use title then path.
+- Add `draft: true` to an article to skip its page and catalogue link.
+  Subjects with no published articles are hidden. Remove the field to
+  publish. Draft sources remain in the repository and static files are
+  still copied.
 
 ## Numbering and references
 

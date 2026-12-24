@@ -1,5 +1,6 @@
 ---
 title: "Binomial tree: C++ implementation"
+order: 3
 toc: true
 ---
 

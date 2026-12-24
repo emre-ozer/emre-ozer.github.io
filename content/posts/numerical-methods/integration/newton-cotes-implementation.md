@@ -1,5 +1,6 @@
 ---
 title: Newton-Cotes - implementation
+order: 3
 toc: true
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Variation of operator valued functions
+order: 3
 ---
 
 Consider some operator valued function $F(\hat{A})$, and its variation with respect to $\hat{A}$:

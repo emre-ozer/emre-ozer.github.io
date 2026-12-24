@@ -1,5 +1,6 @@
 ---
 title: Holographic entanglement entropy
+order: 3
 ---
 
 Entanglement entropy plays a central role in holography [@Rangamani:2016dms], and is particularly relevant for the information problem. For static spacetimes in the classical limit, the entanglement entropy is captured holographically through the Ryu-Takayanagi (RT) prescription [@Ryu:2006bv]. It states that the entanglement entropy associated with a CFT subregion $A$ is given by the area of the minimal bulk surface $\tilde{A}$ homologous to $A$, measured in Planck units:

@@ -1,5 +1,6 @@
 ---
 title: "Jump-diffusion models: C++ implementation"
+order: 5
 toc: true
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Black holes and information
+order: 1
 ---
 
 There is a reason black holes are almost always mentioned alongside quantum gravity. They give an example of a macroscopic system (so macroscopic in fact, that the supermassive black hole in the centre of the Milky Way galaxy has a diameter tens of times larger than our Sun), for which the semiclassical description breaks down. This break down arises in very long time scales, and is a consequence of Hawking radiation.

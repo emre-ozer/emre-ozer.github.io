@@ -1,5 +1,6 @@
 ---
 title: Motivating Shannon entropy
+order: 2
 ---
 
 How can we define *information*? One approach is to identify information with the way we transmit it: some sequence of characters.

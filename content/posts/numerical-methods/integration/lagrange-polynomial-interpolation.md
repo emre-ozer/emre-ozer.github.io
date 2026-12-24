@@ -1,5 +1,6 @@
 ---
 title: Lagrange polynomial interpolation
+order: 2
 ---
 
 Consider the following problem: given a set of distinct nodes $\{ x_k \}$ and a corresponding set of values $\{ y_k \}$, find the lowest order interpolating polynomial $L(x)$. An interpolating polynomial is defined through the set of relations:

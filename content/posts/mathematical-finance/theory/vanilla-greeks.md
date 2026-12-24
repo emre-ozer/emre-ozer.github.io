@@ -1,5 +1,6 @@
 ---
 title: Vanilla Greeks
+order: 3
 ---
 
 Here I present a derivation of all vanilla call Greeks, and show how to obtain the put Greeks from put-call parity. Recall the [Black-Scholes call price](/posts/mathematical-finance/theory/pricing-of-vanilla-options#call-option) (with dividend rate $d$):

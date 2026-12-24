@@ -1,5 +1,6 @@
 ---
 title: Topological spaces
+order: 1
 ---
 
 ::: {.definition}

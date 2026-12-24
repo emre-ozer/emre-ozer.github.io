@@ -1,5 +1,6 @@
 ---
 title: Newton-Cotes - theory
+order: 1
 toc: true
 ---
 

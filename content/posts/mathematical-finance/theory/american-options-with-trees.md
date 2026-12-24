@@ -1,5 +1,6 @@
 ---
 title: American options with trees
+order: 4
 toc: true
 ---
 

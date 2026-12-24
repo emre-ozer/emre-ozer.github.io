@@ -1,5 +1,6 @@
 ---
 title: Option smiles with Polygon API
+order: 2
 ---
 
 *These examples use the Polygon API and market data as they were in 2023.*

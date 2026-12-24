@@ -1,5 +1,6 @@
 ---
 title: "Binomial tree: convergence and oscillations"
+order: 4
 toc: true
 ---
 

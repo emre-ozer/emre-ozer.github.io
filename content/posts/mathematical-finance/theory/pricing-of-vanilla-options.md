@@ -1,5 +1,6 @@
 ---
 title: Pricing of vanilla options
+order: 2
 ---
 
 I will present the simplest way to obtain the prices for vanilla put and call options in the [Black-Scholes model](/posts/mathematical-finance/theory/black-scholes-equation). The trick is to use expectation pricing with optimal choice of numeraire.
