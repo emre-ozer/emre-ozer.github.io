@@ -52,6 +52,12 @@ Series of short pieces on various maths topics. They are too short to be include
 
 - [Principal value of $1/x$](/posts/mathematics/principal-value-of-1-over-x)
 
+### Differential Geometry
+
+The best book I've read on differential geometry is by far Nakahara's *Geometry, Topology and Physics*. Here, I intend to give concise definitions of core concepts, adding personal comments and examples to motivate definitions that may at first seem arbitrary.
+
+- [Topological spaces](/posts/mathematics/differential-geometry/topological-spaces)
+
 ## Numerical Methods
 
 These are a series of pages I've written, mostly out of personal interest and as future reference for myself. The structure will always be as follows: pages on theory (including explicit mathematical derivations), followed by my (mostly Python) implementations where I attempt to explain each code block.

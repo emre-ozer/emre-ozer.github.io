@@ -4,24 +4,278 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title></title>
+  <title>Newton-Cotes implementation</title>
 
   <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
   <main>
-    <p>test equation 1
-    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">
-    \frac{1}{2}
+    <h1 id="newton-cotes---implementation">Newton-Cotes -
+    implementation</h1>
+    <h3 id="table-of-contents">Table of contents</h3>
+    <ul>
+    <li><p><a href="#how-to-implement">How to implement?</a></p></li>
+    <li><p><a href="#test-1-error-bound-order">Test 1: Error bound
+    order</a></p></li>
+    <li><p><a href="#test-2-runges-phenomenon">Test 2: Runge’s
+    phenomenon</a></p></li>
+    <li><p><a href="#test-3-lagrange-interpolation">Test 3: Lagrange
+    interpolation</a></p></li>
+    </ul>
+    <h2 id="how-to-implement">How to implement?</h2>
+    <p>I wrote a very basic implementation of the Newton-Cotes method to
+    arbitrary order in Python. In this section, I will go over (not in
+    too much detail) how it all works.</p>
+    <p>First order of business, the user will need to specify the order
+    of the Newton-Cotes method. This order is defined in the <a
+    href="/posts/numerical-methods/integration/newton-cotes-theory#general-method">theory
+    section</a>, and equals 1 for trapezium, 2 for Simpson etc. Given an
+    order, we need a function that calculates the weights. Here it
+    is:</p>
+    <div class="sourceCode" id="cb1"><pre
+    class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_coefficients(order):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    nodes <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">1</span>,num<span class="op">=</span>order)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> [np.ones(order)]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(order<span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        M.append(np.multiply(M[k], nodes))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> np.array(M)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.linalg.solve(M, np.array([<span class="dv">1</span><span class="op">/</span>(k<span class="op">+</span><span class="dv">1</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(order)]))</span></code></pre></div>
+    <p>Note: in the implementation, the variable called
+    <code>order</code> is one greater than the order parameter in the
+    theory, so as far as the code is concerned the order of trapezium
+    rule is 2, Simpson is 3 etc. This offset is an accident on my part
+    and I am too lazy to fix it.</p>
+    <p><code>find_coefficients</code> works as follows: first we create
+    equally spaced nodes along the interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>,
+    including the endpoints. Next, we write down the equation
+    determining weights in matrix form, where <code>M</code> is the
+    square matrix of coefficients. Finally, we simply solve the matrix
+    equation to obtain the unique solution for the weights, simple as
+    that!</p>
+    <p>To compute the integral, we simply sum over sub-intervals with
+    the weights provided by the <code>find_coefficients</code> function,
+    with a simple version shown below. Immediately one can notice that I
+    am evaluating the function twice at each shared boundary - which is
+    inefficient as the number of sub-intervals is increased. But the
+    function itself is pretty self-explanatory.</p>
+    <div class="sourceCode" id="cb2"><pre
+    class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> newton_cotes(f, a, b, N, order<span class="op">=</span><span class="dv">3</span>, args<span class="op">=</span>()):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">    f(x, *args): function to be integrated.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">    a: lower limit of integration.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">    b: upper limit of integration.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    N: number of intervals dividing (b-a).</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    order: the order of the particular Newton-Cotes method.</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    intervals <span class="op">=</span> np.linspace(a,b,num<span class="op">=</span>N)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> (b<span class="op">-</span>a)<span class="op">/</span>N</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    coeff <span class="op">=</span> find_coefficients(order)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    nodes <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">1</span>,num<span class="op">=</span>order)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    I <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(N):</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> c, n <span class="kw">in</span> <span class="bu">zip</span>(coeff,nodes):</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            I <span class="op">+=</span> c<span class="op">*</span>f(a<span class="op">+</span>h<span class="op">*</span>(k<span class="op">+</span>n),<span class="op">*</span>args)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> h<span class="op">*</span>I</span></code></pre></div>
+    <h2 id="test-1-error-bound-order">Test 1: Error bound order</h2>
+    <p>Let’s test our theory and implementation. We know how to
+    calculate the scaling of the error bound in interval length
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+    and here is a function that does it:</p>
+    <div class="sourceCode" id="cb3"><pre
+    class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_error_order(coeff):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">    coeff: coefficients defining the particular Newton-Cotes method.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns the order of the error bound given a set of Newton-Cotes coefficients. e.g. 2 for trapezium, 4 for Simpson&#39;s etc.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Operationally, finds the maximum number of coefficient equations that are satisfied by the particular choice of coefficients.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> <span class="bu">len</span>(coeff)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> order</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    nodes <span class="op">=</span> np.linspace(<span class="dv">0</span>,<span class="dv">1</span>,num<span class="op">=</span>order)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    betas <span class="op">=</span> np.power(nodes, order<span class="op">*</span>[m])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> np.<span class="bu">sum</span>(np.multiply(betas, coeff)) <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> (m<span class="op">+</span><span class="dv">1</span>) <span class="op">&lt;</span> <span class="fl">1e-6</span>:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        m <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        betas <span class="op">=</span> np.power(nodes, order<span class="op">*</span>[m])</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m</span></code></pre></div>
+    <p>Using this, we can choose a simple test function, say
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(x)</annotation></semantics></math>,
+    and an interval, say
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\pi]</annotation></semantics></math>,
+    and integrate using Newton-Cotes to different orders and see the
+    jumps as the error order is increased.</p>
+    <p>Below I have plotted the error as a function of the step size,
+    for different orders of the Newton-Cotes method. In the plot,
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+    denotes the number of nodes per sub-interval, as in the code, with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m=2,3</annotation></semantics></math>
+    the trapezium and Simpson rules. Note the logarithmic scale on the
+    error axis.</p>
+    <figure>
+    <img src="/images/newton-cotes-implementation-step-size.svg"
+    width="500"
+    alt="Integration error for the sine function as a function of step size." />
+    <figcaption aria-hidden="true"><em>Integration error for the sine
+    function as a function of step size.</em></figcaption>
+    </figure>
+    <p>We see that, as expected from theory, the error orders are
+    grouped up in pairs. It would be interesting to compute the exact
+    error coefficient and compare the error bound to the actual error
+    for different types of functions.</p>
+    <h2 id="test-2-runges-phenomenon">Test 2: Runge’s phenomenon</h2>
+    <p>Consider the function</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    f(x) = \frac{1}{1+25x^2},
     </annotation></semantics></math></p>
-    <p>test equation 2</p>
-    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable displaystyle="true"><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>y</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
-    \begin{aligned}
-    \frac{1}{2} &amp;= \frac{a}{b} \\
-    x &amp;= y
-    \end{aligned}
+    <p>called the Runge function. Immediately, the analytic properties
+    of this function are clearly different from those of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(x)</annotation></semantics></math>.
+    Namely, this function has poles at
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>±</mi><mi>i</mi><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">x = \pm i / 5</annotation></semantics></math>.
+    This may not seem relevant, after all we are considering real
+    integrals. However, the complex analytic properties of a function
+    are extremely relevant, as the radius of convergence of the Taylor
+    series will be crucial in what follows.</p>
+    <p>Let’s first do a numerical experiment, and integrate the Runge
+    function over the interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>
+    and plot the error as a function of Newton-Cotes order. And to be
+    extra cautious, let’s also consider different values of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+    The result is plotted below.</p>
+    <figure>
+    <img src="/images/newton-cotes-implementation-runge-error.svg"
+    width="600"
+    alt="Integration error for the Runge function as the order increases." />
+    <figcaption aria-hidden="true"><em>Integration error for the Runge
+    function as the order increases.</em></figcaption>
+    </figure>
+    <p>Note again the logarithmic scale on the error axis. We see, for
+    all values of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    considered above, that the error starts growing with order at large
+    orders. Increasing
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    delays the order after which the error starts to grow, but doesn’t
+    prevent it.</p>
+    <p>So, what went wrong with our theory? Nothing! The theory says the
+    error at order
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+    over interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+    is bounded by:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>M</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msup><mi>h</mi><mi>n</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+    \frac{(b-a)M_{n+1}h^n}{(n+1)!},
     </annotation></semantics></math></p>
+    <p>where
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">M_{n+1}</annotation></semantics></math>
+    is the bound on the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n+1)</annotation></semantics></math>st
+    derivative of the function. Finding the upper bound on the
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>th
+    derivative of the Runge function isn’t too difficult, one gets a
+    series of terms with alternating signs. Hence, it suffices to look
+    at the term with the most unstable growth:</p>
+    <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mfrac><mrow><msup><mi>d</mi><mi>n</mi></msup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>d</mi><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>⊃</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mi>n</mi><mi>!</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    \big|\frac{d^n f(x)}{dx^n}\big| \supset \frac{(50x)^n n!}{(1+25x^2)^{n+1}}.
+    </annotation></semantics></math></p>
+    <p>The maximum of this function is roughly at
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1 = 25 x^2</annotation></semantics></math>,
+    and so we set
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>=</mo><msup><mn>5</mn><mi>n</mi></msup><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">M_{n} = 5^n n!</annotation></semantics></math>.
+    The error is therefore bounded by
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>h</mi><mi>n</mi></msup><msup><mn>5</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(b-a)h^n 5^n</annotation></semantics></math>.
+    Of course, this is an upper bound and so it doesn’t by itself imply
+    the error should diverge. But it shows that the divergence, caused
+    by the factorial growth of the derivatives of the function, is
+    consistent with the theory.</p>
+    <h2 id="test-3-lagrange-interpolation">Test 3: Lagrange
+    interpolation</h2>
+    <p>First, we write a function which returns the <a
+    href="/posts/numerical-methods/integration/lagrange-polynomial-interpolation">Lagrange
+    interpolating polynomial</a>, given a function and a set of nodes. A
+    simple implementation is the following pair of functions:</p>
+    <div class="sourceCode" id="cb4"><pre
+    class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lagrange_polynomial(x, f, nodes, args<span class="op">=</span>()):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">    x: argument of the polynomial</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">    f: function to be interpolated</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">    nodes: interpolation nodes</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    args: additional arguments to be passed to f</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Initialise the polynomial L</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Iterate over the nodes, computing the corresponding basis polynomial and adding to L</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> xj, j <span class="kw">in</span> <span class="bu">zip</span>(nodes, <span class="bu">range</span>(<span class="bu">len</span>(nodes))):</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        L <span class="op">+=</span> f(xj,<span class="op">*</span>args)<span class="op">*</span>lagrange_basis(x, j, nodes)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> L</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lagrange_basis(x, j, nodes):</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">    x: argument of the basis polynomial</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">    j: index of the basis polynomial</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">    nodes: interpolation nodes</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Initialise the basis polynomial as 1, since it is given by a product of terms.</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    l <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Single out the jth node</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    xj <span class="op">=</span> nodes[j]</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Iterate over all but the jth node, multiplying l with the appropriate factor</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> xm <span class="kw">in</span> np.delete(nodes, j):</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        l <span class="op">*=</span> (x<span class="op">-</span>xm) <span class="op">/</span> (xj<span class="op">-</span>xm)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> l</span></code></pre></div>
+    <p>Below is a test case, where the function
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(10x)</annotation></semantics></math>
+    is interpolated in the interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\pi]</annotation></semantics></math>
+    with
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    equidistant nodes, for various values of
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+    The function is plotted in blue, and the interpolating polynomial in
+    red.</p>
+    <figure>
+    <img
+    src="/images/newton-cotes-implementation-sine-interpolation.svg"
+    width="600"
+    alt="Lagrange interpolation of the sine function with 5, 10, 20 and 35 nodes." />
+    <figcaption aria-hidden="true"><em>Lagrange interpolation of the
+    sine function with 5, 10, 20 and 35 nodes.</em></figcaption>
+    </figure>
+    <p>This shows a general characteristic, where as
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+    is increased the interpolating polynomial starts to take on very
+    large values between the nodes to match the highly oscillatory parts
+    of the function. Nevertheless, given enough nodes (in this case
+    around 35), the interpolating polynomial matches with the function
+    almost perfectly. This is guaranteed by the fact that
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(z)</annotation></semantics></math>
+    is an entire function on the complex plane.</p>
+    <p>For comparison, let’s consider the Runge function on the interval
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>.
+    We already know Newton-Cotes methods diverge at large order, which
+    implies the interpolating polynomials don’t converge to the function
+    even for a large number of nodes. This is evident from the plot:</p>
+    <figure>
+    <img
+    src="/images/newton-cotes-implementation-runge-interpolation.svg"
+    width="600"
+    alt="Lagrange interpolation of the Runge function with equally spaced nodes." />
+    <figcaption aria-hidden="true"><em>Lagrange interpolation of the
+    Runge function with equally spaced nodes.</em></figcaption>
+    </figure>
+    <p>Here is the polynomial for
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>
+    equidistant nodes, just for fun:</p>
+    <figure>
+    <img src="/images/newton-cotes-implementation-runge-100-nodes.svg"
+    width="600"
+    alt="The Runge function and its interpolating polynomial with 100 nodes." />
+    <figcaption aria-hidden="true"><em>The Runge function and its
+    interpolating polynomial with 100 nodes.</em></figcaption>
+    </figure>
   </main>
 </body>
 </html>

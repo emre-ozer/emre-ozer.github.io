@@ -38,3 +38,15 @@ li p {
     grid-row: 1;
     justify-self: end;
 }
+
+pre.sourceCode {
+    overflow-x: auto;
+    background-color: #f8f9fa;
+    border: 1px solid lightgray;
+    padding: 10px;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+}
