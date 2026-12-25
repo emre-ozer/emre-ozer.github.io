@@ -3,22 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="author" content="Emre Özer">
   <title>$pagetitle$</title>
-
   <link rel="stylesheet" href="$site_base$/style.css">
 </head>
-
-<body>
+<body id="top">
+  <header>
+    <a class="brand" href="/">Emre Özer</a>
+    <a href="/#writings">Writings</a>
+    <a href="mailto:emreozer2702@gmail.com">Email ↗</a>
+  </header>
   <main>
-    <h1 id="$title-id$">$title$</h1>
+    <div class="heading">
+$if(breadcrumbs)$
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        $for(breadcrumbs)$$breadcrumbs$$sep$ <span aria-hidden="true">/</span> $endfor$
+      </nav>
+$endif$
+      <h1 id="$title-id$">$title$</h1>
+    </div>
 $if(show-toc)$
     <nav id="table-of-contents" class="toc" aria-label="Table of contents">
       <h2>Table of contents</h2>
       $table-of-contents$
     </nav>
 $endif$
-    $body$
+    <article>
+      $body$
+    </article>
   </main>
+  <footer>
+    <a class="brand" href="/">Emre Özer</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

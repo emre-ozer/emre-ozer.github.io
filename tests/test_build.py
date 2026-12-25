@@ -61,6 +61,7 @@ class BuildTests(unittest.TestCase):
         self.run_build()
         html = (self.public / "posts/article/index.html").read_text()
         self.assertEqual(html.count('<math display="block"'), 3)
+        self.assertEqual(html.count('class="formula"><math display="block"'), 3)
         self.assertEqual(html.count('<math display="inline"'), 4)
         self.assertIn('<mtable displaystyle="true">', html)
         self.assertIn('<mfrac>', html)
@@ -225,6 +226,28 @@ $\E[X]$, $\R$ and $\Q$.
         self.assertIn("ℝ", body)
         self.assertFalse((self.public / "posts/finance/index.html").exists())
         self.assertNotIn("_index", html)
+
+    def test_breadcrumbs_follow_catalogue_anchors(self):
+        for subject in ("finance", "physics"):
+            folder = self.source.parent / subject / "theory"
+            folder.mkdir(parents=True)
+            (folder / "example.md").write_text(HEADER + "Body")
+        (self.source.parent / "finance/_index.md").write_text(
+            "---\ntitle: Markets & finance\n---\n")
+        self.run_build()
+        for subject, title, anchor in [
+            ("finance", "Markets &amp; finance", "theory"),
+            ("physics", "Physics", "theory-1"),
+        ]:
+            page = self.public / "posts" / subject / "theory/example/index.html"
+            html = " ".join(page.read_text().split())
+            trail = html.split('<nav class="breadcrumbs"')[1].split("</nav>")[0]
+            self.assertEqual(trail.count("<a "), 2)
+            self.assertIn(f'href="/#{subject}">{title}</a>', trail)
+            self.assertIn(f'href="/#{anchor}">Theory</a>', trail)
+            self.assertNotIn('id="table-of-contents"', html)
+            self.assertIn('href="/#writings"', html)
+            self.assertIn('href="#top"', html)
 
     def test_drafts(self):
         folder = self.source.parent / "unfinished"

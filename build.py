@@ -13,7 +13,7 @@ from validate import ValidationError, validate_site
 ROOT = Path(__file__).resolve().parent
 
 
-def render(source, destination, *, home=False):
+def render(source, destination, *, home=False, breadcrumbs=None):
     destination.parent.mkdir(parents=True, exist_ok=True)
     template = "home.html" if home else "post.html"
     options = [
@@ -25,6 +25,8 @@ def render(source, destination, *, home=False):
         "--lua-filter=filters/crossrefs.lua",
         "--variable=site_base:", f"--output={destination}",
     ]
+    if breadcrumbs:
+        options.append("--variable-json=breadcrumbs:" + json.dumps(breadcrumbs))
     if not home:
         options.extend([
             "--number-sections", "--bibliography=references.bib", "--metadata=link-citations:true",
@@ -77,22 +79,23 @@ def build(output):
     shutil.copytree(ROOT / "static", output, ignore=shutil.ignore_patterns(".DS_Store"))
     pages = {}
 
-    def add_page(source, target, *, home=False):
+    def add_page(source, target, *, home=False, breadcrumbs=None):
         if (output / target).exists():
             raise ValidationError(f"{source}: output collision at {target}")
         pages[target] = source
-        render(source, output / target, home=home)
+        render(source, output / target, home=home, breadcrumbs=breadcrumbs)
 
     # Keep the list of sources independent of generated links for validate_site.
     tree, articles = discover()
     (output.parent / "catalogue.json").write_text(json.dumps(tree), encoding="utf-8")
     add_page(Path("content/index.md"), Path("index.html"), home=True)
-    drafts = set(json.loads((output.parent / "drafts.json").read_text(encoding="utf-8")))
+    navigation = json.loads((output.parent / "navigation.json").read_text(encoding="utf-8"))
+    drafts = set(navigation["drafts"])
     for source in articles:
         if str(source) in drafts:
             continue
         target = source.relative_to("content").with_suffix("") / "index.html"
-        add_page(source, target)
+        add_page(source, target, breadcrumbs=navigation["breadcrumbs"][str(source)])
 
     validate_site(output, pages)
     print(f"Validated {len(pages)} pages.")

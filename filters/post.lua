@@ -1,3 +1,10 @@
+-- Scroll wide displays independently of the text and equation number.
+function Math(el)
+    if el.mathtype == "DisplayMath" then
+        return pandoc.Span(el, pandoc.Attr("", {"formula"}))
+    end
+end
+
 -- Run after citeproc so only articles with a bibliography get a heading.
 function Div(div)
     if div.identifier == "refs" and #div.content > 0 then

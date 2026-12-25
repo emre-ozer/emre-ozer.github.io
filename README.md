@@ -72,7 +72,9 @@ Mathematics at `/posts/mathematics/example/`. The YAML title supplies
 the link text, including any emphasis or maths. Keep the PDF collection
 and other handwritten homepage material in `content/index.md`.
 
-Folders create subject headings. A folder named `quantum-gravity`
+Folders create subject headings. Each article links back to its subjects
+through breadcrumbs generated from the same headings and anchors.
+A folder named `quantum-gravity`
 defaults to “Quantum Gravity”. To customise its title, position or
 introduction, add an optional `_index.md` inside that folder.
 

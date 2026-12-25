@@ -3,26 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>$title$</title>
-
+  <meta name="description" content="Lecture notes and articles by Emre Özer on mathematics, physics, numerical methods and mathematical finance.">
+  <title>$pagetitle$</title>
   <link rel="stylesheet" href="$site_base$/style.css">
 </head>
-
-<body>
+<body class="home" id="top">
+  <header>
+    <a class="brand" href="/">emre-ozer.github.io</a>
+    <a href="#writings">Writings ↓</a>
+  </header>
   <main>
-    <h1>Emre Özer</h1>
-    I am interested in maths, physics and finance.
-    <br><br>
-    This page contains a mostly random selection of stuff I wrote over the years.
-    <br><br>
-    Email: emreozer2702@gmail.com
-    <br>
-    <nav class="toc">
-      <h3>Table of Contents</h3>
-        $toc$
+    <div class="intro">
+      <h1>Emre Özer</h1>
+      <p>I am interested in maths, physics and finance.</p>
+      <p>This page contains a mostly random selection of stuff I wrote over the years.</p>
+      <a class="contact" href="mailto:emreozer2702@gmail.com">emreozer2702@gmail.com</a>
+    </div>
+$if(toc)$
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      $toc$
     </nav>
-    $body$
+$endif$
+    <div id="writings">
+      $body$
+    </div>
   </main>
+  <footer>
+    <a class="brand" href="/">Emre Özer</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

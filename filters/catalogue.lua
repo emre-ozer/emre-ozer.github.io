@@ -8,6 +8,7 @@ end
 
 local check_source = dofile("filters/check-source.lua")
 local drafts = pandoc.List()
+local breadcrumbs = {}
 local macros = read("math/macros.tex") .. "\n\n"
 
 local function metadata(item)
@@ -63,11 +64,12 @@ local function prepare(folder)
 end
 
 local anchors = {}
-local function append(blocks, folder, level)
+local function append(blocks, folder, level, trail)
     if #folder.articles > 0 then
         local items = {}
         local paragraph = #folder.articles == 1 and pandoc.Plain or pandoc.Para
         for _, article in ipairs(folder.articles) do
+            breadcrumbs[article.source] = trail
             table.insert(items, {paragraph(pandoc.Link(article.title, article.url))})
         end
         blocks:insert(pandoc.BulletList(items))
@@ -82,7 +84,12 @@ local function append(blocks, folder, level)
         anchors[id] = true
         blocks:insert(pandoc.Header(level, child.title, pandoc.Attr(id)))
         blocks:extend(child.intro)
-        append(blocks, child, level + 1)
+        -- Reuse the resolved anchor, including any suffix for duplicate slugs.
+        local link = pandoc.Link(child.title, "/#" .. id)
+        local path = pandoc.List{table.unpack(trail)}
+        path:insert(pandoc.write(pandoc.Pandoc({pandoc.Plain(link)}), "html5",
+            pandoc.WriterOptions{html_math_method = "mathml"}))
+        append(blocks, child, level + 1, path)
     end
 end
 
@@ -91,9 +98,9 @@ function Pandoc(doc)
     local tree = pandoc.json.decode(read(staging .. "catalogue.json"))
     prepare(tree)
     doc:walk { Header = function(h) anchors[h.identifier] = true end }
-    append(doc.blocks, tree, 2)
-    local file = assert(io.open(staging .. "drafts.json", "w"))
-    file:write(pandoc.json.encode(drafts))
+    append(doc.blocks, tree, 2, pandoc.List())
+    local file = assert(io.open(staging .. "navigation.json", "w"))
+    file:write(pandoc.json.encode({drafts = drafts, breadcrumbs = breadcrumbs}))
     file:close()
     return doc
 end
