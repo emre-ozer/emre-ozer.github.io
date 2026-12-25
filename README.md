@@ -19,9 +19,24 @@ your browser. If the port is busy, use `make serve PORT=8001` and open
 `http://127.0.0.1:8001/`. After editing, run `make build` in a second
 terminal and refresh the page. Press `Ctrl+C` to stop the server.
 
-[GitHub Actions](.github/workflows/validate.yml) runs the regression tests
-and builds the site from scratch on each push to `new`. The build validates
-the generated pages and local links. This workflow does not deploy the site.
+## Publishing
+
+Write and commit articles on `draft`. [GitHub Actions](.github/workflows/validate.yml)
+tests, builds, validates and packages the site on pushes to `draft` and
+`main`. Only a successful build on `main` deploys to
+[GitHub Pages](https://emre-ozer.github.io/).
+
+After pushing `draft` and checking its build, publish from a clean working tree.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git merge --ff-only draft
+git push origin main
+git switch draft
+```
+
+The `legacy-html` tag preserves the original hand-written website.
 
 The generated `public/` directory is ignored by Git. Edit Markdown in
 `content/` and put original assets in `static/`.
