@@ -13,6 +13,7 @@ with Lua support. The current build was tested with Python 3.13 and Pandoc 3.10.
 | `make test` | Run the regression tests against small disposable sites. |
 | `make serve` | Build the site and serve it on localhost in the foreground. |
 | `make clean` | Delete the generated `public/` directory. |
+| `make publish` | Fast-forward `main` to `draft`, push `main` to GitHub and return to `draft`. |
 
 Run `make serve` and open [the local preview](http://127.0.0.1:8000/) in
 your browser. If the port is busy, use `make serve PORT=8001` and open
@@ -26,15 +27,17 @@ tests, builds, validates and packages the site on pushes to `draft` and
 `main`. Only a successful build on `main` deploys to
 [GitHub Pages](https://emre-ozer.github.io/).
 
-After pushing `draft` and checking its build, publish from a clean working tree.
+After pushing `draft` and checking its build, run this from a clean working
+tree on `draft`.
 
 ```sh
-git switch main
-git pull --ff-only origin main
-git merge --ff-only draft
-git push origin main
-git switch draft
+make publish
 ```
+
+The command publishes committed changes only. It returns to `draft` even
+if the push fails. A successful push starts the deployment workflow.
+Check [GitHub Actions](https://github.com/emre-ozer/emre-ozer.github.io/actions)
+for the result.
 
 The `legacy-html` tag preserves the original hand-written website.
 
