@@ -10,6 +10,10 @@ with Lua support. The current build was tested with Python 3.13 and Pandoc 3.10.
 | `make build` | Replace `public/` only after the whole site passes validation. |
 | `make serve` | Build, serve on port 8000 and open the browser on macOS. |
 
+[GitHub Actions](.github/workflows/validate.yml) runs the regression tests
+and builds the site from scratch on each push to `new`. The build validates
+the generated pages and local links. This workflow does not deploy the site.
+
 ## Writing a post
 
 1. Create a Markdown file under `content/posts/` with a YAML title and body text.
