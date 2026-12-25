@@ -14,11 +14,14 @@ with Lua support. The current build was tested with Python 3.13 and Pandoc 3.10.
 and builds the site from scratch on each push to `new`. The build validates
 the generated pages and local links. This workflow does not deploy the site.
 
+The generated `public/` directory is ignored by Git. Edit Markdown in
+`content/` and put original assets in `static/`.
+
 ## Writing a post
 
 1. Create a Markdown file under `content/posts/` with a YAML title and body text.
 2. Put images and documents in `static/` and link them from the site root, e.g. `/images/example.svg`.
-3. Run `make check` while editing and `make build` before committing the source and generated files.
+3. Run `make check` before committing your source files. Use `make serve` to preview locally.
 
 Write the title once in YAML. The template uses it for the browser title
 and the article heading. Start sections at `##`. Add `toc: true` for a
