@@ -3,12 +3,21 @@
 The site builds with Python 3.9+ (standard library only), Make and Pandoc
 with Lua support. The current build was tested with Python 3.13 and Pandoc 3.10.1.
 
+## Local commands
+
 | Command | Effect |
 | --- | --- |
+| `make` or `make help` | List all available commands and their descriptions. |
+| `make build` | Build and validate the site, replacing `public/` only on success. |
 | `make check` | Build and validate a temporary copy without changing `public/`. |
 | `make test` | Run the regression tests against small disposable sites. |
-| `make build` | Replace `public/` only after the whole site passes validation. |
-| `make serve` | Build, serve on port 8000 and open the browser on macOS. |
+| `make serve` | Build the site and serve it on localhost in the foreground. |
+| `make clean` | Delete the generated `public/` directory. |
+
+Run `make serve` and open [the local preview](http://127.0.0.1:8000/) in
+your browser. If the port is busy, use `make serve PORT=8001` and open
+`http://127.0.0.1:8001/`. After editing, run `make build` in a second
+terminal and refresh the page. Press `Ctrl+C` to stop the server.
 
 [GitHub Actions](.github/workflows/validate.yml) runs the regression tests
 and builds the site from scratch on each push to `new`. The build validates
